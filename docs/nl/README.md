@@ -56,6 +56,14 @@ Blokken tonen, verbergen en herschikken: klasgemiddelden, spreiding, evolutie va
 
 Klassen aanmaken, een leerlingenlijst uit Excel, ProEco of Smartschool plakken, exporteren naar CSV.
 
+### Rapporten
+
+- Afdrukbare rapporten per periode of voor het hele jaar: punten per vak, klasgemiddelde, afwezigheden, aanpasbare commentaar en handtekeningvakken.
+
+### Back-ups en synchronisatie
+
+- Dagelijkse automatische back-up (versleuteld zoals je gegevens) en, op de computer, synchronisatie via een iCloud-, OneDrive-, Google Drive- of Dropbox-map: altijd versleuteld, en niets wordt automatisch overschreven.
+
 ### Klasplan
 
 Op de klaspagina kun je met het **klasplan** de leerlingen indelen zoals in je lokaal.

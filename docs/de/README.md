@@ -56,6 +56,14 @@ Blöcke ein-/ausblenden und anordnen: Klassendurchschnitte, Verteilung, Entwickl
 
 Klassen anlegen, Schülerliste aus Excel, ProEco oder Smartschool einfügen, als CSV exportieren.
 
+### Zeugnisse
+
+- Druckbare Zeugnisse pro Periode oder für das ganze Jahr: Punkte pro Fach, Klassendurchschnitt, Abwesenheiten, anpassbarer Kommentar und Unterschriftsfelder.
+
+### Sicherungen und Synchronisierung
+
+- Tägliche automatische Sicherung (verschlüsselt wie Ihre Daten) und am Computer Synchronisierung über einen iCloud-, OneDrive-, Google-Drive- oder Dropbox-Ordner: immer verschlüsselt, nichts wird automatisch überschrieben.
+
 ### Sitzplan
 
 Auf der Klassenseite können Sie mit dem **Sitzplan** die Schüler anordnen wie in Ihrem Raum.

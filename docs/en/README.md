@@ -56,6 +56,14 @@ Show, hide and reorder blocks: class averages, distribution, class and pupil pro
 
 Create classes, import a pupil list pasted from Excel, ProEco or Smartschool, export to CSV (Belgian Excel format).
 
+### Report cards
+
+- Printable report cards per period or for the whole year: points per subject, class average, absences, editable comment and signature boxes.
+
+### Backups and sync
+
+- Daily automatic backup (encrypted like your data) and, on desktop, sync through an iCloud, OneDrive, Google Drive or Dropbox folder: always encrypted, and nothing is ever overwritten automatically.
+
 ### Seating plan
 
 On the class page, the **seating plan** lets you lay pupils out as in your room.

@@ -128,9 +128,17 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 
 ### Grilles critériées
 
+![Grille critériée](docs/screenshots/rubric.png)
+
 - Grilles réutilisables : critères pondérés, quatre niveaux de maîtrise (non acquis, en cours d'acquisition, acquis, maîtrisé) avec descripteurs ; modèles prêts à l'emploi (production écrite, exposé oral, démarche scientifique, projet de groupe).
 - Correction en un toucher par critère : la note sur le total de l'évaluation est calculée et encodée, avec un commentaire « points forts / à travailler » proposé.
 - Répartition des niveaux par critère pour repérer la compétence qui pose problème à la classe ; grille vierge et grilles complétées imprimables.
+
+### Bulletins
+
+- Sur la page de la classe : bulletins de la période ou de l'année, une page A4 par élève.
+- Points par matière selon la méthode du total, pourcentage et moyenne de classe, moyenne générale, absences et retards, compétences d'après les grilles critériées.
+- Commentaire proposé et modifiable pour chaque élève, remarque commune, cases de signature (titulaire, direction, parents) et synthèse de classe.
 
 ### Prise des présences
 
@@ -291,6 +299,11 @@ Après la suppression d'une classe, d'un élève, d'une évaluation, d'un évén
 <img src="docs/screenshots/mobile-dashboard.png" width="260"> <img src="docs/screenshots/mobile-student.png" width="260">
 
 Sur téléphone, une **barre inférieure** donne accès aux 4 entrées principales ; le reste se trouve dans la feuille **« Plus »**. Les zones tactiles sont agrandies et la barre de recherche reste visible en haut de l'écran.
+
+### Sauvegardes et synchronisation
+
+- **Sauvegarde automatique quotidienne** (7 jours + 4 semaines conservés), chiffrée comme vos données, restaurable en un clic depuis les Paramètres.
+- **Plusieurs appareils** (ordinateur) : choisissez un dossier iCloud, OneDrive, Google Drive ou Dropbox. iTeach y dépose une copie **toujours chiffrée** (mot de passe obligatoire) et propose de charger la version plus récente enregistrée sur un autre appareil. En cas de modifications des deux côtés, c'est vous qui choisissez : rien n'est écrasé automatiquement.
 
 ### Paramètres
 
