@@ -46,6 +46,7 @@ pub fn Dashboard() -> Element {
                 ("zap", "dashboard.qa_quiz", Page::InClass),
                 ("sparkles", "dashboard.qa_sheet", Page::Generator),
                 ("calendar", "dashboard.qa_agenda", Page::Agenda),
+                ("book", "journal.qa", Page::Journal),
             ] {
                 button { key: "{key}", class: "qa", onclick: move |_| app.go(page.clone()),
                     span { class: "qa-icon", Icon { name: icon } }
@@ -80,6 +81,40 @@ pub fn Dashboard() -> Element {
                     class: "btn ghost",
                     onclick: move |_| app.mutate(|d| d.dashboard = iteach_core::model::default_dashboard()),
                     {app.t("dashboard.reset")}
+                }
+            }
+        }
+        {
+            let today = crate::platform::today();
+            let due: Vec<(String, String, String)> = {
+                let data = app.data.read();
+                iteach_core::journal::homework_due(&data, today, 7)
+                    .iter()
+                    .flat_map(|c| c.items.iter())
+                    .take(4)
+                    .map(|e| {
+                        (
+                            e.id.clone(),
+                            format!(
+                                "{} · {}",
+                                e.due.map(|d| d.format("%d/%m").to_string()).unwrap_or_default(),
+                                data.class(&e.class_id).map(|c| c.name.as_str()).unwrap_or("")
+                            ),
+                            e.homework.clone(),
+                        )
+                    })
+                    .collect()
+            };
+            rsx! {
+                if !due.is_empty() {
+                    Card { title: app.t("journal.dash_title"),
+                        for (id, head, text) in due {
+                            div { key: "{id}", class: "journal-hw",
+                                b { "{head}" }
+                                div { class: "journal-text", "{text}" }
+                            }
+                        }
+                    }
                 }
             }
         }

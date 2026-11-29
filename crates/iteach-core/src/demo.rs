@@ -487,6 +487,104 @@ pub fn demo_data(lang: Lang) -> Data {
     data.slots
         .push(slot(4, t(14, 50), t(15, 40), &s3, "sciences", "Labo 2"));
 
+    // Journal de classe : quelques cours récents avec devoirs.
+    {
+        let journal_entry =
+            |class: &Class,
+             subject: &str,
+             date: NaiveDate,
+             content: String,
+             homework: String,
+             due: Option<NaiveDate>,
+             next_steps: String| crate::journal::Entry {
+                id: new_id(),
+                class_id: class.id.clone(),
+                subject: Some(subject.into()),
+                date,
+                slot_id: None,
+                content,
+                homework,
+                due,
+                document_ids: vec![],
+                next_steps,
+            };
+        data.journal.push(journal_entry(
+            &p5,
+            "mathematiques",
+            d(2026, 11, 26),
+            pick(
+                lang,
+                "Addition de fractions de même dénominateur\nProblèmes du livre p. 48",
+                "Breuken met dezelfde noemer optellen\nProbleemoplossing p. 48",
+                "Addition von Brüchen mit gleichem Nenner\nTextaufgaben S. 48",
+                "Adding fractions with the same denominator\nWord problems p. 48",
+            ),
+            pick(
+                lang,
+                "Exercices 3 et 4 p. 49",
+                "Oefeningen 3 en 4 p. 49",
+                "Übungen 3 und 4 S. 49",
+                "Exercises 3 and 4 p. 49",
+            ),
+            Some(d(2026, 11, 30)),
+            pick(
+                lang,
+                "Fractions de dénominateurs différents",
+                "Breuken met verschillende noemers",
+                "Brüche mit verschiedenen Nennern",
+                "Fractions with different denominators",
+            ),
+        ));
+        data.journal.push(journal_entry(
+            &p5,
+            "francais",
+            d(2026, 11, 27),
+            pick(
+                lang,
+                "Le passé composé : accord du participe passé",
+                "De voltooid verleden tijd: verbuiging",
+                "Das Perfekt: Bildung des Partizips",
+                "The present perfect: forming the participle",
+            ),
+            pick(
+                lang,
+                "Apprendre la leçon de conjugaison",
+                "De les over werkwoorden leren",
+                "Die Konjugationsregel lernen",
+                "Learn the conjugation lesson",
+            ),
+            Some(d(2026, 12, 1)),
+            String::new(),
+        ));
+        data.journal.push(journal_entry(
+            &s3,
+            "mathematiques",
+            d(2026, 11, 26),
+            pick(
+                lang,
+                "Équations du premier degré à une inconnue",
+                "Eerstegraadsvergelijkingen met één onbekende",
+                "Lineare Gleichungen mit einer Unbekannten",
+                "Linear equations with one unknown",
+            ),
+            pick(
+                lang,
+                "Série d'exercices 2 (feuille distribuée)",
+                "Oefenreeks 2 (uitgedeeld blad)",
+                "Übungsserie 2 (ausgeteiltes Blatt)",
+                "Exercise set 2 (handout)",
+            ),
+            Some(d(2026, 12, 1)),
+            pick(
+                lang,
+                "Équations avec parenthèses",
+                "Vergelijkingen met haakjes",
+                "Gleichungen mit Klammern",
+                "Equations with brackets",
+            ),
+        ));
+    }
+
     data.events.push(Event {
         id: new_id(),
         title: pick(
