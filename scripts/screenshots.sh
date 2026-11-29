@@ -27,7 +27,7 @@ shot() { # shot <lang> <page> <fichier>
   echo "✓ $OUT/$file"
 }
 
-for page in dashboard classes class student encode documents generator planning settings; do
+for page in dashboard classes class student encode live documents generator planning direction settings; do
   shot fr "$page" "$page.png"
 done
 for lang in nl de en; do
@@ -36,7 +36,7 @@ done
 
 # GIF : visite guidée et les 4 langues.
 magick -delay 220 -loop 0 \
-  "$OUT"/{dashboard,class,student,encode,generator,planning}.png -resize 900x "$OUT/tour.gif"
+  "$OUT"/{dashboard,class,student,encode,live,generator,planning,direction}.png -resize 900x "$OUT/tour.gif"
 magick -delay 160 -loop 0 \
   "$OUT"/dashboard.png "$OUT"/dashboard-{nl,de,en}.png -resize 900x "$OUT/languages.gif"
 rm -rf "$TMP"

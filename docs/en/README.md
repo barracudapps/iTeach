@@ -1,0 +1,129 @@
+# iTeach (English)
+
+**The everyday assistant for Belgian teachers**: grade entry, personalised advice, documents, worksheets, live quizzes, planning across several schools and timetable generation for school management. Your data stays on your device.
+
+[![CI](https://github.com/barracudapps/iTeach/actions/workflows/ci.yml/badge.svg)](https://github.com/barracudapps/iTeach/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/barracudapps/iTeach)](https://github.com/barracudapps/iTeach/releases/latest)
+[![MIT licence](https://img.shields.io/github/license/barracudapps/iTeach)](../../LICENSE)
+
+![iTeach tour](../screenshots/tour.gif)
+
+[Français](../../README.md) · [Nederlands](../nl/README.md) · [Deutsch](../de/README.md)
+
+## Why iTeach?
+
+- **Less time on marking and admin**: fast grade entry, automatic averages and trends, suggested report-card comments, parent contact log, class council summary.
+- **Differentiation and reasonable accommodations**: rule-based advice (remediation, PIA, CPMS/CLB/Kaleido, differentiation), adapted worksheets, extended time in quizzes.
+- **Teaching in several schools**: day plan with travel times between schools, weekly timetable, substitute-teacher pack.
+- **Belgian context**: nursery to university, special needs education, CEFA, IFAPME/Syntra/ZAWM, adult/evening education, academies, university colleges and ESA. Available in French, Dutch, German and English with Belgian vocabulary.
+
+![The four languages](../screenshots/languages.gif)
+
+## Installation
+
+Download the latest version from [Releases](https://github.com/barracudapps/iTeach/releases/latest).
+
+| Platform | File |
+|---|---|
+| Windows | `.msi` |
+| macOS | `.dmg` |
+| Linux | `.AppImage` or `.deb` |
+| Android | `.apk` |
+| iOS | No ready-to-install file: Apple signing is required. CI only produces an **unsigned** build; sign it with your own developer account (Xcode/TestFlight). |
+
+Binaries are not yet code-signed, so Windows and macOS may show a warning on first launch.
+
+## Getting started
+
+A four-step wizard asks for your name, your teaching levels (groups), your subjects and your first class. You can also load fictitious **demo data** to explore, and remove it later in Settings.
+
+## Features
+
+### Configurable dashboard
+
+![Dashboard](../screenshots/dashboard.png)
+
+Show, hide and reorder blocks: class averages, distribution, class and pupil progress, pupils to follow, advice, *My day*, upcoming events, latest assessments.
+
+### Classes and pupils
+
+![Classes](../screenshots/classes.png)
+![Class](../screenshots/class.png)
+
+Create classes, import a pupil list pasted from Excel, ProEco or Smartschool, export to CSV (Belgian Excel format).
+
+### Fast grade entry
+
+![Grade entry](../screenshots/encode.png)
+
+Belgian "total points" method, with **Abs.** (absent) and **Disp.** (exempt) marks excluded from averages.
+
+### Pupil page, advice and follow-up
+
+![Pupil](../screenshots/student.png)
+
+Progress chart, accommodations, rule-based advice (not AI), suggested report-card comments, parent contact log and liaison sheet. These are decision aids and do not replace your professional judgement.
+
+### Documents and collaboration
+
+![Documents](../screenshots/documents.png)
+
+Centralise and share documents; collaboration packages (`.iteach`) are encrypted whenever they contain pupil data.
+
+### Worksheet, test and homework generator
+
+![Generator](../screenshots/generator.png)
+
+13 exercise types, 3 levels, answer key, adapted version for reasonable accommodations and a question bank.
+
+### Live quizzes ("En classe")
+
+![Live](../screenshots/live.png)
+
+Multiple choice, true/false, short answer, numeric, poll and word cloud; teacher-paced or self-paced; anonymous questions and exit tickets; document download; extended time for accommodations; results can become grades. Also: fair random picker, groups (random, heterogeneous, homogeneous) and timer.
+
+**How it works**
+
+1. Join the same Wi-Fi as your pupils, or switch on your own hotspot (iTeach can show a Wi-Fi QR code).
+2. Start a session: iTeach shows a QR code and an access key.
+3. Pupils scan the QR code with their camera and enter the key. Nothing to install.
+4. Run the quiz and review results live.
+
+Limitation: the local traffic uses plain **HTTP**; use a trusted network such as your own hotspot.
+
+### Planning
+
+![Planning](../screenshots/planning.png)
+
+Day plan with travel times between schools (usual traffic or Belgian rush hours), "I'm at this place at this time" start, trip calculator (home, schools, PSE medical visits, outings), departure time for outings, weekly timetable, places with geocoding, and timetable sharing by link, SMS or QR code. Travel times are **estimates**.
+
+### Direction mode
+
+![Direction](../screenshots/direction.png)
+
+Generates timetables across several schools with constraints: availability, maximum load, special rooms, double periods, co-teaching, travel time between schools, Wednesday afternoon off and gap minimisation. A conflict report shows what could not be placed. Each teacher receives their timetable as an **SMS link** that opens iTeach and fills in their schedule (on Android you may need to paste the link). The **activity staffing check** verifies the pupil/adult ratio, required qualifications (first aid, lifeguard), busy staff and suggests alternatives. Ratios are indicative: each school governing body sets its own.
+
+### Settings
+
+![Settings](../screenshots/settings.png)
+
+## Security and privacy
+
+Data is stored locally only: no account, no server, no telemetry. Optional encryption at rest (Argon2id + XChaCha20-Poly1305), lock screen and encrypted backups. Live quizzes are limited to the local network and protected by an access key. Schedule links never contain pupil data. See [SECURITY.md](../../SECURITY.md) (in French) for details and known limitations.
+
+## Updates
+
+A tagged version triggers the tests; only if they pass is the release published. The desktop app then detects and installs the update. On Android, install the new `.apk`.
+
+## Development
+
+```bash
+cargo test -p iteach-core --all-features
+cargo run -p iteach
+```
+
+Environment variables: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`. Contributions: see [CONTRIBUTING.md](../../CONTRIBUTING.md) (in French).
+
+## Licence
+
+[MIT](../../LICENSE)

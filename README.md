@@ -1,0 +1,299 @@
+# iTeach
+
+**L'assistant quotidien des enseignants belges** : encodage des points, conseils personnalisés, documents, fiches d'exercices, quiz en direct, planning entre plusieurs écoles et génération d'horaires pour les directions. Vos données restent sur votre appareil.
+
+[![CI](https://github.com/barracudapps/iTeach/actions/workflows/ci.yml/badge.svg)](https://github.com/barracudapps/iTeach/actions/workflows/ci.yml)
+[![Dernière version](https://img.shields.io/github/v/release/barracudapps/iTeach)](https://github.com/barracudapps/iTeach/releases/latest)
+[![Licence MIT](https://img.shields.io/github/license/barracudapps/iTeach)](LICENSE)
+
+![Visite guidée d'iTeach](docs/screenshots/tour.gif)
+
+**Autres langues de la documentation :** [Nederlands](docs/nl/README.md) · [Deutsch](docs/de/README.md) · [English](docs/en/README.md)
+
+---
+
+## Sommaire
+
+1. [Pourquoi iTeach ?](#pourquoi-iteach-)
+2. [Installation](#installation)
+3. [Premiers pas](#premiers-pas)
+4. [Fonctionnalités](#fonctionnalités)
+5. [Quiz en direct : comment ça marche](#quiz-en-direct--comment-ça-marche)
+6. [Mode Direction](#mode-direction)
+7. [Sécurité et vie privée](#sécurité-et-vie-privée)
+8. [Mises à jour](#mises-à-jour)
+9. [Développement](#développement)
+10. [Licence](#licence)
+
+---
+
+## Pourquoi iTeach ?
+
+Le quotidien d'un enseignant déborde largement de la classe. iTeach rassemble en un seul outil, pensé pour l'enseignement en Belgique, ce qui est aujourd'hui éparpillé entre tableurs, dossiers, messages et notes papier.
+
+| Difficulté courante | Ce que propose iTeach |
+|---|---|
+| Le temps passé à encoder et à corriger | Encodage rapide des points (méthode du total en points), gestion de « Abs. » et « Disp. », moyennes et tendances calculées automatiquement. |
+| La rédaction des commentaires de bulletin | Commentaires de bulletin suggérés à partir des résultats, à relire et adapter. |
+| La différenciation et les aménagements raisonnables | Aménagements notés sur la fiche de l'élève, conseils (remédiation, PIA, CPMS/CLB/Kaleido, différenciation), version adaptée des fiches, temps majoré lors des quiz. |
+| La charge administrative | Journal des contacts avec les parents, fiche de liaison, résumé pour le conseil de classe, centralisation des documents. |
+| Enseigner dans plusieurs écoles | Planning de la journée avec temps de trajet entre établissements, horaire hebdomadaire, calcul de trajet. |
+| Les remplacements | Dossier de remplacement sans note individuelle, partage d'horaire par lien, SMS ou QR code. |
+| La préparation de fiches et de contrôles | Générateur de fiches, interros et devoirs avec corrigé et banque de questions. |
+
+iTeach couvre les réalités belges : de la maternelle à l'université, l'enseignement spécialisé, le CEFA, l'IFAPME/Syntra/ZAWM, la promotion sociale et les cours du soir, les académies, les hautes écoles et les ESA. L'application existe en **français, néerlandais, allemand et anglais**, avec le vocabulaire propre à chaque Communauté.
+
+![Les quatre langues d'iTeach](docs/screenshots/languages.gif)
+
+---
+
+## Installation
+
+Téléchargez la dernière version sur la page [Releases](https://github.com/barracudapps/iTeach/releases/latest).
+
+| Plateforme | Fichier à télécharger |
+|---|---|
+| Windows | Installeur `.msi` |
+| macOS | Image disque `.dmg` |
+| Linux | `.AppImage` (portable) ou `.deb` (Debian, Ubuntu) |
+| Android | `.apk` (autoriser l'installation d'applications de sources inconnues) |
+| iOS | Pas de fichier prêt à installer (voir ci-dessous) |
+
+**À savoir**
+
+- Les binaires ne sont pas encore signés (Authenticode, notarisation Apple). Windows et macOS peuvent donc afficher un avertissement au premier lancement ; il faut confirmer l'ouverture manuellement.
+- **iOS** : l'installation exige une signature Apple. La CI ne produit qu'une version **non signée** ; pour l'installer, il faut la compiler et la signer avec votre propre compte développeur (Xcode, ou TestFlight si vous diffusez une version signée à votre équipe).
+
+---
+
+## Premiers pas
+
+Au premier lancement, un assistant en quatre étapes vous guide :
+
+1. **Bienvenue** : indiquez votre nom tel qu'il apparaîtra sur les fiches.
+2. **Enseignement** : choisissez un ou plusieurs groupes d'enseignement ; la liste des matières s'adapte.
+3. **Matières** : cochez vos cours ou ajoutez-en un qui ne figure pas dans la liste.
+4. **Première classe** : créez votre première classe (facultatif).
+
+Vous préférez explorer d'abord ? Le bouton **« Découvrir avec des données de démo »** charge des données entièrement fictives. Elles peuvent être supprimées à tout moment dans **Paramètres**.
+
+La navigation principale comprend : *Tableau de bord*, *Classes*, *Encodage*, *Documents*, *Fiches*, *Planning*, *En classe*, *Direction* et *Paramètres*.
+
+---
+
+## Fonctionnalités
+
+### Tableau de bord configurable
+
+![Tableau de bord](docs/screenshots/dashboard.png)
+
+Le tableau de bord se compose de blocs que vous affichez, masquez et réordonnez via **Personnaliser** : moyenne de chaque classe, répartition des moyennes, évolution d'une classe ou d'un élève, élèves à suivre, conseils personnalisés, **Ma journée**, prochains événements et dernières évaluations. Un filtre permet de limiter l'affichage à une classe.
+
+### Classes et élèves
+
+![Liste des classes](docs/screenshots/classes.png)
+
+- Une classe est rattachée à un établissement, à un groupe d'enseignement, à une année et à une liste de matières.
+- **Import d'une liste d'élèves** : collez une liste depuis Excel, ProEco, Smartschool… (une ligne par élève, « NOM;Prénom » ; point-virgule, virgule ou tabulation acceptés), avec aperçu avant import.
+- **Export CSV** au format Excel belge.
+- Un **résumé pour le conseil de classe** est disponible par classe.
+
+![Page d'une classe](docs/screenshots/class.png)
+
+### Encodage rapide des points
+
+![Encodage des points](docs/screenshots/encode.png)
+
+- Création d'une évaluation : intitulé, matière, type, date, total (« Sur »), pondération et période/bulletin.
+- Saisie directe des points élève par élève, selon la **méthode du total en points** habituelle en Belgique.
+- Mentions **Abs.** (absent) et **Disp.** (dispensé), qui n'entrent pas dans la moyenne.
+- Moyenne, dispersion, tendance et répartition calculées automatiquement.
+- Les points d'un quiz en direct peuvent être transformés en évaluation (voir [En classe](#quiz-en-direct--comment-ça-marche)).
+
+### Fiche d'élève, conseils et suivi
+
+![Fiche d'élève](docs/screenshots/student.png)
+
+La fiche d'un élève réunit :
+
+- la **moyenne par matière** et un **graphique de progression** ;
+- les **aménagements raisonnables** et les remarques ;
+- des **conseils pédagogiques personnalisés**, produits par des règles transparentes appliquées à ses résultats (et non par une IA) : remédiation, PIA, orientation vers le CPMS, le CLB ou Kaleido selon la Communauté, différenciation ;
+- des **commentaires de bulletin suggérés**, à relire et à adapter ;
+- le **journal des contacts avec les parents** ;
+- une **fiche de liaison** à transmettre à un collègue ou à un service.
+
+Les conseils et les commentaires sont des aides à la décision : ils ne remplacent pas votre jugement professionnel.
+
+### Documents et collaboration
+
+![Documents](docs/screenshots/documents.png)
+
+- **Centralisation** de vos documents (programmes, préparations, modèles) dans iTeach.
+- **Partage** et **paquets de collaboration** au format `.iteach`. Un paquet contenant des données d'élèves (une fiche de liaison, par exemple) exige un mot de passe et est **chiffré** ; communiquez ce mot de passe par un autre canal que le fichier.
+- **Dossier de remplacement** pour un collègue qui vous remplace : sans note individuelle.
+
+### Générateur de fiches, interros et devoirs
+
+![Générateur de fiches](docs/screenshots/generator.png)
+
+- **13 types d'exercices** et **3 niveaux** de difficulté.
+- Fiches d'exercices, interros et devoirs, avec **corrigé**.
+- **Version adaptée** pour les aménagements raisonnables.
+- **Banque de questions** réutilisable.
+
+### Quiz en direct (« En classe »)
+
+![En classe](docs/screenshots/live.png)
+
+Des quiz interactifs auxquels les élèves répondent depuis leur propre appareil, sans compte ni installation. Voir la section [dédiée](#quiz-en-direct--comment-ça-marche).
+
+| Fonction | Détail |
+|---|---|
+| Types de questions | Choix multiple, vrai/faux, réponse courte, numérique, sondage, nuage de mots |
+| Rythme | Mené par l'enseignant ou à son propre rythme |
+| Questions anonymes | Questions des élèves, tickets de sortie |
+| Documents | Téléchargement d'un document depuis l'appareil de l'élève |
+| Aménagements | Temps majoré pour les élèves concernés |
+| Résultats | Transformables en points dans l'encodage |
+
+### Outils de classe
+
+- **Tirage au sort équitable** : chacun passe avant que quelqu'un repasse.
+- **Groupes** : aléatoires, hétérogènes ou homogènes (selon les résultats).
+- **Minuteur**.
+
+### Planning
+
+![Planning](docs/screenshots/planning.png)
+
+- **Ma journée** : le plan du jour avec les **temps de trajet entre écoles**, selon la circulation habituelle ou les heures de pointe belges.
+- **« Je suis à tel endroit à telle heure »** : indiquez où vous êtes et à quelle heure ; iTeach recalcule le trajet qui suit.
+- **Calculateur de trajet** : domicile, écoles, visites médicales PSE, sorties scolaires.
+- **Sorties scolaires** : heure de départ à prévoir pour arriver à l'heure.
+- **Horaire hebdomadaire** et gestion des écoles et lieux (géocodage des adresses).
+- **Partage d'horaire** par lien, SMS ou QR code ; l'import demande toujours une confirmation.
+
+Limites : les temps de trajet sont des **estimations** (ils ne tiennent pas compte des incidents ni des travaux). Le géocodage et le calcul d'itinéraire passent par des services en ligne facultatifs ; sans connexion, le reste de l'application fonctionne normalement.
+
+### Mode Direction
+
+![Mode Direction](docs/screenshots/direction.png)
+
+Voir la section [Mode Direction](#mode-direction).
+
+### Paramètres
+
+![Paramètres](docs/screenshots/settings.png)
+
+Langue, groupes d'enseignement et matières, établissements, chiffrement et verrouillage, sauvegardes chiffrées, mises à jour, export et suppression complète de vos données.
+
+---
+
+## Quiz en direct : comment ça marche
+
+Le quiz est servi **depuis votre appareil** sur le réseau local : il n'y a ni serveur iTeach, ni compte, ni application à installer pour les élèves.
+
+1. **Connectez-vous au même Wi-Fi que vos élèves**, ou activez le **point d'accès (partage de connexion) de votre téléphone ou de votre ordinateur**. iTeach peut afficher un **QR code Wi-Fi** pour que les élèves rejoignent ce point d'accès.
+2. Dans **En classe**, préparez ou choisissez un quiz, puis lancez la session.
+3. iTeach affiche un **QR code** et une **clé d'accès**.
+4. Les élèves **scannent le QR code** avec l'appareil photo de leur téléphone ou tablette (ou saisissent l'adresse et la clé) : la page s'ouvre dans leur navigateur.
+5. Vous menez le quiz question par question, ou laissez les élèves avancer à leur rythme.
+6. Les résultats s'affichent en direct ; à la fin, vous pouvez les **transformer en points** dans l'encodage.
+
+**Limites à connaître**
+
+- Le trafic local utilise **HTTP**, non chiffré : préférez un réseau de confiance, par exemple votre propre point d'accès.
+- Certains Wi-Fi d'école isolent les appareils les uns des autres ; le point d'accès de l'enseignant contourne ce problème.
+- Le serveur s'arrête à la fin de la session. Les protections (clé obligatoire, blocage après essais erronés, etc.) sont détaillées dans [SECURITY.md](SECURITY.md).
+
+---
+
+## Mode Direction
+
+Destiné aux directions et aux responsables d'horaires, le mode **Direction** génère des horaires pour **plusieurs établissements** à la fois.
+
+**Génération d'horaires.** Vous décrivez les enseignants, les classes, les locaux et les cours ; iTeach tient compte de contraintes :
+
+- disponibilités des enseignants et charge maximale ;
+- locaux spécialisés (laboratoire, gymnase, informatique…) ;
+- doubles périodes et cours en co-enseignement ;
+- **temps de trajet entre écoles** pour les enseignants itinérants ;
+- **mercredi après-midi libre** ;
+- réduction des heures creuses.
+
+Un **rapport de conflits** liste ce qui n'a pas pu être placé et pourquoi, afin que vous puissiez ajuster les contraintes ou trancher à la main.
+
+**Envoi aux enseignants par SMS.** Chaque enseignant reçoit son horaire sous forme de **lien**. En l'ouvrant, iTeach s'ouvre (ou s'installe) et **remplit automatiquement son horaire**, après confirmation. Le lien ne contient jamais de données d'élèves. Sur Android, l'ouverture automatique du lien dépend du système ; si elle échoue, copiez le lien et collez-le dans iTeach.
+
+**Vérification d'encadrement d'une activité.** Pour une sortie ou une activité, iTeach vérifie :
+
+- le **ratio élèves/adultes** ;
+- les **qualifications requises** (secourisme, brevet de sauveteur…) ;
+- les membres du personnel **déjà occupés** à ce moment ;
+- et propose des **suggestions** pour compléter l'équipe.
+
+Les ratios proposés sont **indicatifs** : ils sont fixés par chaque pouvoir organisateur et doivent être adaptés à votre règlement.
+
+---
+
+## Sécurité et vie privée
+
+| Domaine | En bref |
+|---|---|
+| Données | Stockées **uniquement sur votre appareil** : pas de compte, pas de serveur iTeach, pas de télémétrie. |
+| Chiffrement | Optionnel et recommandé : mot de passe (Argon2id) et chiffrement authentifié XChaCha20-Poly1305. Sans le mot de passe, les données sont **irrécupérables**. |
+| Verrouillage | Écran de verrouillage au démarrage et verrouillage manuel. |
+| Sauvegardes | Chiffrées avec le même mot de passe quand le chiffrement est actif. |
+| Quiz en direct | Réseau local uniquement, clé d'accès obligatoire, protections contre les essais répétés. |
+| Partage | Les liens d'horaire ne contiennent aucune donnée d'élève ; les paquets avec données d'élèves sont chiffrés. |
+| Services en ligne | Facultatifs (géocodage, itinéraires, vérification des mises à jour) ; ils ne reçoivent jamais de données d'élèves. |
+
+Le détail, les limites connues et la procédure de signalement d'une vulnérabilité se trouvent dans [SECURITY.md](SECURITY.md). Conservez votre mot de passe en lieu sûr et activez le chiffrement du disque de votre appareil.
+
+---
+
+## Mises à jour
+
+Les versions suivent le [versionnage sémantique](https://semver.org/lang/fr/). Le circuit est entièrement automatisé :
+
+1. une version est **étiquetée** (tag `vX.Y.Z`) ;
+2. la CI exécute **tous les tests** ; en cas d'échec, rien n'est publié ;
+3. la **release** GitHub est créée, avec les installeurs de chaque plateforme et des notes générées depuis l'historique Git ;
+4. l'application de bureau **détecte la nouvelle version et se met à jour** depuis l'application.
+
+Sur Android, installez la nouvelle `.apk` depuis la page Releases. La mise à jour automatique est téléchargée en HTTPS ; elle ne vérifie pas encore de signature cryptographique supplémentaire (voir [SECURITY.md](SECURITY.md)).
+
+---
+
+## Développement
+
+iTeach est écrit en Rust avec [Dioxus](https://dioxuslabs.com/). La logique métier (`crates/iteach-core`) est indépendante de l'interface (`crates/iteach-app`) et couverte par des tests.
+
+```bash
+cargo test -p iteach-core --all-features   # tests de la logique métier
+cargo run -p iteach                        # application de bureau
+
+# Mobile (depuis crates/iteach-app, avec Dioxus CLI)
+dx serve --platform android
+dx bundle --release --platform android|ios|desktop
+```
+
+Variables d'environnement utiles pour le développement et les démonstrations :
+
+| Variable | Rôle |
+|---|---|
+| `ITEACH_DEMO=fr\|nl\|de\|en` | Démarre avec les données de démonstration dans la langue choisie |
+| `ITEACH_PAGE=<page>` | Ouvre directement une page (`class`, `student`, `encode`, `classes`…) |
+| `ITEACH_TODAY=AAAA-MM-JJ` | Simule la date du jour |
+| `ITEACH_DATA_DIR=<dossier>` | Remplace le dossier de données (tests, démo, version portable) |
+
+Les captures d'écran de cette documentation se régénèrent avec `scripts/screenshots.sh` (macOS ; voir [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+Les contributions sont les bienvenues : lisez [CONTRIBUTING.md](CONTRIBUTING.md) (convention de commits, branches, traductions, publication).
+
+---
+
+## Licence
+
+[MIT](LICENSE) © barracudapps
