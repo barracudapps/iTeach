@@ -16,7 +16,11 @@ pub const STEPS: [Step; 14] = [
     (Some("live"), Some(|| Page::InClass), "live"),
     (Some("attendance"), Some(|| Page::Attendance), "attendance"),
     (Some("journal"), Some(|| Page::Journal), "journal"),
-    (Some("progression"), Some(|| Page::Progression), "progression"),
+    (
+        Some("progression"),
+        Some(|| Page::Progression),
+        "progression",
+    ),
     (Some("agenda"), Some(|| Page::Agenda), "agenda"),
     (Some("documents"), Some(|| Page::Documents), "documents"),
     (Some("generator"), Some(|| Page::Generator), "generator"),

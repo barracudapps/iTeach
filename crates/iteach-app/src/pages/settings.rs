@@ -123,6 +123,7 @@ pub fn Settings() -> Element {
         }
         crate::pages::security::PreferencesCard {}
         crate::pages::learning::TemplatesCard {}
+        crate::pages::messages::TemplatesCard {}
         crate::pages::security::SecurityCard {}
         Card { title: app.t("settings.data"),
             p { class: "muted small", {app.ta("settings.data_location", &[("path", dir.display().to_string())])} }

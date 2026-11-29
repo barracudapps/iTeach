@@ -96,6 +96,13 @@ pub fn StudentPage(id: String) -> Element {
         Card { title: app.ta("advice.for_student", &[("name", student.first_name.clone())]), class: "advice-card",
             AdviceList { items: tips }
         }
+        // Clé = élève : l'état local des cartes est réinitialisé à chaque changement d'élève.
+        for sid in std::iter::once(id.clone()) {
+            Fragment { key: "{sid}",
+                crate::pages::pia::PiaCard { student_id: sid.clone() }
+                crate::pages::messages::MessageComposer { student_id: sid.clone() }
+            }
+        }
         crate::pages::student_extra::StudentExtras { id: id.clone() }
         div { class: "two-cols",
             Card { title: app.t("student.results"),

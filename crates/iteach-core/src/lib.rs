@@ -56,8 +56,8 @@ pub mod model;
 #[cfg(feature = "online")]
 pub mod online;
 pub mod pia;
-pub mod progression;
 pub mod planning;
+pub mod progression;
 pub mod reminders;
 pub mod reports;
 pub mod rng;
