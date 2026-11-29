@@ -53,7 +53,7 @@ Téléchargez la dernière version sur la page [Releases](https://github.com/bar
 
 | Plateforme | Fichier à télécharger |
 |---|---|
-| Windows | Installeur `.msi` |
+| Windows | Installeur `.exe` (`…-setup.exe`) |
 | macOS | Image disque `.dmg` |
 | Linux | `.AppImage` (portable) ou `.deb` (Debian, Ubuntu) |
 | Android | `.apk` (autoriser l'installation d'applications de sources inconnues) |

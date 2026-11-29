@@ -118,7 +118,7 @@ impl Release {
         } else if cfg!(target_os = "macos") {
             &[".dmg"]
         } else if cfg!(target_os = "windows") {
-            &[".msi", "-setup.exe"]
+            &["-setup.exe", ".msi"]
         } else if cfg!(target_os = "linux") {
             &[".AppImage", ".deb"]
         } else {

@@ -20,7 +20,7 @@ section PERF "⚡ Performances"
 section REF "♻️ Refactorisation"
 section REM "🗑️ Suppressions"
 echo "### 📦 Installation"
-echo "- **Windows** : \`.msi\` · **macOS** : \`.dmg\` · **Linux** : \`.AppImage\` / \`.deb\` · **Android** : \`.apk\`"
+echo "- **Windows** : \`-setup.exe\` · **macOS** : \`.dmg\` · **Linux** : \`.AppImage\` / \`.deb\` · **Android** : \`.apk\`"
 echo "- Les versions de bureau déjà installées se mettent à jour depuis l'application (Paramètres › Mises à jour)."
 echo
 if [[ -n "$PREV" ]]; then

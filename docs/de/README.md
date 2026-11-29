@@ -25,7 +25,7 @@ Laden Sie die neueste Version unter [Releases](https://github.com/barracudapps/i
 
 | Plattform | Datei |
 |---|---|
-| Windows | `.msi` |
+| Windows | `…-setup.exe` |
 | macOS | `.dmg` |
 | Linux | `.AppImage` oder `.deb` |
 | Android | `.apk` |

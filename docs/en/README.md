@@ -25,7 +25,7 @@ Download the latest version from [Releases](https://github.com/barracudapps/iTea
 
 | Platform | File |
 |---|---|
-| Windows | `.msi` |
+| Windows | `…-setup.exe` |
 | macOS | `.dmg` |
 | Linux | `.AppImage` or `.deb` |
 | Android | `.apk` |

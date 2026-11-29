@@ -25,7 +25,7 @@ Download de laatste versie via [Releases](https://github.com/barracudapps/iTeach
 
 | Platform | Bestand |
 |---|---|
-| Windows | `.msi` |
+| Windows | `…-setup.exe` |
 | macOS | `.dmg` |
 | Linux | `.AppImage` of `.deb` |
 | Android | `.apk` |

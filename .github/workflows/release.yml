@@ -37,10 +37,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, target: aarch64-apple-darwin, archive: tar.gz }
-          - { os: macos-latest, target: x86_64-apple-darwin, archive: tar.gz }
-          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, archive: tar.gz }
-          - { os: windows-latest, target: x86_64-pc-windows-msvc, archive: zip }
+          - { os: macos-latest, target: aarch64-apple-darwin, archive: tar.gz, packages: "--package-types macos --package-types dmg" }
+          - { os: macos-latest, target: x86_64-apple-darwin, archive: tar.gz, packages: "--package-types macos --package-types dmg" }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, archive: tar.gz, packages: "--package-types appimage --package-types deb" }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, archive: zip, packages: "--package-types nsis" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -64,13 +64,16 @@ jobs:
             tar -czf "dist/iteach-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz" -C "$(dirname $BIN)" iteach
           fi
       - uses: cargo-bins/cargo-binstall@main
-      - name: Installeurs (dmg, msi, deb, AppImage)
+      - name: Installeurs (dmg, exe, deb, AppImage)
         continue-on-error: true
         shell: bash
         working-directory: crates/iteach-app
         run: |
           cargo binstall -y --force dioxus-cli@$DX_VERSION
-          dx bundle --release --platform desktop --target ${{ matrix.target }}
+          # dx lance rust-objcopy avec LD_LIBRARY_PATH, ignoré par macOS :
+          # on indique où trouver libLLVM.dylib (sinon « Failed to strip binary »).
+          export DYLD_FALLBACK_LIBRARY_PATH="$(rustc --print sysroot)/lib"
+          dx bundle --release --platform desktop --target ${{ matrix.target }} ${{ matrix.packages }}
           find ../../target/dx -type f \( -name '*.dmg' -o -name '*.msi' -o -name '*-setup.exe' -o -name '*.deb' -o -name '*.AppImage' -o -name '*.rpm' \) \
             -exec bash -c 'for f; do cp "$f" "../../dist/$(basename "${f%.*}")-${{ matrix.target }}.${f##*.}"; done' _ {} +
       - uses: actions/upload-artifact@v4
@@ -127,6 +130,7 @@ jobs:
         working-directory: crates/iteach-app
         run: |
           cargo binstall -y --force dioxus-cli@$DX_VERSION
+          export DYLD_FALLBACK_LIBRARY_PATH="$(rustc --print sysroot)/lib"
           dx bundle --release --platform ios --target aarch64-apple-ios
           mkdir -p ../../dist
           APP=$(find ../../target/dx -type d -name '*.app' -path '*ios*' | head -1)
