@@ -30,10 +30,12 @@ Download the latest version from [Releases](https://github.com/barracudapps/iTea
 | Windows | `…-setup.exe` |
 | macOS | `.dmg` |
 | Linux | `.AppImage` or `.deb` |
-| Android | `.apk` |
+| Android | `.apk` / `.aab` |
 | iOS | No ready-to-install file: Apple signing is required. CI only produces an **unsigned** build; sign it with your own developer account (Xcode/TestFlight). |
 
 Binaries are not yet code-signed, so Windows and macOS may show a warning on first launch.
+
+Android: the release includes a **signed AAB** (Play Store) and an **`.apk`** (direct install) once the upload key is configured (see [CONTRIBUTING.md](../../CONTRIBUTING.md), in French). The Windows installer uses the WebView2 bootstrapper (instead of the ~130 MB offline installer), release binaries are about 20% smaller and Android builds are release builds.
 
 ## Getting started
 
@@ -53,6 +55,16 @@ Show, hide and reorder blocks: class averages, distribution, class and pupil pro
 ![Class](../screenshots/class.png)
 
 Create classes, import a pupil list pasted from Excel, ProEco or Smartschool, export to CSV (Belgian Excel format).
+
+### Seating plan
+
+On the class page, the **seating plan** lets you lay pupils out as in your room.
+
+- Choose the number of **rows and columns** and mark **aisles** (empty columns or seats).
+- **Drag and drop** a pupil onto a seat, or **tap two seats to swap them** (handy on tablet and phone).
+- **Automatic placement**: alphabetical, random, **mixed levels**, or **needs first** (low vision, hearing impairment and ADHD at the front).
+- Define **pairs to separate**; automatic placement keeps them apart.
+- The plan can be **printed**, for instance for a supply teacher.
 
 ### Fast grade entry
 
@@ -90,6 +102,13 @@ Declare each pupil's needs on their page: **dyslexia, dyscalculia, dyspraxia, co
 - **Classroom tips** for each need.
 
 Profiles are teaching aids; they do not replace a diagnosis or the advice of the CPM../screenshots/CLB.
+
+#### Templates per profile and automatic document adaptation
+
+- **Settings › Templates per profile**: an **editable** presentation template for each learning need, with a **live preview**.
+- Your own **Word (.docx)**, text, **Markdown** and **HTML** documents are **adapted automatically** for each profile present in the linked class when imported (or with the **"Adapt for profiles"** button). The **content stays identical**; only the layout changes: dyslexia-friendly font and spacing, never justified text, reading guide, larger print, colour-blind-safe colours, high contrast, chunking, one section per page, **instruction pictograms** for verbs such as *read*, *circle*, *calculate* (in 4 languages), steps with checkboxes and larger answer zones.
+- Versions are saved in **Documents** and suggested on the pupils' pages.
+- Limitation: **PDFs are not adapted automatically**.
 
 ### Live quizzes ("En classe")
 
@@ -131,6 +150,20 @@ A **bell icon** gathers alerts: **departure time** (based on usual traffic), upc
 ![Direction](../screenshots/direction.png)
 
 Generates timetables across several schools with constraints: availability, maximum load, special rooms, double periods, co-teaching, travel time between schools, Wednesday afternoon off and gap minimisation. A conflict report shows what could not be placed. Each teacher receives their timetable as an **SMS link** that opens iTeach and fills in their schedule (on Android you may need to paste the link). The **activity staffing check** verifies the pupil/adult ratio, required qualifications (first aid, lifeguard), busy staff and suggests alternatives. Ratios are indicative: each school governing body sets its own.
+
+### Global search and quick actions
+
+Press **Ctrl+K** (**Cmd+K** on Mac) or **/**, or click the **search bar** at the top: find a pupil, class, assessment, document, page or **quick action** in a few letters. The **dashboard** also offers **quick actions** for the most common tasks.
+
+### Undo
+
+After deleting a class, pupil, assessment, event, slot, school or task, a message at the bottom of the screen offers an **"Undo"** button that restores the item.
+
+### Mobile version
+
+<img src="../screenshots/mobile-dashboard.png" width="260"> <img src="../screenshots/mobile-student.png" width="260">
+
+On a phone, a **bottom bar** gives access to the 4 main sections; everything else is in the **"More"** sheet. Touch targets are larger and the search bar stays visible at the top.
 
 ### Settings
 

@@ -57,12 +57,15 @@ Téléchargez la dernière version sur la page [Releases](https://github.com/bar
 | Windows | Installeur `.exe` (`…-setup.exe`) |
 | macOS | Image disque `.dmg` |
 | Linux | `.AppImage` (portable) ou `.deb` (Debian, Ubuntu) |
-| Android | `.apk` (autoriser l'installation d'applications de sources inconnues) |
+| Android | `.apk` (autoriser l'installation d'applications de sources inconnues) ou `.aab` (Play Store) |
 | iOS | Pas de fichier prêt à installer (voir ci-dessous) |
 
 **À savoir**
 
 - Les binaires ne sont pas encore signés (Authenticode, notarisation Apple). Windows et macOS peuvent donc afficher un avertissement au premier lancement ; il faut confirmer l'ouverture manuellement.
+- **Android** : la release publie un **AAB signé** (pour le Play Store) et une **`.apk`** (installation directe), dès que la clé d'envoi est configurée (voir [CONTRIBUTING.md](CONTRIBUTING.md#publication-android--play-store)).
+- **Légèreté** : l'installeur Windows utilise le programme d'amorçage WebView2 (au lieu de l'installeur hors ligne d'environ 130 Mo), les binaires de release sont environ 20 % plus légers et les versions Android sont compilées en mode release (plus petites que l'ancien APK de débogage).
+
 - **iOS** : l'installation exige une signature Apple. La CI ne produit qu'une version **non signée** ; pour l'installer, il faut la compiler et la signer avec votre propre compte développeur (Xcode, ou TestFlight si vous diffusez une version signée à votre équipe).
 
 ---
@@ -102,6 +105,16 @@ Le tableau de bord se compose de blocs que vous affichez, masquez et réordonnez
 - Un **résumé pour le conseil de classe** est disponible par classe.
 
 ![Page d'une classe](docs/screenshots/class.png)
+
+### Plan de classe
+
+Sur la page d'une classe, le **plan de classe** vous laisse disposer les élèves comme dans votre local.
+
+- Choisissez le nombre de **rangées et de colonnes** et marquez des **allées** (colonnes ou cases vides).
+- **Glisser-déposer** d'un élève vers une place, ou **toucher deux places pour les échanger** (pratique sur tablette et téléphone).
+- **Placement automatique** : ordre alphabétique, aléatoire, **niveaux mélangés**, ou **besoins d'abord** (malvoyance, déficience auditive, TDA/H placés devant).
+- Des **paires à séparer** peuvent être définies : le placement automatique les éloigne.
+- **Impression** du plan pour l'afficher ou le laisser à un remplaçant.
 
 ### Encodage rapide des points
 
@@ -158,6 +171,13 @@ Déclarez sur la fiche de chaque élève ses besoins : **dyslexie, dyscalculie, 
 
 Ces profils sont des aides pédagogiques et ne remplacent ni un diagnostic ni l'avis du CPMdocs/screenshots/CLB.
 
+#### Modèles par profil et adaptation automatique des documents
+
+- **Paramètres › Modèles par profil** : pour chaque besoin d'apprentissage, un modèle de présentation **modifiable**, avec un **aperçu en direct**.
+- Vos propres documents **Word (.docx)**, texte, **Markdown** et **HTML** sont **adaptés automatiquement** pour chaque profil présent dans la classe liée, dès leur import (ou via le bouton **« Adapter pour les profils »**). Le **contenu reste identique** ; seule la mise en page change : police et interlignage adaptés aux dys, texte jamais justifié, guide de lecture, gros caractères, couleurs sûres pour le daltonisme, contraste élevé, découpage du texte, une section par page, **pictogrammes de consigne** pour les verbes comme *lis*, *entoure*, *calcule* (en 4 langues), étapes avec cases à cocher et zones de réponse agrandies.
+- Les versions produites sont enregistrées dans **Documents** et suggérées sur la fiche des élèves concernés.
+- Limite : les **PDF ne sont pas adaptés automatiquement**.
+
 ### Quiz en direct (« En classe »)
 
 ![En classe](docs/screenshots/live.png)
@@ -211,6 +231,20 @@ Une **cloche** regroupe les alertes : **heure de départ** (selon la circulation
 ![Mode Direction](docs/screenshots/direction.png)
 
 Voir la section [Mode Direction](#mode-direction).
+
+### Recherche globale et actions rapides
+
+Appuyez sur **Ctrl+K** (**Cmd+K** sur Mac) ou sur **/**, ou cliquez sur la **barre de recherche** en haut : trouvez en quelques lettres un élève, une classe, une évaluation, un document, une page ou une **action rapide** (nouvelle évaluation, nouvel événement…). Le **tableau de bord** propose lui aussi des **actions rapides** pour les gestes les plus fréquents.
+
+### Annuler une suppression
+
+Après la suppression d'une classe, d'un élève, d'une évaluation, d'un événement, d'un créneau, d'une école ou d'une tâche, un message en bas de l'écran propose **« Annuler »** : l'élément est restauré.
+
+### Version mobile
+
+<img src="docs/screenshots/mobile-dashboard.png" width="260"> <img src="docs/screenshots/mobile-student.png" width="260">
+
+Sur téléphone, une **barre inférieure** donne accès aux 4 entrées principales ; le reste se trouve dans la feuille **« Plus »**. Les zones tactiles sont agrandies et la barre de recherche reste visible en haut de l'écran.
 
 ### Paramètres
 

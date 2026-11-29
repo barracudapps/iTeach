@@ -30,10 +30,12 @@ Laden Sie die neueste Version unter [Releases](https://github.com/barracudapps/i
 | Windows | `…-setup.exe` |
 | macOS | `.dmg` |
 | Linux | `.AppImage` oder `.deb` |
-| Android | `.apk` |
+| Android | `.apk` / `.aab` |
 | iOS | Keine installierbare Datei: Eine Apple-Signatur ist erforderlich. Die CI erzeugt nur eine **unsignierte** Version; signieren Sie sie mit Ihrem eigenen Entwicklerkonto (Xcode/TestFlight). |
 
 Die Dateien sind noch nicht digital signiert; Windows und macOS können beim ersten Start eine Warnung anzeigen.
+
+Android: Die Release enthält ein **signiertes AAB** (Play Store) und eine **`.apk`** (Direktinstallation), sobald der Upload-Schlüssel eingerichtet ist (siehe [CONTRIBUTING.md](../../CONTRIBUTING.md), auf Französisch). Das Windows-Installationsprogramm nutzt den WebView2-Bootstrapper (statt ca. 130 MB offline), die Release-Dateien sind etwa 20 % leichter und Android-Builds sind Release-Builds.
 
 ## Erste Schritte
 
@@ -53,6 +55,16 @@ Blöcke ein-/ausblenden und anordnen: Klassendurchschnitte, Verteilung, Entwickl
 ![Klasse](../screenshots/class.png)
 
 Klassen anlegen, Schülerliste aus Excel, ProEco oder Smartschool einfügen, als CSV exportieren.
+
+### Sitzplan
+
+Auf der Klassenseite können Sie mit dem **Sitzplan** die Schüler anordnen wie in Ihrem Raum.
+
+- Wählen Sie die Anzahl **Reihen und Spalten** und markieren Sie **Gänge** (leere Spalten oder Plätze).
+- **Ziehen und Ablegen** eines Schülers auf einen Platz oder **zwei Plätze antippen, um sie zu tauschen** (praktisch auf Tablet und Handy).
+- **Automatische Platzierung**: alphabetisch, zufällig, **gemischte Niveaus** oder **Bedürfnisse zuerst** (Sehbehinderung, Hörbeeinträchtigung, ADHS vorne).
+- **Paare, die getrennt werden sollen**, lassen sich festlegen; die automatische Platzierung setzt sie auseinander.
+- Der Plan kann **gedruckt** werden, z. B. für eine Vertretung.
 
 ### Schnelle Noteneingabe
 
@@ -90,6 +102,13 @@ Hinterlegen Sie auf der Seite jedes Schülers dessen Bedürfnisse: **Legasthenie
 - **Unterrichtstipps** pro Bedürfnis.
 
 Profile sind pädagogische Hilfen und ersetzen weder eine Diagnose noch die Beratung durch das PMS.
+
+#### Vorlagen pro Profil und automatische Anpassung von Dokumenten
+
+- **Einstellungen › Vorlagen pro Profil**: für jedes Lernbedürfnis eine **bearbeitbare** Darstellungsvorlage mit **Live-Vorschau**.
+- Ihre eigenen **Word (.docx)**-, Text-, **Markdown**- und **HTML**-Dokumente werden beim Import **automatisch angepasst**, und zwar für jedes Profil der verknüpften Klasse (oder über die Schaltfläche **„Für Profile anpassen"**). Der **Inhalt bleibt gleich**; nur das Layout ändert sich: legasthenie-freundliche Schrift und Abstände, nie Blocksatz, Lesehilfe, größere Schrift, farbenblindsichere Farben, hoher Kontrast, Textabschnitte, ein Abschnitt pro Seite, **Aufgaben-Piktogramme** bei Verben wie *lies*, *umkreise*, *berechne* (in 4 Sprachen), Schritte mit Kontrollkästchen und größere Antwortfelder.
+- Die Versionen werden unter **Dokumente** gespeichert und auf der Seite der betroffenen Schüler vorgeschlagen.
+- Einschränkung: **PDFs werden nicht automatisch angepasst**.
 
 ### Live-Quiz ("Im Unterricht")
 
@@ -131,6 +150,20 @@ Ein **Glockensymbol** bündelt die Hinweise: **Abfahrtszeit** (nach dem übliche
 ![Schulleitung](../screenshots/direction.png)
 
 Erstellt Stundenpläne für mehrere Schulen mit Bedingungen: Verfügbarkeit, maximale Unterrichtsbelastung, Fachräume, Doppelstunden, Teamteaching, Fahrzeit zwischen Schulen, freier Mittwochnachmittag und möglichst wenige Freistunden. Ein Konfliktbericht zeigt, was nicht eingeplant werden konnte. Jede Lehrperson erhält ihren Plan als **SMS-Link**, der iTeach öffnet und den Stundenplan einträgt (unter Android muss der Link manchmal eingefügt werden). Die **Aufsichtsprüfung für Aktivitäten** kontrolliert das Verhältnis Schüler/Erwachsene, erforderliche Qualifikationen (Erste Hilfe, Rettungsschwimmer), bereits eingesetztes Personal und macht Vorschläge. Die Verhältnisse sind Richtwerte: Jeder Schulträger legt sie selbst fest.
+
+### Globale Suche und Schnellaktionen
+
+Drücken Sie **Strg+K** (**Cmd+K** am Mac) oder **/**, oder klicken Sie oben auf die **Suchleiste**: Mit wenigen Buchstaben finden Sie Schüler, Klassen, Bewertungen, Dokumente, Seiten und **Schnellaktionen**. Auch das **Dashboard** bietet **Schnellaktionen** für häufige Handgriffe.
+
+### Rückgängig machen
+
+Nach dem Löschen einer Klasse, eines Schülers, einer Bewertung, eines Termins, einer Unterrichtsstunde, einer Schule oder einer Aufgabe erscheint unten eine Meldung mit der Schaltfläche **„Rückgängig"**: Das Element wird wiederhergestellt.
+
+### Mobile Version
+
+<img src="../screenshots/mobile-dashboard.png" width="260"> <img src="../screenshots/mobile-student.png" width="260">
+
+Auf dem Handy bietet eine **untere Leiste** die 4 Hauptbereiche; alles Weitere liegt im Blatt **„Mehr"**. Die Touch-Flächen sind größer und die Suchleiste bleibt oben sichtbar.
 
 ### Einstellungen
 

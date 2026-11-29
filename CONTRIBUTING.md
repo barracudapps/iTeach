@@ -119,6 +119,17 @@ Le script vérifie que l'arbre de travail est propre, lance les tests, met à jo
 3. construit les installeurs (Windows, macOS, Linux, Android et iOS non signé) ;
 4. publie la release GitHub, avec des notes générées depuis `git log` par `scripts/release-notes.sh` (d'où l'importance de bons messages de commit).
 
+### Publication Android / Play Store
+
+La release publie, en plus des autres installeurs, un **AAB signé** (à envoyer au Play Store) et une **APK signée** (installation directe). Les deux exigent une **clé d'envoi** (upload key) configurée une fois par le propriétaire du dépôt ; sans elle, les artefacts Android signés ne sont pas publiés.
+
+1. **Créer la clé** : le propriétaire lance une seule fois `scripts/android-keystore.sh`. Le script crée la clé d'envoi **en dehors du dépôt** et enregistre la clé ainsi que son mot de passe comme **secrets GitHub**. Ne la commitez jamais et conservez-en une sauvegarde sûre.
+2. **Valider la chaîne** : `gh workflow run android-check.yml` construit et signe l'AAB et l'APK avec une **clé jetable**, sans toucher aux secrets, pour vérifier que toute la chaîne fonctionne.
+3. **Publier** : le tag `vX.Y.Z` déclenche la CI, qui signe avec la vraie clé et joint l'AAB et l'APK à la release.
+4. **Play Store** : activez **Play App Signing** (recommandé) ; Google conserve la clé de signature, et la clé d'envoi du script ne sert qu'à authentifier vos envois. Envoyez l'AAB dans la console Play.
+
+Le `versionCode` Android est **dérivé de la version SemVer** : `MAJOR*10000 + MINOR*100 + PATCH` (par exemple 0.3.0 donne 300). Il croît donc avec chaque version ; ne dépassez pas 99 pour `MINOR` et `PATCH`.
+
 ## Traductions
 
 Les quatre langues sont **obligatoires** : français (langue de référence), néerlandais, allemand, anglais.

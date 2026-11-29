@@ -30,10 +30,12 @@ Download de laatste versie via [Releases](https://github.com/barracudapps/iTeach
 | Windows | `…-setup.exe` |
 | macOS | `.dmg` |
 | Linux | `.AppImage` of `.deb` |
-| Android | `.apk` |
+| Android | `.apk` / `.aab` |
 | iOS | Geen kant-en-klaar bestand: ondertekening door Apple is vereist. De CI maakt enkel een **niet-ondertekende** build; onderteken die met uw eigen ontwikkelaarsaccount (Xcode/TestFlight). |
 
 De bestanden zijn nog niet digitaal ondertekend: Windows en macOS kunnen bij de eerste start een waarschuwing tonen.
+
+Android: de release bevat een **ondertekende AAB** (Play Store) en een **`.apk`** (rechtstreekse installatie), zodra de uploadsleutel is ingesteld (zie [CONTRIBUTING.md](../../CONTRIBUTING.md), in het Frans). Het Windows-installatieprogramma gebruikt de WebView2-bootstrapper (i.p.v. ongeveer 130 MB offline), de release-bestanden zijn ongeveer 20 % lichter en Android-builds zijn release-builds.
 
 ## Aan de slag
 
@@ -53,6 +55,16 @@ Blokken tonen, verbergen en herschikken: klasgemiddelden, spreiding, evolutie va
 ![Klas](../screenshots/class.png)
 
 Klassen aanmaken, een leerlingenlijst uit Excel, ProEco of Smartschool plakken, exporteren naar CSV.
+
+### Klasplan
+
+Op de klaspagina kun je met het **klasplan** de leerlingen indelen zoals in je lokaal.
+
+- Kies het aantal **rijen en kolommen** en markeer **gangen** (lege kolommen of plaatsen).
+- **Slepen en neerzetten** van een leerling naar een plaats, of **tik op twee plaatsen om ze te wisselen** (handig op tablet en gsm).
+- **Automatisch plaatsen**: alfabetisch, willekeurig, **gemengde niveaus** of **noden eerst** (slechtziendheid, gehoorbeperking en ADHD vooraan).
+- **Paren om te scheiden** instellen: de automatische plaatsing zet ze uit elkaar.
+- Het plan kan **afgedrukt** worden, bv. voor een vervanger.
 
 ### Snel punten invoeren
 
@@ -90,6 +102,13 @@ Geef op de fiche van elke leerling zijn behoeften aan: **dyslexie, dyscalculie, 
 - **Klastips** per behoefte.
 
 Profielen zijn didactische hulpmiddelen en vervangen geen diagnose of advies van het CLB.
+
+#### Sjablonen per profiel en automatische aanpassing van documenten
+
+- **Instellingen › Sjablonen per profiel**: voor elke leerbehoefte een **aanpasbaar** presentatiesjabloon, met **live voorbeeld**.
+- Je eigen **Word (.docx)**-, tekst-, **Markdown**- en **HTML**-documenten worden bij het importeren **automatisch aangepast** voor elk profiel in de gekoppelde klas (of via de knop **"Aanpassen voor profielen"**). De **inhoud blijft dezelfde**; enkel de lay-out verandert: dyslexievriendelijk lettertype en regelafstand, nooit uitgevulde tekst, leesliniaal, groter lettertype, kleurenblindveilige kleuren, hoog contrast, tekst in stukken, één onderdeel per pagina, **opdrachtpictogrammen** bij werkwoorden zoals *lees*, *omcirkel*, *bereken* (in 4 talen), stappen met selectievakjes en grotere antwoordzones.
+- De versies worden bewaard in **Documenten** en voorgesteld op de fiche van de betrokken leerlingen.
+- Beperking: **pdf's worden niet automatisch aangepast**.
 
 ### Live quizzen ("In de klas")
 
@@ -131,6 +150,20 @@ Een **belletje** bundelt de meldingen: **vertrektijd** (volgens het gewone verke
 ![Directie](../screenshots/direction.png)
 
 Genereert uurroosters voor meerdere scholen met beperkingen: beschikbaarheid, maximale lesopdracht, speciale lokalen, dubbele lesuren, co-teaching, reistijd tussen scholen, vrije woensdagnamiddag en zo weinig mogelijk tussenuren. Een conflictrapport toont wat niet kon worden ingepland. Elke leerkracht krijgt zijn rooster als **sms-link** die iTeach opent en het rooster invult (op Android moet u de link soms plakken). De **bezettingscontrole voor activiteiten** controleert de verhouding leerlingen/begeleiders, vereiste kwalificaties (EHBO, redder), reeds bezet personeel en doet suggesties. De verhoudingen zijn indicatief: elk schoolbestuur bepaalt ze zelf.
+
+### Algemeen zoeken en snelle acties
+
+Druk op **Ctrl+K** (**Cmd+K** op Mac) of op **/**, of klik op de **zoekbalk** bovenaan: vind met een paar letters een leerling, klas, evaluatie, document, pagina of **snelle actie**. Het **dashboard** biedt ook **snelle acties** voor de meest gebruikte handelingen.
+
+### Ongedaan maken
+
+Na het verwijderen van een klas, leerling, evaluatie, gebeurtenis, lesuur, school of taak verschijnt onderaan een melding met de knop **"Ongedaan maken"**: het item wordt hersteld.
+
+### Mobiele versie
+
+<img src="../screenshots/mobile-dashboard.png" width="260"> <img src="../screenshots/mobile-student.png" width="260">
+
+Op gsm geeft een **onderbalk** toegang tot de 4 hoofdonderdelen; de rest zit in het blad **"Meer"**. De aanraakzones zijn groter en de zoekbalk blijft bovenaan zichtbaar.
 
 ### Instellingen
 
