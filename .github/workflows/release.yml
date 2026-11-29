@@ -108,7 +108,7 @@ jobs:
         run: |
           export ANDROID_HOME="$ANDROID_SDK_ROOT" NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           cargo binstall -y --force dioxus-cli@$DX_VERSION
-          (cd crates/iteach-app && dx bundle --release --platform android)
+          scripts/android-build.sh
           scripts/android-release.sh "${GITHUB_REF_NAME#v}" dist
       - uses: actions/upload-artifact@v4
         with:

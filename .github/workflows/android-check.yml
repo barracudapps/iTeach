@@ -48,7 +48,7 @@ jobs:
           export ANDROID_KEYSTORE_BASE64="${REAL_KEYSTORE:-${TEST_KEYSTORE_BASE64:-}}"
           export ANDROID_HOME="$ANDROID_SDK_ROOT" NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           cargo binstall -y --force dioxus-cli@$DX_VERSION
-          (cd crates/iteach-app && dx bundle --release --platform android)
+          scripts/android-build.sh
           VERSION=$(grep -m1 -A1 '^\[workspace.package\]' Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p')
           scripts/android-release.sh "$VERSION" dist
           ls -la dist

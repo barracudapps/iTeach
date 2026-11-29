@@ -25,6 +25,10 @@ CODE=$(( MA * 10000 + MI * 100 + PA ))
 [ "$CODE" -ge 1 ] || CODE=1
 sed -i.bak -E "s/versionCode = [0-9]+/versionCode = $CODE/" "$BUILD"
 echo "versionCode = $CODE, versionName = $VERSION"
+# SDK cible exigé par Google Play pour les nouvelles apps et mises à jour.
+SDK=36
+sed -i.bak -E "s/(compileSdk|targetSdk) = [0-9]+/\1 = $SDK/" "$BUILD"
+grep -E "compileSdk|targetSdk|minSdk|abiFilters" "$BUILD" || true
 
 if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ]; then
   echo "::warning::Pas de clé d'upload (secrets ANDROID_*) : seul l'APK de debug est publié, pas d'AAB pour le Play Store."
@@ -70,3 +74,4 @@ cp "$AAB" "$OUT/iTeach-v$VERSION-android.aab"
 cp "$APK" "$OUT/iTeach-v$VERSION-android.apk"
 rm -f "$KEYSTORE"
 echo "✓ AAB et APK signés (versionCode $CODE)."
+unzip -l "$OUT/iTeach-v$VERSION-android.aab" | grep -E "/lib/[^/]+/" | awk '{print $4}' || true
