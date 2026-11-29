@@ -17,6 +17,9 @@ const CSS: &str = concat!(
     include_str!("../assets/agenda.css"),
     include_str!("../assets/seating.css"),
     include_str!("../assets/palette.css"),
+    include_str!("../assets/attendance.css"),
+    include_str!("../assets/journal.css"),
+    include_str!("../assets/rubric.css"),
     include_str!("../assets/animations.css")
 );
 
