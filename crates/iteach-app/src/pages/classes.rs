@@ -160,7 +160,7 @@ pub fn Classes() -> Element {
             ClassForm { existing: None, on_done: move |_| creating.set(false) }
         }
         if data.classes.is_empty() && !creating() {
-            Empty { text: app.t("classes.empty") }
+            Empty { text: app.t("classes.empty"), illustration: "classes" }
         }
         div { class: "cards",
             for c in data.classes.iter() {
@@ -366,7 +366,7 @@ pub fn ClassDetail(id: String) -> Element {
                                     let (abs, _) = stats::absences(&data, &s.id);
                                     rsx! {
                                         tr { key: "{s.id}", class: "clickable", onclick: move |_| app.go(Page::Student(sid.clone())),
-                                            td { {s.full_name()} if !s.accommodations.is_empty() { span { class: "badge", title: "{s.accommodations}", "AR" } } }
+                                            td { span { class: "name-cell", crate::components::Avatar { name: s.full_name(), size: 26 } {s.full_name()} } if !s.accommodations.is_empty() { span { class: "badge", title: "{s.accommodations}", "AR" } } }
                                             td { class: "num", if let Some(a) = avg { span { class: tone(a, th), {fmt_percent(lang, a)} } } else { "—" } }
                                             td { class: "num", Trend { value: stats::trend(&vals) } }
                                             td { class: "num", if abs > 0 { "{abs}" } }
@@ -437,13 +437,14 @@ pub fn ClassDetail(id: String) -> Element {
                 }
             }
         }
+        crate::pages::seating::SeatingPlan { class_id: id.clone() }
         Card { title: app.t("advice.title"), class: "advice-card",
             AdviceList { items: tips }
         }
         div { class: "danger-zone",
             if confirm_delete() {
                 span { {app.t("classes.confirm_delete")} }
-                button { class: "btn danger", onclick: move |_| { app.mutate(|d| d.remove_class(&id_del)); app.go(Page::Classes); }, {app.t("common.confirm")} }
+                button { class: "btn danger", onclick: move |_| { app.mutate_undoable(app.t("toast.class_deleted"), |d| d.remove_class(&id_del)); app.go(Page::Classes); }, {app.t("common.confirm")} }
                 button { class: "btn ghost", onclick: move |_| confirm_delete.set(false), {app.t("common.cancel")} }
             } else {
                 button { class: "btn ghost danger", onclick: move |_| confirm_delete.set(true), Icon { name: "trash" } {app.t("classes.delete")} }

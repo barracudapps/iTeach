@@ -56,7 +56,7 @@ fn ChooseEvaluation() -> Element {
             }
         }
         if !class_id().is_empty() && evals.is_empty() && !creating() {
-            Empty { text: app.t("grades.no_evaluations") }
+            Empty { text: app.t("grades.no_evaluations"), illustration: "quiz" }
         }
         div { class: "cards",
             for e in evals.iter().rev() {
@@ -180,7 +180,7 @@ fn EncodeGrid(id: String) -> Element {
         div { class: "danger-zone",
             if confirm_delete() {
                 span { {app.t("grades.confirm_delete")} }
-                button { class: "btn danger", onclick: move |_| { let cid = app.data.read().evaluation(&id_del).map(|e| e.class_id.clone()); app.mutate(|d| d.remove_evaluation(&id_del)); app.go(cid.map(Page::Class).unwrap_or(Page::Grades(None))); }, {app.t("common.confirm")} }
+                button { class: "btn danger", onclick: move |_| { let cid = app.data.read().evaluation(&id_del).map(|e| e.class_id.clone()); app.mutate_undoable(app.t("toast.evaluation_deleted"), |d| d.remove_evaluation(&id_del)); app.go(cid.map(Page::Class).unwrap_or(Page::Grades(None))); }, {app.t("common.confirm")} }
                 button { class: "btn ghost", onclick: move |_| confirm_delete.set(false), {app.t("common.cancel")} }
             } else {
                 button { class: "btn ghost danger", onclick: move |_| confirm_delete.set(true), Icon { name: "trash" } {app.t("grades.delete_evaluation")} }

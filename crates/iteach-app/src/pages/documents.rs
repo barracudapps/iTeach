@@ -95,8 +95,24 @@ pub fn Documents() -> Element {
                         shares: vec![],
                         adapted_for: new_needs(),
                     };
+                    let auto = app.data.peek().auto_adapt_documents
+                        && !doc.class_ids.is_empty()
+                        && doc.adapted_for.is_empty()
+                        && crate::pages::adapt_docs::supported(&name);
+                    let source = doc.clone();
                     app.mutate(|d| d.documents.push(doc));
                     added += 1;
+                    // Versions adaptées automatiques pour les profils de la classe.
+                    if auto {
+                        match crate::pages::adapt_docs::adapt_document(&app, &source, &name, &bytes)
+                        {
+                            Ok(n) if n > 0 => {
+                                app.notify(app.ta("adapt_doc.adapted", &[("count", n.to_string())]))
+                            }
+                            Ok(_) => {}
+                            Err(e) => app.error(format!("{name}: {e}")),
+                        }
+                    }
                 }
                 Err(e) => app.error(format!("{name}: {e}")),
             }
@@ -137,6 +153,7 @@ pub fn Documents() -> Element {
                 input { r#type: "file", multiple: true, onchange: on_files }
             }
             p { class: "muted small", {app.ta("documents.stored_in", &[("path", docs_dir.display().to_string())])} }
+            p { class: "muted small", {app.t("adapt_doc.auto_note")} }
         }
 
         crate::pages::collab::CollabCard {}
@@ -147,7 +164,7 @@ pub fn Documents() -> Element {
         }
 
         if docs.is_empty() {
-            Empty { text: app.t("documents.empty") }
+            Empty { text: app.t("documents.empty"), illustration: "documents" }
         }
         div { class: "cards",
             for doc in docs {
@@ -185,6 +202,26 @@ pub fn Documents() -> Element {
                                     button { class: "btn small", disabled: p_open.is_none(),
                                         onclick: move |_| if let Some(p) = &p_open { if let Err(e) = platform::open_path(p) { app.error(e) } },
                                         Icon { name: "open" } {app.t("common.open")}
+                                    }
+                                }
+                                if path.as_ref().and_then(|p| p.file_name()).and_then(|n| n.to_str()).is_some_and(crate::pages::adapt_docs::supported) && doc.adapted_for.is_empty() {
+                                    {
+                                        let src = doc.clone();
+                                        let p2 = path.clone();
+                                        rsx! {
+                                            button { class: "btn small", title: app.t("adapt_doc.unsupported"),
+                                                onclick: move |_| {
+                                                    let Some(p) = &p2 else { return };
+                                                    let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("document").to_string();
+                                                    match std::fs::read(p).map_err(|e| e.to_string()).and_then(|b| crate::pages::adapt_docs::adapt_document(&app, &src, &name, &b)) {
+                                                        Ok(0) => app.notify(app.t("adapt_doc.none")),
+                                                        Ok(n) => app.notify(app.ta("adapt_doc.adapted", &[("count", n.to_string())])),
+                                                        Err(e) => app.error(e),
+                                                    }
+                                                },
+                                                Icon { name: "sparkles" } {app.t("adapt_doc.adapt")}
+                                            }
+                                        }
                                     }
                                 }
                                 button { class: "btn small", onclick: move |_| { sharing.set(if is_sharing { None } else { Some(id1.clone()) }); share_with.set(String::new()); },

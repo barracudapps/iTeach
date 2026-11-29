@@ -315,7 +315,7 @@ fn Day() -> Element {
             }
             Card { title: format!("{} {}", weekday_name(app.lang(), chrono::Datelike::weekday(&day).number_from_monday() as u8), day.format("%d/%m/%Y")),
                 if plan.items.is_empty() {
-                    Empty { text: app.t("planning.nothing") }
+                    Empty { text: app.t("planning.nothing"), illustration: "calendar" }
                 } else {
                     div { class: "stats-inline",
                         span { Icon { name: "clock" } {app.ta("planning.total_travel", &[("minutes", plan.travel_minutes.to_string())])} }
@@ -386,7 +386,7 @@ fn Week() -> Element {
                                         div { key: "{s.id}", class: "slot", style: "--accent: {color}",
                                             div { class: "row-main",
                                                 strong { {format!("{} – {}", hm(s.start), hm(s.end))} }
-                                                button { class: "btn ghost small danger", onclick: move |_| app.mutate(|d| d.slots.retain(|x| x.id != sid)), "✕" }
+                                                button { class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| d.slots.retain(|x| x.id != sid)), "✕" }
                                             }
                                             span { "{title}" }
                                             small { class: "muted", {[place, s.room.clone()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" · ")} }
@@ -465,7 +465,7 @@ fn Schools() -> Element {
                             div { class: "row-main",
                                 input { class: "title-input", value: "{s.name}", onchange: move |e| app.mutate(|d| if let Some(x) = d.schools.iter_mut().find(|x| x.id == id1) { x.name = e.value(); x.place.label = e.value(); }) }
                                 button { class: "btn ghost small danger", title: app.t("common.delete"),
-                                    onclick: move |_| app.mutate(|d| {
+                                    onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| {
                                         d.schools.retain(|x| x.id != id2);
                                         for c in &mut d.classes { if c.school_id.as_deref() == Some(&id2) { c.school_id = None } }
                                         for sl in &mut d.slots { if sl.school_id.as_deref() == Some(&id2) { sl.school_id = None } }
@@ -572,7 +572,7 @@ fn Events() -> Element {
                             div { key: "{e.id}", class: if past { "card event-card past" } else { "card event-card" },
                                 div { class: "row-main",
                                     strong { "{e.title}" }
-                                    span { span { class: "badge", {app.t(&e.kind.key())} } button { class: "btn ghost small danger", onclick: move |_| app.mutate(|d| d.events.retain(|x| x.id != eid)), Icon { name: "trash" } } }
+                                    span { span { class: "badge", {app.t(&e.kind.key())} } button { class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| d.events.retain(|x| x.id != eid)), Icon { name: "trash" } } }
                                 }
                                 small { class: "muted", {format!("{} {} → {} · {}", weekday_name(lang, chrono::Datelike::weekday(&e.start.date()).number_from_monday() as u8), e.start.format("%d/%m/%Y %H:%M"), e.end.format("%H:%M"), if e.place.label.is_empty() { e.place.address.clone() } else { e.place.label.clone() })} }
                                 if !class_names.is_empty() { small { class: "muted", {class_names.join(", ")} } }

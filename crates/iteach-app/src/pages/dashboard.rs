@@ -40,6 +40,19 @@ pub fn Dashboard() -> Element {
                 if editing() { {app.t("dashboard.done")} } else { {app.t("dashboard.customize")} }
             }
         }
+        div { class: "quick-actions",
+            for (icon, key, page) in [
+                ("edit", "dashboard.qa_grades", Page::Grades(None)),
+                ("zap", "dashboard.qa_quiz", Page::InClass),
+                ("sparkles", "dashboard.qa_sheet", Page::Generator),
+                ("calendar", "dashboard.qa_agenda", Page::Agenda),
+            ] {
+                button { key: "{key}", class: "qa", onclick: move |_| app.go(page.clone()),
+                    span { class: "qa-icon", Icon { name: icon } }
+                    span { {app.t(key)} }
+                }
+            }
+        }
         if editing() {
             div { class: "card toolbar",
                 span { {app.t("dashboard.add_widget")} }

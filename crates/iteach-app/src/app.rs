@@ -14,7 +14,10 @@ const CSS: &str = concat!(
     include_str!("../assets/style.css"),
     include_str!("../assets/live.css"),
     include_str!("../assets/direction.css"),
-    include_str!("../assets/agenda.css")
+    include_str!("../assets/agenda.css"),
+    include_str!("../assets/seating.css"),
+    include_str!("../assets/palette.css"),
+    include_str!("../assets/animations.css")
 );
 
 fn initial_data(store: &Store) -> (Data, Option<String>, bool) {
@@ -51,6 +54,7 @@ pub fn Root() -> Element {
     let locked = use_signal(|| loaded.2);
     let pending_import = use_signal(|| None);
     let tick = use_signal(|| 0u64);
+    let undo = use_signal(|| None);
     let tour = use_signal(|| {
         (loaded.0.profile.onboarded
             && !loaded.0.profile.tutorial_done
@@ -67,6 +71,7 @@ pub fn Root() -> Element {
         pending_import,
         tick,
         tour,
+        undo,
     });
     pages::notifications::use_reminder_loop(app);
 
@@ -127,7 +132,14 @@ pub fn Root() -> Element {
                 div { class: "shell",
                     Nav {}
                     main { class: "content",
-                        div { class: "topbar", pages::notifications::NotificationBell {} }
+                        div { class: "topbar",
+                            button { class: "searchbar", onclick: move |_| pages::palette::open_palette(),
+                                Icon { name: "search" }
+                                span { {app.t("palette.open_hint")} }
+                                kbd { "Ctrl K" }
+                            }
+                            pages::notifications::NotificationBell {}
+                        }
                         UpdateBanner {}
                         {
                             match page() {
@@ -148,6 +160,7 @@ pub fn Root() -> Element {
                     }
                 }
                 ImportDialog {}
+                pages::palette::CommandPalette {}
                 pages::tutorial::Tour {}
             }
             ToastView {}
@@ -278,6 +291,10 @@ fn Nav() -> Element {
     }
     items.push(("settings", "settings", Page::Settings));
     let name = app.data.read().profile.display_name.clone();
+    let mut more = use_signal(|| false);
+    // Mobile : 4 entrées dans la barre du bas, les autres dans « Plus ».
+    const PRIMARY: [&str; 4] = ["dashboard", "classes", "grades", "live"];
+    let secondary_active = !PRIMARY.contains(&current);
     rsx! {
         nav { class: "nav",
             div { class: "brand",
@@ -288,14 +305,39 @@ fn Nav() -> Element {
                 }
                 button { class: "btn ghost small help-btn", title: app.t("tour.replay"), onclick: move |_| pages::tutorial::start(&app), Icon { name: "help" } }
             }
-            for (key, icon, page) in items {
+            for (key, icon, page) in items.iter().cloned() {
                 button {
                     key: "{key}",
-                    class: format!("nav-item{}{}", if current == key { " active" } else { "" }, if focus == Some(key) { " tour-focus" } else { "" }),
+                    class: format!(
+                        "nav-item{}{}{}",
+                        if current == key { " active" } else { "" },
+                        if focus == Some(key) { " tour-focus" } else { "" },
+                        if PRIMARY.contains(&key) { "" } else { " secondary" }
+                    ),
                     title: app.t(&format!("nav.{key}")),
-                    onclick: move |_| app.go(page.clone()),
+                    onclick: move |_| { more.set(false); app.go(page.clone()) },
                     Icon { name: icon }
                     span { {app.t(&format!("nav.{key}"))} }
+                }
+            }
+            button {
+                class: if secondary_active { "nav-item more-btn active" } else { "nav-item more-btn" },
+                onclick: move |_| more.toggle(),
+                Icon { name: "grid" }
+                span { {app.t("nav.more")} }
+            }
+            if more() {
+                div { class: "sheet-backdrop", onclick: move |_| more.set(false) }
+                div { class: "sheet",
+                    for (key, icon, page) in items.iter().filter(|(k, _, _)| !PRIMARY.contains(k)).cloned() {
+                        button {
+                            key: "{key}",
+                            class: if current == key { "sheet-item active" } else { "sheet-item" },
+                            onclick: move |_| { more.set(false); app.go(page.clone()) },
+                            Icon { name: icon }
+                            span { {app.t(&format!("nav.{key}"))} }
+                        }
+                    }
                 }
             }
         }
@@ -365,7 +407,17 @@ fn ToastView() -> Element {
                 let mut toast = app.toast;
                 toast.set(None);
             },
-            "{t.message}"
+            span { "{t.message}" }
+            if t.undo {
+                button {
+                    class: "toast-undo",
+                    onclick: move |e| {
+                        e.stop_propagation();
+                        app.undo_last();
+                    },
+                    {app.t("toast.undo")}
+                }
+            }
         }
     }
 }

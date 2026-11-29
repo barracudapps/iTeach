@@ -1,5 +1,9 @@
 //! Composants réutilisables : icônes, graphiques SVG, conseils, cartes.
 
+pub mod illustrations;
+#[allow(unused_imports)]
+pub use illustrations::{Avatar, Illustration};
+
 use crate::state::use_app;
 use dioxus::prelude::*;
 use iteach_core::advice::Advice;
@@ -66,6 +70,9 @@ fn icon_paths(name: &str) -> &'static str {
             r#"<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>"#
         }
         "clock" => r#"<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>"#,
+        "search" => {
+            r#"<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>"#
+        }
         "bell" => {
             r#"<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>"#
         }
@@ -162,9 +169,15 @@ pub fn Stat(label: String, value: String, #[props(default)] tone: String) -> Ele
 }
 
 #[component]
-pub fn Empty(text: String) -> Element {
+pub fn Empty(
+    text: String,
+    #[props(default = "empty".to_string())] illustration: String,
+) -> Element {
     rsx! {
-        p { class: "empty", "{text}" }
+        div { class: "empty",
+            Illustration { name: illustration }
+            p { "{text}" }
+        }
     }
 }
 

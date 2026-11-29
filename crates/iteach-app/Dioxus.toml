@@ -22,3 +22,9 @@ icon = [
 # Géolocalisation : point de départ « ma position actuelle » du planning.
 [permissions]
 location = { precision = "fine", description = "iTeach utilise votre position pour calculer vos temps de trajet entre écoles et vers les sorties scolaires." }
+
+# Windows : WebView2 est préinstallé sur Windows 10/11 ; on embarque seulement
+# le petit programme d'amorçage (~2 Mo) qui l'installe s'il manque, au lieu de
+# l'installeur hors ligne (~130 Mo) choisi par défaut.
+[bundle.windows]
+webview_install_mode = { EmbedBootstrapper = { silent = true } }

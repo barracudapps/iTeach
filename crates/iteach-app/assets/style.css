@@ -387,3 +387,57 @@ select { width: auto; max-width: 100%; }
 .brand .help-btn { margin-left: auto; padding: 4px; }
 .vbadge-app { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 3px 12px; font-size: 13px; font-weight: 600; }
 .chip.small-chip { font-size: 12px; padding: 3px 9px; }
+.toast { display: flex; align-items: center; gap: 14px; }
+.toast-undo { font: inherit; font-weight: 700; color: var(--accent); background: transparent; border: 0; cursor: pointer; text-transform: uppercase; letter-spacing: .03em; padding: 2px 4px; }
+.toast.error .toast-undo { color: #fff; }
+
+/* ───── Navigation « Plus » et ergonomie mobile ───── */
+.more-btn { display: none; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(10,14,22,.4); z-index: 70; }
+.sheet {
+  position: fixed; left: 8px; right: 8px; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 71;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 10px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; box-shadow: 0 -10px 40px rgba(0,0,0,.25);
+}
+.sheet-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.sheet-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+@media (max-width: 720px) {
+  .nav-item.secondary { display: none; }
+  .more-btn { display: flex; }
+  .nav { justify-content: space-between; overflow: visible; }
+  .nav-item { min-height: 56px; }
+  /* Zones tactiles ≥ 44 px, pas de zoom iOS sur les champs (16 px). */
+  .btn { min-height: 44px; }
+  .btn.small { min-height: 36px; }
+  .chip { min-height: 36px; }
+  input, select, textarea { font-size: 16px; }
+  .topbar { position: sticky; top: 0; z-index: 20; margin: -16px -16px 8px; padding: 8px 16px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+  .page-head .actions { width: 100%; }
+  .page-head .actions > * { flex: 1 1 auto; }
+  /* Tableaux : défilement horizontal plutôt que débordement. */
+  .card .table { display: block; overflow-x: auto; white-space: nowrap; }
+  .tabs { width: 100%; }
+  .drawer { width: 100vw; }
+  .content { padding-bottom: 96px; }
+}
+/* Actions rapides du tableau de bord */
+.quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: -6px 0 18px; }
+.qa { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
+.qa:hover { border-color: var(--accent); }
+.qa-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+@media (max-width: 720px) { .quick-actions { grid-template-columns: repeat(2, 1fr); } .qa { padding: 10px; font-size: 14px; } }
+.template-preview { height: 520px; min-height: 0; }
+/* Barre de recherche (palette Ctrl+K), avatars */
+.topbar { gap: 10px; align-items: center; }
+.searchbar { flex: 1; max-width: 460px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; cursor: text; text-align: left; }
+.searchbar:hover { border-color: var(--accent); }
+.searchbar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.searchbar kbd { font: inherit; font-size: 11px; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; background: var(--surface-2); }
+.name-cell { display: inline-flex; align-items: center; gap: 8px; }
+.student-head { margin-bottom: -8px; }
+@media (max-width: 720px) { .searchbar kbd { display: none; } }
+.searchbar { min-width: 0; }
+@media (max-width: 720px) {
+  .topbar { justify-content: space-between; }
+  .searchbar { max-width: none; }
+}

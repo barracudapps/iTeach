@@ -362,10 +362,18 @@ fn Setup(cfg: Cfg, server: Signal<Option<Srv>>, snap: Signal<Option<Snap>>) -> E
             })
             .map(|s| s.id.clone())
             .collect();
-        let needs: Vec<(String, Vec<iteach_core::learning::LearningNeed>)> = students
+        let adaptations: Vec<(String, iteach_core::learning::Adaptation)> = students
             .iter()
             .filter(|s| !s.needs.is_empty())
-            .map(|s| (s.id.clone(), s.needs.clone()))
+            .map(|s| {
+                (
+                    s.id.clone(),
+                    iteach_core::learning::Adaptation::for_needs_with(
+                        &s.needs,
+                        &data.adapt_templates,
+                    ),
+                )
+            })
             .collect();
         let shared: Vec<SharedFile> = data
             .documents
@@ -395,7 +403,7 @@ fn Setup(cfg: Cfg, server: Signal<Option<Srv>>, snap: Signal<Option<Snap>>) -> E
             lang,
             roster,
             extended_time,
-            needs,
+            adaptations,
         };
         let mut session = Session::new(settings, qs, Rng::time_seed());
         session.files = shared;

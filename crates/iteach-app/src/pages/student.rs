@@ -54,6 +54,7 @@ pub fn StudentPage(id: String) -> Element {
 
     rsx! {
         button { class: "btn ghost back", onclick: move |_| app.go(Page::Class(class_id.clone())), Icon { name: "back" } "{class_name}" }
+        div { class: "student-head", crate::components::Avatar { name: format!("{} {}", student.first_name, student.last_name), size: 56 } }
         PageHead { title: format!("{} {}", student.first_name, student.last_name), subtitle: data.class_label(&student.class_id) }
         div { class: "stats-row",
             Stat { label: app.t("stats.average"), value: avg.map(|a| fmt_percent(lang, a)).unwrap_or("—".into()), tone: avg.map(|a| tone(a, th)).unwrap_or("").to_string() }
@@ -156,7 +157,7 @@ pub fn StudentPage(id: String) -> Element {
         div { class: "danger-zone",
             if confirm_delete() {
                 span { {app.t("student.confirm_delete")} }
-                button { class: "btn danger", onclick: move |_| { let cid = app.data.read().student(&id5).map(|s| s.class_id.clone()); app.mutate(|d| d.remove_student(&id5)); app.go(cid.map(Page::Class).unwrap_or(Page::Classes)); }, {app.t("common.confirm")} }
+                button { class: "btn danger", onclick: move |_| { let cid = app.data.read().student(&id5).map(|s| s.class_id.clone()); app.mutate_undoable(app.t("toast.student_deleted"), |d| d.remove_student(&id5)); app.go(cid.map(Page::Class).unwrap_or(Page::Classes)); }, {app.t("common.confirm")} }
                 button { class: "btn ghost", onclick: move |_| confirm_delete.set(false), {app.t("common.cancel")} }
             } else {
                 button { class: "btn ghost danger", onclick: move |_| confirm_delete.set(true), Icon { name: "trash" } {app.t("student.delete")} }

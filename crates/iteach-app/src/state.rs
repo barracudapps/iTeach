@@ -77,6 +77,8 @@ pub struct Toast {
     pub message: String,
     pub error: bool,
     pub id: u64,
+    /// Propose « Annuler » (restaure l'instantané `AppState::undo`).
+    pub undo: bool,
 }
 
 /// Contexte applicatif. Toutes les valeurs sont des signaux (`Copy`).
@@ -95,6 +97,8 @@ pub struct AppState {
     pub tick: Signal<u64>,
     /// Étape de la visite guidée en cours (None = pas de visite).
     pub tour: Signal<Option<usize>>,
+    /// Instantané des données avant la dernière suppression (annulation).
+    pub undo: Signal<Option<Data>>,
 }
 
 impl AppState {
@@ -145,12 +149,49 @@ impl AppState {
         }
     }
 
+    /// Suppression annulable : instantané, modification, toast « Annuler ».
+    pub fn mutate_undoable(&self, message: impl Into<String>, f: impl FnOnce(&mut Data)) {
+        let mut undo = self.undo;
+        undo.set(Some(self.data.peek().clone()));
+        self.mutate(f);
+        self.show_with(message.into(), false, true);
+    }
+
+    /// Restaure les données d'avant la dernière suppression.
+    pub fn undo_last(&self) {
+        let mut undo = self.undo;
+        if let Some(previous) = undo.take() {
+            let mut data = self.data;
+            data.set(previous);
+            self.save();
+            let mut toast = self.toast;
+            toast.set(None);
+            self.notify(self.t("toast.undone"));
+        }
+    }
+
     fn show(&self, message: String, error: bool) {
+        self.show_with(message, error, false);
+    }
+
+    fn show_with(&self, message: String, error: bool, undo: bool) {
         let mut toast = self.toast;
         let id = toast.peek().as_ref().map(|t| t.id + 1).unwrap_or(1);
-        toast.set(Some(Toast { message, error, id }));
+        toast.set(Some(Toast {
+            message,
+            error,
+            id,
+            undo,
+        }));
         spawn(async move {
-            crate::platform::sleep_ms(if error { 7000 } else { 3500 }).await;
+            crate::platform::sleep_ms(if error {
+                7000
+            } else if undo {
+                8000
+            } else {
+                3500
+            })
+            .await;
             if toast.peek().as_ref().map(|t| t.id) == Some(id) {
                 toast.set(None);
             }

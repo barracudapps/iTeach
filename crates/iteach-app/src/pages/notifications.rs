@@ -67,7 +67,7 @@ pub fn NotificationBell() -> Element {
                     h2 { {app.t("notif.title")} }
                     button { class: "btn ghost small", onclick: move |_| open.set(false), "✕" }
                 }
-                if alerts.is_empty() { Empty { text: app.t("notif.empty") } }
+                if alerts.is_empty() { Empty { text: app.t("notif.empty"), illustration: "success" } }
                 ul { class: "rows",
                     for a in alerts.iter() {
                         AlertRow { key: "{a.id}", alert: a.clone(), on_open: move |_| open.set(false) }
@@ -132,7 +132,7 @@ pub fn Tasks() -> Element {
                                     input { r#type: "checkbox", checked: t.done, onchange: move |_| app.mutate(|d| if let Some(x) = d.tasks.iter_mut().find(|x| x.id == id1) { x.done = !x.done }) }
                                     span { "{t.title}" }
                                 }
-                                button { class: "btn ghost small danger", onclick: move |_| app.mutate(|d| d.tasks.retain(|x| x.id != id2)), Icon { name: "trash" } }
+                                button { class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| d.tasks.retain(|x| x.id != id2)), Icon { name: "trash" } }
                             }
                             if let Some(d) = t.due { small { class: if late { "bad" } else { "muted" }, {d.format("%d/%m/%Y %H:%M").to_string()} } }
                         }

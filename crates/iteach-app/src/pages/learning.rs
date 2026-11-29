@@ -20,7 +20,7 @@ pub fn StudentLearning(id: String) -> Element {
         .into_iter()
         .cloned()
         .collect();
-    let adaptation = learning::Adaptation::for_needs(&needs);
+    let adaptation = learning::adaptation_of(&app.data.read(), &id);
     rsx! {
         Card { title: app.t("learning.title"), class: "learning-card",
             p { class: "muted small", {app.t("learning.help")} }
@@ -174,6 +174,137 @@ pub fn DifferentiateCard(spec: SheetSpec, class_id: String, answers: bool) -> El
                 },
                 Icon { name: "sparkles" }
                 {app.t("learning.generate_pack")}
+            }
+        }
+    }
+}
+
+/// Interrupteur d'un modèle : clé du libellé, état, bascule.
+type Toggle = (
+    &'static str,
+    bool,
+    fn(&mut iteach_core::learning::Adaptation),
+);
+
+/// Modèles par profil : l'enseignant ajuste l'adaptation appliquée pour
+/// chaque besoin (fiches, quiz, documents adaptés automatiquement).
+#[component]
+pub fn TemplatesCard() -> Element {
+    use iteach_core::learning::{AdaptTemplate, Adaptation};
+    let app = use_app();
+    let lang = app.lang();
+    let mut need = use_signal(|| LearningNeed::Dyslexia);
+    let n = need();
+    let templates = app.data.read().adapt_templates.clone();
+    let a = Adaptation::template_for(n, &templates);
+    let custom = templates.iter().any(|t| t.need == n);
+    let set = move |f: &dyn Fn(&mut Adaptation)| {
+        app.mutate(|d| {
+            let mut cur = Adaptation::template_for(n, &d.adapt_templates);
+            f(&mut cur);
+            d.adapt_templates.retain(|t| t.need != n);
+            d.adapt_templates.push(AdaptTemplate {
+                need: n,
+                adaptation: cur,
+            });
+        });
+    };
+    // Aperçu : une fiche d'exemple rendue avec ce modèle.
+    let preview = {
+        let mut spec = SheetSpec::default();
+        spec.sections[0].count = 8;
+        spec.title = app.t(&n.key());
+        let sheet = generator::generate(&spec, &[], lang);
+        generator::render_versions(
+            &sheet,
+            lang,
+            false,
+            &[Version {
+                adaptation: a.clone(),
+                names: vec![],
+            }],
+        )
+    };
+    let toggles: [Toggle; 12] = [
+        ("adapt.dyslexia_font", a.dyslexia_friendly, |x| {
+            x.dyslexia_friendly = !x.dyslexia_friendly
+        }),
+        ("adapt.reading_guide", a.reading_guide, |x| {
+            x.reading_guide = !x.reading_guide
+        }),
+        ("adapt.one_per_page", a.one_section_per_page, |x| {
+            x.one_section_per_page = !x.one_section_per_page
+        }),
+        ("adapt.color_safe", a.color_safe, |x| {
+            x.color_safe = !x.color_safe
+        }),
+        ("adapt.high_contrast", a.high_contrast, |x| {
+            x.high_contrast = !x.high_contrast
+        }),
+        ("adapt.answer_space", a.large_answer_space, |x| {
+            x.large_answer_space = !x.large_answer_space
+        }),
+        ("adapt.math_aids", a.math_aids, |x| {
+            x.math_aids = !x.math_aids
+        }),
+        ("adapt.pictograms", a.pictograms, |x| {
+            x.pictograms = !x.pictograms
+        }),
+        ("adapt.structure", a.explicit_structure, |x| {
+            x.explicit_structure = !x.explicit_structure
+        }),
+        ("adapt.challenge", a.challenge, |x| {
+            x.challenge = !x.challenge
+        }),
+        ("adapt.extended_time", a.extended_time, |x| {
+            x.extended_time = !x.extended_time
+        }),
+        ("learning.single_column", a.single_column, |x| {
+            x.single_column = !x.single_column
+        }),
+    ];
+    rsx! {
+        Card { title: app.t("learning.templates_title"),
+            p { class: "muted small", {app.t("learning.templates_help")} }
+            div { class: "chips",
+                for x in LearningNeed::ALL {
+                    button { key: "{x.id()}", class: if x == n { "chip on" } else { "chip" }, onclick: move |_| need.set(x), {app.t(&x.key())} }
+                }
+            }
+            div { class: "two-cols templates",
+                div {
+                    label { class: "field",
+                        span { {app.ta("learning.font_size", &[("value", a.font_pct.to_string())])} }
+                        input { r#type: "range", min: "100", max: "200", step: "5", value: "{a.font_pct}",
+                            oninput: move |e| if let Ok(v) = e.value().parse::<u32>() { set(&move |x: &mut Adaptation| x.font_pct = v) } }
+                    }
+                    label { class: "field",
+                        span { {app.t("learning.chunk")} }
+                        select { onchange: move |e| { let v: usize = e.value().parse().unwrap_or(0); set(&move |x: &mut Adaptation| x.chunk = v) },
+                            for c in [0usize, 3, 4, 5, 6, 8] {
+                                option { key: "{c}", value: "{c}", selected: a.chunk == c, if c == 0 { {app.t("learning.chunk_none")} } else { "{c}" } }
+                            }
+                        }
+                    }
+                    div { class: "chips",
+                        for (key, on, f) in toggles {
+                            button { key: "{key}", class: if on { "chip on" } else { "chip" }, onclick: move |_| set(&f), {app.t(key)} }
+                        }
+                    }
+                    div { class: "row",
+                        if custom {
+                            span { class: "badge", {app.t("learning.template_custom")} }
+                            button { class: "btn ghost small", onclick: move |_| app.mutate(|d| d.adapt_templates.retain(|t| t.need != n)), Icon { name: "refresh" } {app.t("learning.template_reset")} }
+                        } else {
+                            span { class: "muted small", {app.t("learning.template_default")} }
+                        }
+                    }
+                    label { class: "inline",
+                        input { r#type: "checkbox", checked: app.data.read().auto_adapt_documents, onchange: move |_| app.mutate(|d| d.auto_adapt_documents = !d.auto_adapt_documents) }
+                        {app.t("learning.auto_adapt")}
+                    }
+                }
+                iframe { class: "preview template-preview", title: app.t("generator.preview"), "srcdoc": "{preview}" }
             }
         }
     }

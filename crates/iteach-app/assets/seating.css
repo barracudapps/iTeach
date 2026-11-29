@@ -1,0 +1,76 @@
+/* Plan de classe */
+.seating-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: none; border: 0; padding: 0; color: var(--text);
+  font: inherit; cursor: pointer; text-align: left;
+}
+.seating-toggle h2 { margin: 0; flex: 1; }
+.seating-toggle .icon { width: 18px; height: 18px; }
+.seating-toggle .chev { transition: transform .2s ease; color: var(--muted); }
+.seating-toggle .chev.open { transform: rotate(180deg); }
+.seating-body { margin-top: 14px; }
+.seat-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.seat-bar .label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper b { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.seat-scroll { overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
+.seat-board {
+  margin: 0 auto 10px; width: min(60%, 360px); text-align: center; padding: 6px 10px;
+  border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+  font-size: 13px; font-weight: 700; letter-spacing: .06em; border: 1px solid var(--border);
+}
+.seat-grid { display: grid; gap: 6px; width: max-content; min-width: 100%; margin: 0 auto; }
+.seat-grid.compact .seat { min-height: 44px; font-size: 11px; }
+.seat {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 68px; min-height: 54px; padding: 4px 6px; text-align: center;
+  background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 12.5px; font-weight: 600; line-height: 1.15; color: var(--text);
+  user-select: none; -webkit-user-select: none; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+.seat.filled { background: var(--surface); border-color: var(--accent); }
+.seat.filled[draggable="true"] { cursor: grab; }
+.seat.empty { border-style: dashed; color: var(--muted); font-weight: 400; }
+.seat.aisle { background: transparent; border: 1.5px dashed var(--border); opacity: .45; }
+.seat.aisle.editing { opacity: .8; }
+.seat.editing { cursor: crosshair; }
+.seat:hover:not(.aisle) { transform: translateY(-1px); box-shadow: var(--shadow); }
+.seat.picked { border-color: var(--mid); background: var(--mid-soft); box-shadow: 0 0 0 3px var(--mid-soft); }
+.seat.over { border-color: var(--good); background: var(--good-soft); }
+.seat.bad { border-color: var(--bad); background: var(--bad-soft); box-shadow: 0 0 0 2px var(--bad-soft); }
+.seat.dragging { opacity: .45; }
+.seat-badges { position: absolute; top: -6px; right: -4px; display: flex; gap: 2px; }
+.nbadge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: 10px; font-weight: 700;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+}
+.nbadge.front { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.seat-tray {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; min-height: 48px;
+  border: 1.5px dashed var(--border); border-radius: 10px; background: var(--surface-2);
+  transition: border-color .15s ease, background .15s ease;
+}
+.seat-tray.over { border-color: var(--good); background: var(--good-soft); }
+.seat-tray .seat { min-height: 34px; min-width: 0; padding: 4px 10px; }
+.seat-sub { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.seat-pairs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.seat-pair { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.seat-pair.bad { color: var(--bad); font-weight: 600; }
+.seat-pair span { flex: 1; }
+.seat-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seat-form select { flex: 1 1 140px; min-width: 0; }
+.seat-warn { color: var(--bad); font-size: 13px; margin: 6px 0; }
+.seat-selbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0;
+  padding: 8px 10px; border-radius: 10px; background: var(--mid-soft); font-size: 14px;
+}
+.seat-selbar b { flex: 1 1 auto; }
+@media (max-width: 640px) {
+  .seat { min-width: 54px; min-height: 46px; font-size: 11px; padding: 3px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seat, .seat-tray, .seating-toggle .chev { transition: none; }
+  .seat:hover:not(.aisle) { transform: none; }
+}

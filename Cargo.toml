@@ -22,3 +22,5 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 strip = true
+# Pas de déroulement de pile en release : binaire plus léger.
+panic = "abort"
