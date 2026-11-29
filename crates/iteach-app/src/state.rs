@@ -45,6 +45,17 @@ impl Page {
                 .last()
                 .map(|e| Page::Grades(Some(e.id.clone())))
                 .unwrap_or(Page::Grades(None)),
+            "rubric" => data
+                .rubrics
+                .iter()
+                .find_map(|r| r.evaluation_ids.first())
+                .map(|e| Page::Grades(Some(e.clone())))
+                .unwrap_or(Page::Grades(None)),
+            "pia" => data
+                .pias
+                .first()
+                .map(|p| Page::Student(p.student_id.clone()))
+                .unwrap_or(Page::Classes),
             "classes" => Page::Classes,
             "grades" => Page::Grades(None),
             "documents" => Page::Documents,

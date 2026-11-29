@@ -91,7 +91,8 @@ fn EncodeGrid(id: String) -> Element {
     let app = use_app();
     let lang = app.lang();
     let mut confirm_delete = use_signal(|| false);
-    let mut rubric_tab = use_signal(|| false);
+    // `ITEACH_TAB=rubric` ouvre l'onglet de la grille (captures d'écran).
+    let mut rubric_tab = use_signal(|| std::env::var("ITEACH_TAB").is_ok_and(|t| t == "rubric"));
     let data = app.data.read();
     let Some(eval) = data.evaluation(&id).cloned() else {
         return rsx! { Empty { text: app.t("common.not_found") } };

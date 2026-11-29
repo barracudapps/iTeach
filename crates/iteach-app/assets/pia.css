@@ -9,3 +9,7 @@
 .chip.pia-status-in_progress { background: var(--accent); }
 .chip.pia-status-reached { background: var(--good); border-color: var(--good); }
 .chip.pia-status-dropped { background: var(--muted); border-color: var(--muted); }
+
+.pia-card h3 { margin-top: 22px; }
+.pia-card .field { margin-top: 14px; }
+.pia-card .row { margin-top: 6px; }

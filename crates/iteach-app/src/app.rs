@@ -52,6 +52,15 @@ fn initial_data(store: &Store) -> (Data, Option<String>, bool) {
 
 #[component]
 pub fn Root() -> Element {
+    // `ITEACH_SCROLL=<px>` : position de défilement initiale (captures d'écran).
+    use_effect(|| {
+        if let Ok(y) = std::env::var("ITEACH_SCROLL") {
+            document::eval(&format!(
+                "setTimeout(()=>document.querySelector('main')?.scrollTo(0,{}),900)",
+                y.parse::<u32>().unwrap_or(0)
+            ));
+        }
+    });
     let store = use_signal(Store::default_location);
     let loaded = use_hook(|| initial_data(&store.peek()));
     let data = use_signal(|| loaded.0.clone());
