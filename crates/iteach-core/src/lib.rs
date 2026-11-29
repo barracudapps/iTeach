@@ -18,6 +18,8 @@
 //! | `live`       | Quiz interactifs en direct (QR code, clé d'accès)           |
 //! | `timetable`  | Mode Direction : génération d'horaires multi-établissements |
 //! | `crypto`     | Chiffrement des données (Argon2id + XChaCha20-Poly1305)     |
+//! | `reports`    | Commentaires de bulletin, conseil de classe, remplacement   |
+//! | `tools`      | Tirage au sort, groupes (hétérogènes, homogènes, aléatoires)|
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod advice;
@@ -34,10 +36,12 @@ pub mod model;
 #[cfg(feature = "online")]
 pub mod online;
 pub mod planning;
+pub mod reports;
 pub mod rng;
 pub mod stats;
 pub mod storage;
 pub mod timetable;
+pub mod tools;
 
 /// Version de l'application (SemVer, synchronisée avec les tags Git).
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
