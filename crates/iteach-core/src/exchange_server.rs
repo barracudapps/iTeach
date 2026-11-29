@@ -228,7 +228,11 @@ mod tests {
         // (la livraison ci-dessus a consommé l'offre)
         std::thread::sleep(Duration::from_millis(300));
         assert_eq!(srv.status(), OfferStatus::Delivered);
-        assert_eq!(fetch_offer(&offer), Err("unreachable".into()));
+        // Plus aucune livraison : l'erreur exacte dépend du système
+        // (connexion refusée ou réinitialisée), mais jamais de relevé.
+        let again = fetch_offer(&offer);
+        assert!(again.is_err(), "deuxième livraison : {again:?}");
+        assert_ne!(again, Err("wrong_key".into()));
         srv.stop();
     }
 
