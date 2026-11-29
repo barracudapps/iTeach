@@ -158,6 +158,9 @@ pub struct Profile {
     /// Rappel avant l'heure de départ (minutes).
     #[serde(default = "default_reminder")]
     pub reminder_minutes: u32,
+    /// Taille du texte de l'interface, en % (accessibilité : 90 à 130).
+    #[serde(default = "default_text_scale")]
+    pub text_scale: u32,
     /// Dossier de synchronisation (iCloud, OneDrive…) ; `None` = désactivée.
     /// Propre à l'appareil : jamais écrasé par une synchronisation.
     #[serde(default)]
@@ -168,6 +171,10 @@ pub struct Profile {
     /// Identifiant aléatoire de cet appareil (généré à l'activation).
     #[serde(default)]
     pub device_id: String,
+}
+
+fn default_text_scale() -> u32 {
+    100
 }
 
 fn default_reminder() -> u32 {
@@ -200,6 +207,7 @@ impl Default for Profile {
             tutorial_done: false,
             notifications: true,
             reminder_minutes: 15,
+            text_scale: 100,
             sync_dir: None,
             device_name: crate::sync::default_device_name(),
             device_id: String::new(),

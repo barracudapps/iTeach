@@ -143,7 +143,7 @@ pub fn Root() -> Element {
 
     rsx! {
         style { {CSS} }
-        div { class: "app", lang: lang.code(), "data-theme": app.data.read().profile.theme.id(),
+        div { class: "app", lang: lang.code(), "data-theme": app.data.read().profile.theme.id(), style: format!("zoom: {}%", app.data.read().profile.text_scale.clamp(80, 150)),
             div { class: "flag-stripe" }
             if locked() {
                 LockScreen {}
