@@ -36,6 +36,7 @@ pub enum AlertKind {
     FollowUp,
     AttendanceWarning,
     AttendanceReport,
+    PiaReview,
 }
 
 impl AlertKind {
@@ -50,6 +51,7 @@ impl AlertKind {
             AlertKind::FollowUp => "follow_up",
             AlertKind::AttendanceWarning => "attendance_warning",
             AlertKind::AttendanceReport => "attendance_report",
+            AlertKind::PiaReview => "pia_review",
         }
     }
     pub fn title_key(self) -> String {
@@ -66,6 +68,7 @@ impl AlertKind {
             AlertKind::GradesMissing => "edit",
             AlertKind::FollowUp => "message",
             AlertKind::AttendanceWarning | AlertKind::AttendanceReport => "check",
+            AlertKind::PiaReview => "calendar",
         }
     }
 }
@@ -282,6 +285,29 @@ pub fn compute(data: &Data, now: NaiveDateTime, mode: TravelMode) -> Vec<Alert> 
         });
     }
 
+    // Réunions d'évaluation du PIA (dans les 7 jours, ou passées depuis moins d'un mois).
+    for p in crate::pia::due_reviews(data, today, 7) {
+        let Some(review) = p.review else { continue };
+        if review + Duration::days(30) < today {
+            continue;
+        }
+        let name = data
+            .student(&p.student_id)
+            .map(|s| s.full_name())
+            .unwrap_or_default();
+        out.push(Alert {
+            id: format!("pia:{}:{}", p.id, review),
+            kind: AlertKind::PiaReview,
+            at: review.and_hms_opt(8, 0, 0).expect("heure"),
+            params: vec![
+                ("name".into(), name),
+                ("date".into(), review.format("%d/%m/%Y").to_string()),
+            ],
+            urgent: false,
+            target: Some(p.student_id.clone()),
+        });
+    }
+
     out.retain(|a| !data.dismissed_alerts.contains(&a.id));
     out.sort_by_key(|a| (a.kind, a.at));
     out
@@ -363,6 +389,37 @@ mod tests {
         assert!(!compute(&d, now, TravelMode::Car)
             .iter()
             .any(|x| x.kind == AlertKind::AttendanceReport));
+    }
+
+    #[test]
+    fn pia_review_alert() {
+        let mut d = demo_data(Lang::Fr);
+        let sid = d.students[0].id.clone();
+        crate::pia::create_for(
+            &mut d,
+            &sid,
+            NaiveDate::from_ymd_opt(2026, 10, 1).unwrap(),
+            Lang::Fr,
+        );
+        d.pias[0].review = NaiveDate::from_ymd_opt(2026, 12, 1);
+        let now = at(2026, 11, 26, 9, 0);
+        let a = compute(&d, now, TravelMode::Car);
+        let al = a
+            .iter()
+            .find(|x| x.kind == AlertKind::PiaReview)
+            .expect("alerte PIA");
+        assert_eq!(al.target.as_deref(), Some(sid.as_str()));
+        for lang in Lang::ALL {
+            assert!(!al.title(lang).starts_with("alert."));
+            assert!(!al.body(lang).contains('{'));
+        }
+        assert!(!compute(&d, at(2026, 11, 1, 9, 0), TravelMode::Car)
+            .iter()
+            .any(|x| x.kind == AlertKind::PiaReview));
+        d.dismissed_alerts.push(al.id.clone());
+        assert!(!compute(&d, now, TravelMode::Car)
+            .iter()
+            .any(|x| x.kind == AlertKind::PiaReview));
     }
 
     #[test]

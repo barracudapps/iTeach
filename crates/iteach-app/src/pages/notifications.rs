@@ -94,7 +94,7 @@ fn AlertRow(alert: Alert, on_open: EventHandler<()>) -> Element {
                     onclick: move |_| {
                         let page = match (kind, target.clone()) {
                             (AlertKind::GradesMissing, Some(t)) => Some(Page::Grades(Some(t))),
-                            (AlertKind::FollowUp, Some(t)) => Some(Page::Student(t)),
+                            (AlertKind::FollowUp | AlertKind::PiaReview, Some(t)) => Some(Page::Student(t)),
                             (AlertKind::Departure | AlertKind::EventSoon | AlertKind::OutingTomorrow, _) => Some(Page::Planning),
                             (AlertKind::AttendanceWarning | AlertKind::AttendanceReport, _) => Some(Page::Attendance),
                             _ => None,
