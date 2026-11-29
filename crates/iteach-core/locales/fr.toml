@@ -517,6 +517,7 @@ about = "À propos"
 about_text = "iTeach est une application libre et gratuite, conçue pour les enseignants de Belgique — de la maternelle à l'université."
 documentation = "Documentation"
 report_bug = "Signaler un problème"
+privacy_policy = "Politique de confidentialité"
 
 [update]
 available = "La version {version} d'iTeach est disponible."

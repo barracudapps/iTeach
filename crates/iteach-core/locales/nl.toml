@@ -517,6 +517,7 @@ about = "Over"
 about_text = "iTeach is een gratis en vrije app voor leerkrachten in België — van kleuterschool tot universiteit."
 documentation = "Documentatie"
 report_bug = "Een probleem melden"
+privacy_policy = "Privacybeleid"
 
 [update]
 available = "Versie {version} van iTeach is beschikbaar."

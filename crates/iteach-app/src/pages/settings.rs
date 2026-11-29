@@ -192,6 +192,7 @@ pub fn Settings() -> Element {
                 a { class: "btn ghost small", href: "https://github.com/barracudapps/iTeach", target: "_blank", "GitHub" }
                 a { class: "btn ghost small", href: "https://github.com/barracudapps/iTeach#readme", target: "_blank", {app.t("settings.documentation")} }
                 a { class: "btn ghost small", href: "https://github.com/barracudapps/iTeach/issues/new", target: "_blank", {app.t("settings.report_bug")} }
+                a { class: "btn ghost small", href: "https://github.com/barracudapps/iTeach/blob/main/PRIVACY.md", target: "_blank", {app.t("settings.privacy_policy")} }
             }
         }
     }
