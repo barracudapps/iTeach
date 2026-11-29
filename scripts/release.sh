@@ -11,5 +11,5 @@ cargo test --workspace --all-features
 perl -0pi -e "s/(\[workspace\.package\]\nversion = \")[^\"]+/\${1}$VERSION/" Cargo.toml
 cargo update --workspace --quiet
 git commit -am "[REL] iteach: v$VERSION"
-git tag -a "v$VERSION" -F <(scripts/release-notes.sh HEAD | sed "s/HEAD/v$VERSION/")
+git tag -a --cleanup=verbatim "v$VERSION" -F <(scripts/release-notes.sh HEAD | sed "s/HEAD/v$VERSION/")
 echo "✓ v$VERSION prête. Publiez avec : git push --follow-tags"
