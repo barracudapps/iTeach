@@ -24,7 +24,8 @@ shot() { # shot <lang> <page> <fichier> [thème]
   id=$("$TMP/winid" | awk 'NR==1{print $1}')
   screencapture -x -o -l "$id" "$TMP/raw.png"
   kill "$pid"; wait "$pid" 2>/dev/null || true
-  magick "$TMP/raw.png" -resize 1400x "$OUT/$file"
+  magick "$TMP/raw.png" -resize "${RESIZE:-1400x}" "$OUT/$file"
+  command -v pngquant >/dev/null && pngquant --quality 65-90 --skip-if-larger --force --ext .png "$OUT/$file" || true
   echo "✓ $OUT/$file"
 }
 
@@ -39,10 +40,16 @@ for page in dashboard student agenda generator; do
   shot fr "$page" "$page-light.png" light
 done
 
+# Format mobile (fenêtre étroite) : barre de navigation du bas.
+export ITEACH_WINDOW_SIZE=400x860 RESIZE=400x
+shot fr dashboard "mobile-dashboard.png" light
+shot fr student "mobile-student.png" dark
+unset ITEACH_WINDOW_SIZE RESIZE
+
 # GIF : visite guidée et les 4 langues.
 magick -delay 220 -loop 0 \
-  "$OUT"/{dashboard,dashboard-light,class,student,student-light,encode,live,agenda,agenda-light,generator,planning,direction}.png -resize 900x "$OUT/tour.gif"
+  "$OUT"/{dashboard,dashboard-light,class,student,student-light,encode,live,agenda,agenda-light,generator,planning,direction}.png -resize 900x -layers Optimize -colors 128 "$OUT/tour.gif"
 magick -delay 160 -loop 0 \
-  "$OUT"/dashboard.png "$OUT"/dashboard-{nl,de,en}.png -resize 900x "$OUT/languages.gif"
+  "$OUT"/dashboard.png "$OUT"/dashboard-{nl,de,en}.png -resize 900x -layers Optimize -colors 128 "$OUT/languages.gif"
 rm -rf "$TMP"
 echo "Terminé."
