@@ -1,0 +1,50 @@
+/* Grilles critériées */
+.rubric-list { display: grid; gap: 8px; margin-top: 12px; }
+.rubric-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.rubric-crit { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin-top: 12px; display: grid; gap: 6px; }
+.rubric-crit-head, .rubric-level { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rubric-crit-head .grow, .rubric-level .grow { flex: 1 1 200px; min-width: 0; }
+.rubric-level > input:first-child { flex: 0 1 150px; min-width: 100px; }
+.rubric-level input.pts, .rubric-w input { width: 70px; flex: 0 0 70px; }
+.rubric-w { display: flex; align-items: center; gap: 6px; }
+.rubric-level { border-left: 4px solid var(--border); padding-left: 8px; }
+.rubric-level.lv0, .seg.lv0 { border-color: var(--bad); }
+.rubric-level.lv1, .seg.lv1 { border-color: var(--mid); }
+.rubric-level.lv2, .seg.lv2 { border-color: var(--accent); }
+.rubric-level.lv3, .seg.lv3 { border-color: var(--good); }
+
+.rubric-student { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-top: 8px; padding: 0 12px; }
+.rubric-student summary { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 0; cursor: pointer; }
+.rubric-student[open] summary { border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.rubric-row { display: grid; grid-template-columns: minmax(110px, 18%) 1fr; gap: 8px; align-items: center; padding: 6px 0; }
+.rubric-crit-name { font-weight: 600; }
+.rubric-levels { display: flex; gap: 6px; flex-wrap: wrap; }
+.lvl { flex: 1 1 110px; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 8px; font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 10px; cursor: pointer; }
+.lvl small { color: var(--muted); font-size: 11px; }
+.lvl:hover { border-color: var(--accent); }
+.lvl:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.lvl.on { font-weight: 700; }
+.lvl.on.lv0 { background: var(--bad-soft); border-color: var(--bad); }
+.lvl.on.lv1 { background: var(--mid-soft); border-color: var(--mid); }
+.lvl.on.lv2 { background: var(--info-soft); border-color: var(--accent); }
+.lvl.on.lv3 { background: var(--good-soft); border-color: var(--good); }
+.rubric-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--border); margin-top: 6px; }
+.rubric-live { font-variant-numeric: tabular-nums; }
+.rubric-fb { margin: 0 0 10px; }
+
+.rubric-dist { display: grid; grid-template-columns: minmax(110px, 22%) 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+.rubric-dist-name { font-size: 13px; font-weight: 600; }
+.rubric-bar { display: flex; gap: 2px; height: 26px; border-radius: 8px; overflow: hidden; background: var(--surface-2, var(--bg)); }
+.rubric-bar .seg { display: flex; align-items: center; justify-content: center; min-width: 22px; font-size: 12px; font-weight: 700; color: #fff; }
+.rubric-bar .seg.lv0 { background: var(--bad); }
+.rubric-bar .seg.lv1 { background: var(--mid); }
+.rubric-bar .seg.lv2 { background: var(--accent); }
+.rubric-bar .seg.lv3 { background: var(--good); }
+.rubric-bar .seg.none { background: var(--border); color: var(--text); }
+.rubric-weak { font-weight: 600; color: var(--bad); margin: 8px 0 0; }
+.rubric-tabs { display: flex; gap: 6px; margin: 0 0 12px; }
+
+@media (max-width: 640px) {
+  .rubric-row, .rubric-dist { grid-template-columns: 1fr; }
+  .lvl { flex-basis: calc(50% - 6px); }
+}

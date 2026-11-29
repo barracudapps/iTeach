@@ -3,6 +3,7 @@
 
 use crate::components::{tone, Card, Empty, Icon, PageHead, Select, Stat};
 use crate::pages::classes::EvaluationForm;
+use crate::pages::rubric::{RubricEditor, RubricGrading};
 use crate::state::{use_app, Page};
 use dioxus::prelude::*;
 use iteach_core::i18n::{fmt_number, fmt_percent, parse_number};
@@ -29,6 +30,7 @@ fn ChooseEvaluation() -> Element {
             .unwrap_or_default()
     });
     let mut creating = use_signal(|| false);
+    let mut library = use_signal(|| false);
     let th = data.profile.pass_threshold;
     let classes: Vec<(String, String)> = data
         .classes
@@ -45,7 +47,11 @@ fn ChooseEvaluation() -> Element {
     rsx! {
         PageHead { title: app.t("nav.grades"), subtitle: app.t("grades.subtitle"),
             Select { value: class_id(), options: classes.clone(), onchange: move |v| { class_id.set(v); creating.set(false); } }
+            button { class: if library() { "btn on" } else { "btn" }, onclick: move |_| library.toggle(), Icon { name: "grid" } {app.t("rubric.title")} }
             button { class: "btn primary", disabled: class_id().is_empty(), onclick: move |_| creating.toggle(), Icon { name: "plus" } {app.t("grades.new_evaluation")} }
+        }
+        if library() {
+            RubricEditor {}
         }
         if classes.is_empty() {
             Empty { text: app.t("classes.empty") }
@@ -85,6 +91,7 @@ fn EncodeGrid(id: String) -> Element {
     let app = use_app();
     let lang = app.lang();
     let mut confirm_delete = use_signal(|| false);
+    let mut rubric_tab = use_signal(|| false);
     let data = app.data.read();
     let Some(eval) = data.evaluation(&id).cloned() else {
         return rsx! { Empty { text: app.t("common.not_found") } };
@@ -116,6 +123,13 @@ fn EncodeGrid(id: String) -> Element {
             Stat { label: app.t("stats.min_max"), value: summary.as_ref().map(|s| format!("{} – {}", fmt_number(lang, s.min * max, 2), fmt_number(lang, s.max * max, 2))).unwrap_or("—".into()) }
             Stat { label: app.t("stats.success_rate"), value: summary.as_ref().map(|s| fmt_percent(lang, s.success_rate)).unwrap_or("—".into()) }
         }
+        div { class: "rubric-tabs",
+            button { class: if !rubric_tab() { "chip on" } else { "chip" }, onclick: move |_| rubric_tab.set(false), {app.t("rubric.tab_grades")} }
+            button { class: if rubric_tab() { "chip on" } else { "chip" }, onclick: move |_| rubric_tab.set(true), {app.t("rubric.tab_rubric")} }
+        }
+        if rubric_tab() {
+            RubricGrading { evaluation_id: id.clone() }
+        } else {
         Card {
             p { class: "muted small", {app.t("grades.help")} }
             table { class: "table encode",
@@ -176,6 +190,7 @@ fn EncodeGrid(id: String) -> Element {
                     }
                 }
             }
+        }
         }
         div { class: "danger-zone",
             if confirm_delete() {
