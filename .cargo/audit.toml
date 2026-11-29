@@ -1,0 +1,9 @@
+# Configuration de `cargo audit` (voir SECURITY.md).
+[advisories]
+ignore = [
+    # curve25519-dalek 4.1.3 (backend AVX-512) : la crate figure dans
+    # Cargo.lock uniquement parce que self_update déclare zipsign-api comme
+    # dépendance optionnelle (fonctionnalité « faible »), mais elle n'est
+    # jamais compilée : `cargo tree -i curve25519-dalek --target all` est vide.
+    "RUSTSEC-2026-0620",
+]

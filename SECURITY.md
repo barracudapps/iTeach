@@ -26,6 +26,7 @@ Merci de **ne pas ouvrir d'issue publique**. Utilisez l'onglet *Security › Rep
 - Les fichiers importés dans « Documents » ne sont pas chiffrés par iTeach : activez le chiffrement du disque de l'appareil (BitLocker, FileVault, chiffrement Android/iOS).
 - L'effacement de la copie en clair est « au mieux » : les SSD et systèmes de fichiers journalisés peuvent conserver des fragments.
 - Les binaires ne sont pas encore signés (Authenticode, notarisation Apple) ; la mise à jour automatique ne vérifie pas encore de signature cryptographique en plus du HTTPS (prévu : signatures `zipsign`).
+- `RUSTSEC-2026-0620` (`curve25519-dalek` 4.1.3) est ignoré dans `.cargo/audit.toml` : la crate n'apparaît dans `Cargo.lock` que comme dépendance optionnelle non activée de `self_update` (signatures zipsign) et n'est jamais compilée dans iTeach (`cargo tree -i curve25519-dalek --target all` ne renvoie rien).
 - `cargo audit` signale des avertissements (pas des vulnérabilités) sur des crates non maintenues ou « unsound » tirées indirectement par la pile graphique (gtk/glib sous Linux, `rand` 0.7, `paste`, `fxhash`, `proc-macro-error`) et sur `chrono` (marquée non maintenue) : ils sont suivis et seront résolus avec les mises à jour de Dioxus et des dépendances.
 
 ## RGPD
