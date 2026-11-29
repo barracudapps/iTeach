@@ -75,7 +75,10 @@ pub fn Attendance() -> Element {
         std::iter::once((String::new(), app.t("attendance.whole_half")))
             .chain(slots.iter().map(|s| {
                 let label = if s.label.is_empty() {
-                    s.subject.clone().unwrap_or_default()
+                    s.subject
+                        .as_deref()
+                        .map(|id| data.subject_name(id, app.lang()))
+                        .unwrap_or_default()
                 } else {
                     s.label.clone()
                 };

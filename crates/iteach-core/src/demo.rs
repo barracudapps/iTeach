@@ -585,6 +585,57 @@ pub fn demo_data(lang: Lang) -> Data {
         ));
     }
 
+    // Présences : quelques absences dans la classe de primaire.
+    {
+        use crate::attendance::{set_mark, Half, Mark};
+        let pupils: Vec<String> = data
+            .students_of(&p5.id)
+            .iter()
+            .map(|s| s.id.clone())
+            .collect();
+        if let [a, b, c, ..] = pupils.as_slice() {
+            for (day, half) in [
+                (9, Half::Am),
+                (9, Half::Pm),
+                (13, Half::Am),
+                (17, Half::Am),
+                (17, Half::Pm),
+                (20, Half::Am),
+            ] {
+                set_mark(
+                    &mut data,
+                    a,
+                    d(2026, 11, day),
+                    half,
+                    None,
+                    Mark::Absent,
+                    0,
+                    "",
+                );
+            }
+            set_mark(
+                &mut data,
+                b,
+                d(2026, 11, 24),
+                Half::Am,
+                None,
+                Mark::Excused,
+                0,
+                "",
+            );
+            set_mark(
+                &mut data,
+                c,
+                d(2026, 11, 26),
+                Half::Am,
+                None,
+                Mark::Late,
+                10,
+                "",
+            );
+        }
+    }
+
     data.events.push(Event {
         id: new_id(),
         title: pick(
