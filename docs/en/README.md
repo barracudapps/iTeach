@@ -64,6 +64,14 @@ Create classes, import a pupil list pasted from Excel, ProEco or Smartschool, ex
 
 - Daily automatic backup (encrypted like your data) and, on desktop, sync through an iCloud, OneDrive, Google Drive or Dropbox folder: always encrypted, and nothing is ever overwritten automatically.
 
+### School trips
+
+- Full trip file from the calendar: parental consent, cost per pupil and payments, supervisors, checklist; printable consent slips (in the family's language), day-of list with medical notes, and payment sheet.
+
+### Pupils to keep an eye on
+
+- Early-warning signals (results, decline, absences, needs without a plan, no parent contact) with explanations and concrete actions; a decision aid, not a verdict.
+
 ### Seating plan
 
 On the class page, the **seating plan** lets you lay pupils out as in your room.

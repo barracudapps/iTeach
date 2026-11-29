@@ -64,6 +64,14 @@ Klassen aanmaken, een leerlingenlijst uit Excel, ProEco of Smartschool plakken, 
 
 - Dagelijkse automatische back-up (versleuteld zoals je gegevens) en, op de computer, synchronisatie via een iCloud-, OneDrive-, Google Drive- of Dropbox-map: altijd versleuteld, en niets wordt automatisch overschreven.
 
+### Uitstappen
+
+- Volledig dossier vanuit de agenda: toestemmingen van de ouders, kostprijs per leerling en betalingen, begeleiders, checklist; afdrukbare strookjes (in de taal van het gezin), daglijst met medische info en betalingsoverzicht.
+
+### Leerlingen om op te volgen
+
+- Vroegtijdige signalen (resultaten, daling, afwezigheden, noden zonder plan, geen oudercontact) met uitleg en concrete acties; een hulpmiddel, geen oordeel.
+
 ### Klasplan
 
 Op de klaspagina kun je met het **klasplan** de leerlingen indelen zoals in je lokaal.

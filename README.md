@@ -170,6 +170,12 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 - Champs remplis automatiquement (élève, classe, absences, devoirs, prochaine sortie) ; message rédigé **dans la langue de la famille** (FR, NL, DE, EN), quelle que soit la langue de l'app.
 - Ouverture dans votre messagerie ou copie ; trace résumée dans le journal des contacts. iTeach n'envoie rien lui-même.
 
+### Élèves à suivre
+
+- Détection précoce du décrochage, à partir des données encodées : moyenne sous le seuil, baisse, chute soudaine, échecs récents, absences injustifiées, retards, besoins sans PIA, absence de contact avec les parents.
+- Chaque élève reçoit un niveau (à suivre, à soutenir, prioritaire), des raisons chiffrées et des pistes d'action (parents, entretien, remédiation, CPMS, PIA, conseil de classe). Les règles sont transparentes : c'est une aide à la décision, pas un verdict.
+- Visible sur le tableau de bord, la page de la classe et la fiche de l'élève.
+
 ### Fiche d'élève, conseils et suivi
 
 ![Fiche d'élève](docs/screenshots/student.png)
@@ -266,6 +272,12 @@ Limites : les temps de trajet sont des **estimations** (ils ne tiennent pas comp
 - D'après le journal de classe, iTeach indique si vous êtes **en avance ou en retard** (en périodes).
 - Import d'une liste collée (« Fractions ; 6 »), copie vers une classe parallèle, export imprimable.
 
+### Sorties scolaires
+
+- Depuis l'agenda, « Gérer la sortie » ouvre un dossier complet : autorisations parentales, coût par élève (total moins subsides, arrondi aux 10 cents) et paiements, élèves participants, accompagnateurs nécessaires selon le taux d'encadrement, check-list de préparation.
+- Documents imprimables : **talons-réponses** dans la langue de la famille, **liste du jour** (seul document qui reprend les remarques médicales et le numéro d'urgence), suivi des paiements.
+- Rappel des autorisations manquantes dans la semaine qui précède.
+
 ### Agenda et calendrier
 
 ![Agenda](docs/screenshots/agenda.png)
@@ -311,7 +323,7 @@ Sur téléphone, une **barre inférieure** donne accès aux 4 entrées principal
 
 Langue, **thème** (clair, sombre, automatique), groupes d'enseignement et matières, établissements, chiffrement et verrouillage, sauvegardes chiffrées, mises à jour, export et suppression complète de vos données.
 
-### Thème clair, sombre ou automatique
+### Thème clair, sombre ou automatique, taille du texte
 
 ![Tableau de bord, thème clair](docs/screenshots/dashboard-light.png)
 

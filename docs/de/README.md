@@ -64,6 +64,14 @@ Klassen anlegen, Schülerliste aus Excel, ProEco oder Smartschool einfügen, als
 
 - Tägliche automatische Sicherung (verschlüsselt wie Ihre Daten) und am Computer Synchronisierung über einen iCloud-, OneDrive-, Google-Drive- oder Dropbox-Ordner: immer verschlüsselt, nichts wird automatisch überschrieben.
 
+### Ausflüge
+
+- Vollständige Akte aus dem Kalender: Einverständniserklärungen, Kosten pro Schüler und Zahlungen, Begleitpersonen, Checkliste; druckbare Rückantworten (in der Sprache der Familie), Tagesliste mit medizinischen Hinweisen und Zahlungsübersicht.
+
+### Schüler im Blick behalten
+
+- Frühwarnsignale (Ergebnisse, Rückgang, Abwesenheiten, Bedürfnisse ohne Förderplan, kein Elternkontakt) mit Begründung und konkreten Maßnahmen; eine Entscheidungshilfe, kein Urteil.
+
 ### Sitzplan
 
 Auf der Klassenseite können Sie mit dem **Sitzplan** die Schüler anordnen wie in Ihrem Raum.
