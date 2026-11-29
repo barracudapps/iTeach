@@ -129,7 +129,7 @@ fn search(app: &AppState, query: &str) -> Vec<Item> {
     };
     let mut groups: Vec<Vec<Item>> = vec![Vec::new(); 6];
 
-    let pages: [(Page, &str, &str); 12] = [
+    let pages: [(Page, &str, &str); 13] = [
         (Page::Dashboard, "home", "nav.dashboard"),
         (Page::Classes, "users", "nav.classes"),
         (Page::Grades(None), "edit", "nav.grades"),
@@ -139,6 +139,7 @@ fn search(app: &AppState, query: &str) -> Vec<Item> {
         (Page::InClass, "zap", "nav.live"),
         (Page::Attendance, "check", "nav.attendance"),
         (Page::Journal, "book", "nav.journal"),
+        (Page::Progression, "layers", "nav.progression"),
         (Page::Agenda, "calendar", "nav.agenda"),
         (Page::Direction, "grid", "nav.direction"),
         (Page::Settings, "settings", "nav.settings"),

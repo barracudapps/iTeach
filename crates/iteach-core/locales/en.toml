@@ -3,6 +3,7 @@
 name = "iTeach"
 
 [nav]
+progression = "Year plan"
 attendance = "Attendance"
 journal = "Class log"
 more = "More"

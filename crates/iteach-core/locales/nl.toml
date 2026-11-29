@@ -3,6 +3,7 @@
 name = "iTeach"
 
 [nav]
+progression = "Jaarplanning"
 attendance = "Aanwezigheden"
 journal = "Klasagenda"
 more = "Meer"

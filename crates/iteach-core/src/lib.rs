@@ -30,6 +30,9 @@
 //! | `attendance` | Prise des présences, demi-jours, alertes d'absentéisme    |
 //! | `journal`    | Journal de classe / cahier de matières, devoirs            |
 //! | `rubric`     | Grilles d'évaluation critériées                             |
+//! | `progression`| Planification annuelle sur les cours disponibles           |
+//! | `pia`        | Plan individuel d'apprentissage, aménagements raisonnables  |
+//! | `messages`   | Modèles de messages aux familles                            |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod adapt;
@@ -48,9 +51,12 @@ pub mod learning;
 pub mod live;
 #[cfg(feature = "live")]
 pub mod live_server;
+pub mod messages;
 pub mod model;
 #[cfg(feature = "online")]
 pub mod online;
+pub mod pia;
+pub mod progression;
 pub mod planning;
 pub mod reminders;
 pub mod reports;

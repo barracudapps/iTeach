@@ -21,6 +21,7 @@ pub enum Page {
     InClass,
     Attendance,
     Journal,
+    Progression,
     Direction,
     Settings,
 }
@@ -52,6 +53,7 @@ impl Page {
             "live" => Page::InClass,
             "attendance" => Page::Attendance,
             "journal" => Page::Journal,
+            "progression" => Page::Progression,
             "agenda" => Page::Agenda,
             "direction" => Page::Direction,
             "settings" => Page::Settings,
@@ -71,6 +73,7 @@ impl Page {
             Page::InClass => "live",
             Page::Attendance => "attendance",
             Page::Journal => "journal",
+            Page::Progression => "progression",
             Page::Agenda => "agenda",
             Page::Direction => "direction",
             Page::Settings => "settings",

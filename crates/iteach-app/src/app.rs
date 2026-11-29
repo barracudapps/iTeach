@@ -20,6 +20,9 @@ const CSS: &str = concat!(
     include_str!("../assets/attendance.css"),
     include_str!("../assets/journal.css"),
     include_str!("../assets/rubric.css"),
+    include_str!("../assets/progression.css"),
+    include_str!("../assets/pia.css"),
+    include_str!("../assets/messages.css"),
     include_str!("../assets/animations.css")
 );
 
@@ -157,6 +160,7 @@ pub fn Root() -> Element {
                                 Page::InClass => rsx! { pages::live::InClass {} },
                                 Page::Attendance => rsx! { pages::attendance::Attendance {} },
                                 Page::Journal => rsx! { pages::journal::Journal {} },
+                                Page::Progression => rsx! { pages::progression::Progression {} },
                                 Page::Agenda => rsx! { pages::agenda::Agenda {} },
                                 Page::Direction => rsx! { pages::direction::Direction {} },
                                 Page::Settings => rsx! { pages::settings::Settings {} },
@@ -288,6 +292,7 @@ fn Nav() -> Element {
         ("live", "zap", Page::InClass),
         ("attendance", "check", Page::Attendance),
         ("journal", "book", Page::Journal),
+        ("progression", "layers", Page::Progression),
         ("agenda", "calendar", Page::Agenda),
         ("documents", "folder", Page::Documents),
         ("generator", "sparkles", Page::Generator),

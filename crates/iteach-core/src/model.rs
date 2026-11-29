@@ -797,6 +797,15 @@ pub struct Data {
     /// Niveaux attribués avec les grilles critériées.
     #[serde(default)]
     pub rubric_scores: Vec<crate::rubric::Score>,
+    /// Planification annuelle (séquences par classe et matière).
+    #[serde(default)]
+    pub progression: Vec<crate::progression::Sequence>,
+    /// Plans individuels d'apprentissage.
+    #[serde(default)]
+    pub pias: Vec<crate::pia::Pia>,
+    /// Modèles de messages aux familles créés par l'enseignant.
+    #[serde(default)]
+    pub message_templates: Vec<crate::messages::Template>,
 }
 
 impl Default for Data {
@@ -826,6 +835,9 @@ impl Default for Data {
             journal: vec![],
             rubrics: vec![],
             rubric_scores: vec![],
+            progression: vec![],
+            pias: vec![],
+            message_templates: vec![],
         }
     }
 }
