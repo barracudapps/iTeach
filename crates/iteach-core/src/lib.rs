@@ -15,6 +15,7 @@
 //! | `planning`   | Journée avec trajets, départ pour une sortie scolaire       |
 //! | `storage`    | Fichier de données local, documents centralisés             |
 //! | `export`     | Import / export CSV (format Excel belge)                    |
+//! | `live`       | Quiz interactifs en direct (QR code, clé d'accès)           |
 //! | `timetable`  | Mode Direction : génération d'horaires multi-établissements |
 //! | `crypto`     | Chiffrement des données (Argon2id + XChaCha20-Poly1305)     |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
@@ -26,6 +27,9 @@ pub mod demo;
 pub mod export;
 pub mod generator;
 pub mod i18n;
+pub mod live;
+#[cfg(feature = "live")]
+pub mod live_server;
 pub mod model;
 #[cfg(feature = "online")]
 pub mod online;
