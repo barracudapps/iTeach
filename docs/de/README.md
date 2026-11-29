@@ -14,6 +14,8 @@
 
 - **Weniger Zeit für Korrekturen und Verwaltung**: schnelle Noteneingabe, automatische Durchschnitte und Tendenzen, vorgeschlagene Zeugnisbemerkungen, Elternkontaktprotokoll, Zusammenfassung für die Klassenkonferenz.
 - **Differenzierung und angemessene Vorkehrungen**: regelbasierte Empfehlungen (Förderunterricht, individueller Förderplan, PMS, Differenzierung), angepasste Arbeitsblätter, Zeitzuschlag bei Quiz.
+- **Lernprofile**: Bedürfnisse hinterlegen (Legasthenie, ADHS, Farbenblindheit ...) und denselben Inhalt in angepasster Darstellung erhalten, pro Profil oder pro Schüler.
+- **Nichts vergessen**: Agenda mit offiziellen Ferien und `.ics`-Export, Benachrichtigungen, Erinnerungen und Aufgaben.
 - **Unterricht an mehreren Schulen**: Tagesplan mit Fahrzeiten zwischen den Schulen, Wochenstundenplan, Vertretungsmappe.
 - **Belgischer Kontext**: Kindergarten bis Universität, Förderschulen, Teilzeitunterricht, Weiterbildung, Akademien, Hochschulen. In Französisch, Niederländisch, Deutsch und Englisch mit belgischem Wortschatz.
 
@@ -35,7 +37,7 @@ Die Dateien sind noch nicht digital signiert; Windows und macOS können beim ers
 
 ## Erste Schritte
 
-Ein Assistent in vier Schritten fragt nach Ihrem Namen, Ihren Unterrichtsstufen, Ihren Fächern und Ihrer ersten Klasse. Sie können auch fiktive **Demodaten** laden und später in den Einstellungen löschen.
+Ein Assistent in vier Schritten fragt nach Ihrem Namen, Ihren Unterrichtsstufen, Ihren Fächern und Ihrer ersten Klasse. Sie können auch fiktive **Demodaten** laden und später in den Einstellungen löschen. Anschließend folgt eine **geführte Tour**; sie kann übersprungen und über die Schaltfläche „?" oder in den Einstellungen erneut gestartet werden.
 
 ## Funktionen
 
@@ -76,6 +78,19 @@ Dokumente zentral verwalten und teilen; Kooperationspakete (`.iteach`) werden ve
 
 13 Aufgabentypen, 3 Niveaus, Lösungsblatt, angepasste Fassung für angemessene Vorkehrungen und eine Fragenbank.
 
+### Lernprofile und Differenzierung
+
+![Schülerseite, helles Design](../screenshots/student-light.png)
+
+Hinterlegen Sie auf der Seite jedes Schülers dessen Bedürfnisse: **Legasthenie, Dyskalkulie, Dyspraxie, Farbenblindheit, Sehbehinderung, ADHS, Autismus-Spektrum, Hörbehinderung, Schüler mit anderer Muttersprache (allophon), Hochbegabung**. Inhalte und Aufgaben bleiben **für alle gleich**; nur die **Darstellung** wird angepasst: große Schrift, legasthenie-freundliche Schrift, Lesehilfe, Aufteilung in Schritte, eine Aufgabe pro Seite, farbenblind-taugliche Farben, hoher Kontrast, größere Antwortfelder, Rechenhilfen, Piktogramme, ausdrückliche Arbeitsschritte, Herausforderungsteil und Zeitzuschlag.
+
+- **Arbeitsblatt-Generator**: mit einem Klick eine **Version pro Profil** oder eine **benannte Kopie pro Schüler**.
+- **Live-Quiz**: passt sich auf dem Smartphone jedes Schülers an.
+- **Dokumente** können als „**angepasst für**" ein Bedürfnis markiert werden und werden dann auf der Schülerseite vorgeschlagen.
+- **Unterrichtstipps** pro Bedürfnis.
+
+Profile sind pädagogische Hilfen und ersetzen weder eine Diagnose noch die Beratung durch das PMS.
+
 ### Live-Quiz ("Im Unterricht")
 
 ![Live](../screenshots/live.png)
@@ -97,6 +112,20 @@ Einschränkung: Der lokale Datenverkehr nutzt unverschlüsseltes **HTTP**; verwe
 
 Tagesplan mit Fahrzeiten zwischen Schulen (übliche Verkehrslage oder belgische Hauptverkehrszeiten), Start "Ich bin zu dieser Zeit an diesem Ort", Fahrtrechner (Zuhause, Schulen, schulärztliche Untersuchungen, Ausflüge), Abfahrtszeit für Ausflüge, Wochenstundenplan, Orte mit Geokodierung sowie Teilen des Stundenplans per Link, SMS oder QR-Code. Fahrzeiten sind **Schätzungen**.
 
+### Agenda und Kalender
+
+![Agenda](../screenshots/agenda.png)
+![Agenda, helles Design](../screenshots/agenda-light.png)
+
+- **Monats-** und **Wochenansicht** Ihrer Termine (Ausflüge, Klassenkonferenzen, Elternabende, ärztliche Untersuchungen ...).
+- **Offizielle Schulferien** der FWB, Flanderns und Ostbelgiens für **2026-2027 und 2027-2028**. Hinweis: Der Kalender der Deutschsprachigen Gemeinschaft weicht von der Reform der FWB ab.
+- **`.ics`-Export** für Google Kalender, Outlook oder Apple Kalender, mit **Erinnerungen**; Ferientage werden übersprungen.
+- **`.ics`-Import** zur Übernahme eines bestehenden Kalenders.
+
+### Benachrichtigungen, Erinnerungen und Aufgaben
+
+Ein **Glockensymbol** bündelt die Hinweise: **Abfahrtszeit** (nach dem üblichen Verkehr), anstehende Termine, eine **Checkliste am Vortag eines Ausflugs**, noch einzutragende Noten, Nachfassen bei Elternkontakten sowie fällige oder überfällige **Aufgaben**. Am Computer sendet iTeach **Systembenachrichtigungen**; auf dem Handy erscheinen die Hinweise **in der App** (zusätzlich lassen sich **`.ics`-Alarme** nutzen).
+
 ### Modus Schulleitung
 
 ![Schulleitung](../screenshots/direction.png)
@@ -106,6 +135,16 @@ Erstellt Stundenpläne für mehrere Schulen mit Bedingungen: Verfügbarkeit, max
 ### Einstellungen
 
 ![Einstellungen](../screenshots/settings.png)
+
+### Helles, dunkles oder automatisches Design
+
+![Dashboard, helles Design](../screenshots/dashboard-light.png)
+
+Wählen Sie unter **Einstellungen › Präferenzen** das **helle**, **dunkle** oder **automatische** Design (folgt dem System). Vergleichen Sie mit dem dunklen [Dashboard](#konfigurierbares-dashboard) oben.
+
+### Geführte Tour
+
+Eine integrierte **geführte Tour** stellt die App beim ersten Start vor. Sie können sie jederzeit überspringen und über die Schaltfläche **„?"** oder in den Einstellungen erneut starten.
 
 ## Sicherheit und Datenschutz
 
@@ -122,7 +161,7 @@ cargo test -p iteach-core --all-features
 cargo run -p iteach
 ```
 
-Umgebungsvariablen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`. Mitwirken: siehe [CONTRIBUTING.md](../../CONTRIBUTING.md) (auf Französisch).
+Umgebungsvariablen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` oder `auto`). Mitwirken: siehe [CONTRIBUTING.md](../../CONTRIBUTING.md) (auf Französisch).
 
 ## Lizenz
 

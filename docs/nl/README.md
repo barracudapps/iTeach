@@ -14,6 +14,8 @@
 
 - **Minder tijd aan verbeteren en administratie**: snel punten invoeren, automatische gemiddelden en trends, voorgestelde rapportopmerkingen, contactlogboek met ouders, samenvatting voor de klassenraad.
 - **Differentiatie en redelijke aanpassingen**: advies op basis van regels (remediëring, IAC/GOK-aanpak, CLB, differentiatie), aangepaste oefenbladen, extra tijd bij quizzen.
+- **Leerprofielen**: behoeften aangeven (dyslexie, ADHD, kleurenblindheid...) en dezelfde inhoud in een aangepaste presentatie krijgen, per profiel of per leerling.
+- **Niets vergeten**: agenda met officiële vakanties en `.ics`-export, meldingen, herinneringen en taken.
 - **Lesgeven op meerdere scholen**: dagplanning met reistijden tussen scholen, weekrooster, vervangingsdossier.
 - **Belgische context**: kleuteronderwijs tot universiteit, buitengewoon onderwijs, deeltijds beroepsonderwijs, Syntra, volwassenenonderwijs, academies, hogescholen. Beschikbaar in het Frans, Nederlands, Duits en Engels met Belgische woordenschat.
 
@@ -35,7 +37,7 @@ De bestanden zijn nog niet digitaal ondertekend: Windows en macOS kunnen bij de 
 
 ## Aan de slag
 
-Een wizard in vier stappen vraagt uw naam, uw onderwijsniveaus, uw vakken en uw eerste klas. U kunt ook fictieve **demogegevens** laden om de app te verkennen en ze later verwijderen via Instellingen.
+Een wizard in vier stappen vraagt uw naam, uw onderwijsniveaus, uw vakken en uw eerste klas. U kunt ook fictieve **demogegevens** laden om de app te verkennen en ze later verwijderen via Instellingen. Daarna volgt een **rondleiding**; die kunt u overslaan en opnieuw starten via de knop "?" of in Instellingen.
 
 ## Functies
 
@@ -76,6 +78,19 @@ Documenten centraliseren en delen; samenwerkingspakketten (`.iteach`) worden ver
 
 13 soorten oefeningen, 3 niveaus, correctiesleutel, aangepaste versie voor redelijke aanpassingen en een vragenbank.
 
+### Leerprofielen en differentiatie
+
+![Leerlingenfiche, licht thema](../screenshots/student-light.png)
+
+Geef op de fiche van elke leerling zijn behoeften aan: **dyslexie, dyscalculie, dyspraxie, kleurenblindheid, slechtziendheid, ADHD, ASS, gehoorbeperking, anderstalige nieuwkomer, hoogbegaafdheid**. Inhoud en oefeningen blijven **dezelfde voor iedereen**; enkel de **presentatie** past zich aan: groot lettertype, dyslexievriendelijk lettertype, leesliniaal, opsplitsing in stappen, één oefening per pagina, kleurenblindveilige kleuren, hoog contrast, grotere antwoordzones, rekenhulpmiddelen, pictogrammen, expliciete stappen, uitdagingsonderdeel en extra tijd.
+
+- **Generator**: met één klik één **versie per profiel** of een **benoemde kopie per leerling**.
+- **Live quizzen** passen zich aan op de gsm van elke leerling.
+- **Documenten** kunnen als "**aangepast voor**" een behoefte worden gemarkeerd en worden dan voorgesteld op de leerlingenfiche.
+- **Klastips** per behoefte.
+
+Profielen zijn didactische hulpmiddelen en vervangen geen diagnose of advies van het CLB.
+
 ### Live quizzen ("In de klas")
 
 ![Live](../screenshots/live.png)
@@ -97,6 +112,20 @@ Beperking: het lokale verkeer gebruikt gewone **HTTP**; gebruik een vertrouwd ne
 
 Dagplanning met reistijden tussen scholen (gewoon verkeer of Belgische spitsuren), "ik ben hier op dit uur" als vertrekpunt, reiscalculator (thuis, scholen, medische onderzoeken, uitstappen), vertrekuur voor uitstappen, weekrooster, plaatsen met geocodering en rooster delen via link, sms of QR-code. Reistijden zijn **schattingen**.
 
+### Agenda en kalender
+
+![Agenda](../screenshots/agenda.png)
+![Agenda, licht thema](../screenshots/agenda-light.png)
+
+- **Maand-** en **weekweergave** van uw gebeurtenissen (uitstappen, klassenraden, oudercontacten, medische onderzoeken...).
+- **Officiële schoolvakanties** van de FWB, Vlaanderen en Ostbelgien voor **2026-2027 en 2027-2028**. Opgelet: de kalender van de Duitstalige Gemeenschap verschilt van de hervorming in de FWB.
+- **`.ics`-export** naar Google Agenda, Outlook of Apple Agenda, met **herinneringen**; vakantiedagen worden overgeslagen.
+- **`.ics`-import** om een bestaande agenda over te nemen.
+
+### Meldingen, herinneringen en taken
+
+Een **belletje** bundelt de meldingen: **vertrektijd** (volgens het gewone verkeer), komende gebeurtenissen, een **checklist de dag voor een uitstap**, nog in te voeren punten, opvolging van oudercontacten en **taken** die vervallen of te laat zijn. Op de computer stuurt iTeach **systeemmeldingen**; op mobiel verschijnen de meldingen **in de app** (en **`.ics`-alarmen** kunnen op de gsm worden gebruikt).
+
 ### Directiemodus
 
 ![Directie](../screenshots/direction.png)
@@ -106,6 +135,16 @@ Genereert uurroosters voor meerdere scholen met beperkingen: beschikbaarheid, ma
 ### Instellingen
 
 ![Instellingen](../screenshots/settings.png)
+
+### Licht, donker of automatisch thema
+
+![Dashboard, licht thema](../screenshots/dashboard-light.png)
+
+Kies in **Instellingen › Voorkeuren** het **lichte**, **donkere** of **automatische** thema (volgt het systeem). Vergelijk met het donkere [dashboard](#configureerbaar-dashboard) hierboven.
+
+### Rondleiding
+
+Een ingebouwde **rondleiding** stelt de app voor bij de eerste start. U kunt ze op elk moment overslaan en opnieuw starten via de knop **"?"** of in Instellingen.
 
 ## Veiligheid en privacy
 
@@ -122,7 +161,7 @@ cargo test -p iteach-core --all-features
 cargo run -p iteach
 ```
 
-Omgevingsvariabelen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`. Bijdragen: zie [CONTRIBUTING.md](../../CONTRIBUTING.md) (in het Frans).
+Omgevingsvariabelen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` of `auto`). Bijdragen: zie [CONTRIBUTING.md](../../CONTRIBUTING.md) (in het Frans).
 
 ## Licentie
 

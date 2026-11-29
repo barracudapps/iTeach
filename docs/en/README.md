@@ -14,6 +14,8 @@
 
 - **Less time on marking and admin**: fast grade entry, automatic averages and trends, suggested report-card comments, parent contact log, class council summary.
 - **Differentiation and reasonable accommodations**: rule-based advice (remediation, PIA, CPMS/CLB/Kaleido, differentiation), adapted worksheets, extended time in quizzes.
+- **Learning profiles**: declare needs (dyslexia, ADHD, colour blindness...) and get the same content in an adapted presentation, per profile or per pupil.
+- **Never miss a thing**: agenda with official holidays and `.ics` export, notifications, reminders and tasks.
 - **Teaching in several schools**: day plan with travel times between schools, weekly timetable, substitute-teacher pack.
 - **Belgian context**: nursery to university, special needs education, CEFA, IFAPME/Syntra/ZAWM, adult/evening education, academies, university colleges and ESA. Available in French, Dutch, German and English with Belgian vocabulary.
 
@@ -35,7 +37,7 @@ Binaries are not yet code-signed, so Windows and macOS may show a warning on fir
 
 ## Getting started
 
-A four-step wizard asks for your name, your teaching levels (groups), your subjects and your first class. You can also load fictitious **demo data** to explore, and remove it later in Settings.
+A four-step wizard asks for your name, your teaching levels (groups), your subjects and your first class. You can also load fictitious **demo data** to explore, and remove it later in Settings. A **guided tour** follows; it can be skipped and replayed via the "?" button or in Settings.
 
 ## Features
 
@@ -76,6 +78,19 @@ Centralise and share documents; collaboration packages (`.iteach`) are encrypted
 
 13 exercise types, 3 levels, answer key, adapted version for reasonable accommodations and a question bank.
 
+### Learning profiles and differentiation
+
+![Pupil page, light theme](../screenshots/student-light.png)
+
+Declare each pupil's needs on their page: **dyslexia, dyscalculia, dyspraxia, colour blindness, low vision, ADHD, autism spectrum, hearing impairment, newcomer pupil (allophone), high potential**. Content and exercises stay **the same for everyone**; only the **presentation** adapts: large print, dyslexia-friendly font, reading guide, chunking, one exercise per page, colour-blind-safe colours, high contrast, larger answer zones, maths aids, pictograms, explicit steps, a challenge section and extended time.
+
+- **Worksheet generator**: one click produces one **version per profile** or a **named copy per pupil**.
+- **Live quizzes** adapt on each pupil's phone.
+- **Documents** can be marked "**adapted for**" a need and are then suggested on the pupil page.
+- **Classroom tips** for each need.
+
+Profiles are teaching aids; they do not replace a diagnosis or the advice of the CPM../screenshots/CLB.
+
 ### Live quizzes ("En classe")
 
 ![Live](../screenshots/live.png)
@@ -97,6 +112,20 @@ Limitation: the local traffic uses plain **HTTP**; use a trusted network such as
 
 Day plan with travel times between schools (usual traffic or Belgian rush hours), "I'm at this place at this time" start, trip calculator (home, schools, PSE medical visits, outings), departure time for outings, weekly timetable, places with geocoding, and timetable sharing by link, SMS or QR code. Travel times are **estimates**.
 
+### Agenda and calendar
+
+![Agenda](../screenshots/agenda.png)
+![Agenda, light theme](../screenshots/agenda-light.png)
+
+- **Month** and **week** views of your events (outings, class councils, parents' evenings, medical visits...).
+- **Official school holidays** for the FWB, Vlaanderen and Ostbelgien for **2026-2027 and 2027-2028**. Note: the German-speaking Community's calendar differs from the FWB reform.
+- **`.ics` export** to Google Calendar, Outlook or Apple Calendar, with **reminders**; holidays are skipped.
+- **`.ics` import** to bring in an existing calendar.
+
+### Notifications, reminders and tasks
+
+A **bell icon** gathers alerts: **departure time** (based on usual traffic), upcoming events, an **eve-of-outing checklist**, grades still to encode, parent follow-ups, and **tasks** due or overdue. On desktop iTeach sends **system notifications**; on mobile alerts appear **in the app** (and **`.ics` alarms** can be used on phones).
+
 ### Direction mode
 
 ![Direction](../screenshots/direction.png)
@@ -106,6 +135,16 @@ Generates timetables across several schools with constraints: availability, maxi
 ### Settings
 
 ![Settings](../screenshots/settings.png)
+
+### Light, dark or automatic theme
+
+![Dashboard, light theme](../screenshots/dashboard-light.png)
+
+In **Settings › Preferences**, choose the **light**, **dark** or **automatic** (follows the system) theme. Compare with the dark [dashboard](#configurable-dashboard) above.
+
+### Guided tour
+
+A built-in **guided tour** introduces the app on first launch. You can skip it at any time and replay it with the **"?"** button or in Settings.
 
 ## Security and privacy
 
@@ -122,7 +161,7 @@ cargo test -p iteach-core --all-features
 cargo run -p iteach
 ```
 
-Environment variables: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`. Contributions: see [CONTRIBUTING.md](../../CONTRIBUTING.md) (in French).
+Environment variables: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` or `auto`). Contributions: see [CONTRIBUTING.md](../../CONTRIBUTING.md) (in French).
 
 ## Licence
 

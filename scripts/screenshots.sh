@@ -13,8 +13,9 @@ cargo build -p iteach --release
 # Un jeudi : cours dans deux écoles → trajets visibles dans « Ma journée ».
 export ITEACH_TODAY=2026-11-26
 
-shot() { # shot <lang> <page> <fichier>
+shot() { # shot <lang> <page> <fichier> [thème]
   local lang=$1 page=$2 file=$3
+  export ITEACH_THEME=${4:-dark}
   rm -rf "$TMP/data"
   ITEACH_DATA_DIR="$TMP/data" ITEACH_DEMO="$lang" ITEACH_PAGE="$page" ./target/release/iteach &
   local pid=$!
@@ -27,16 +28,20 @@ shot() { # shot <lang> <page> <fichier>
   echo "✓ $OUT/$file"
 }
 
-for page in dashboard classes class student encode live documents generator planning direction settings; do
+for page in dashboard classes class student encode live agenda documents generator planning direction settings; do
   shot fr "$page" "$page.png"
 done
 for lang in nl de en; do
   shot "$lang" dashboard "dashboard-$lang.png"
 done
+# Mode clair.
+for page in dashboard student agenda generator; do
+  shot fr "$page" "$page-light.png" light
+done
 
 # GIF : visite guidée et les 4 langues.
 magick -delay 220 -loop 0 \
-  "$OUT"/{dashboard,class,student,encode,live,generator,planning,direction}.png -resize 900x "$OUT/tour.gif"
+  "$OUT"/{dashboard,dashboard-light,class,student,student-light,encode,live,agenda,agenda-light,generator,planning,direction}.png -resize 900x "$OUT/tour.gif"
 magick -delay 160 -loop 0 \
   "$OUT"/dashboard.png "$OUT"/dashboard-{nl,de,en}.png -resize 900x "$OUT/languages.gif"
 rm -rf "$TMP"

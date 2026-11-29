@@ -35,7 +35,8 @@ Le quotidien d'un enseignant déborde largement de la classe. iTeach rassemble e
 |---|---|
 | Le temps passé à encoder et à corriger | Encodage rapide des points (méthode du total en points), gestion de « Abs. » et « Disp. », moyennes et tendances calculées automatiquement. |
 | La rédaction des commentaires de bulletin | Commentaires de bulletin suggérés à partir des résultats, à relire et adapter. |
-| La différenciation et les aménagements raisonnables | Aménagements notés sur la fiche de l'élève, conseils (remédiation, PIA, CPMS/CLB/Kaleido, différenciation), version adaptée des fiches, temps majoré lors des quiz. |
+| La différenciation et les aménagements raisonnables | Aménagements notés sur la fiche de l'élève, **profils d'apprentissage** (présentation adaptée, mêmes contenus), conseils (remédiation, PIA, CPMS/CLB/Kaleido, différenciation), versions adaptées des fiches, temps majoré lors des quiz. |
+| Ne rien oublier | **Agenda** avec congés officiels et export `.ics`, **notifications**, rappels et tâches. |
 | La charge administrative | Journal des contacts avec les parents, fiche de liaison, résumé pour le conseil de classe, centralisation des documents. |
 | Enseigner dans plusieurs écoles | Planning de la journée avec temps de trajet entre établissements, horaire hebdomadaire, calcul de trajet. |
 | Les remplacements | Dossier de remplacement sans note individuelle, partage d'horaire par lien, SMS ou QR code. |
@@ -75,9 +76,11 @@ Au premier lancement, un assistant en quatre étapes vous guide :
 3. **Matières** : cochez vos cours ou ajoutez-en un qui ne figure pas dans la liste.
 4. **Première classe** : créez votre première classe (facultatif).
 
+Une **visite guidée** est ensuite proposée : vous pouvez l'ignorer, et la relancer plus tard via le bouton **« ? »** ou dans **Paramètres**.
+
 Vous préférez explorer d'abord ? Le bouton **« Découvrir avec des données de démo »** charge des données entièrement fictives. Elles peuvent être supprimées à tout moment dans **Paramètres**.
 
-La navigation principale comprend : *Tableau de bord*, *Classes*, *Encodage*, *Documents*, *Fiches*, *Planning*, *En classe*, *Direction* et *Paramètres*.
+La navigation principale comprend : *Tableau de bord*, *Classes*, *Encodage*, *Documents*, *Fiches*, *Planning*, *Agenda*, *En classe*, *Direction* et *Paramètres*.
 
 ---
 
@@ -142,6 +145,19 @@ Les conseils et les commentaires sont des aides à la décision : ils ne remplac
 - **Version adaptée** pour les aménagements raisonnables.
 - **Banque de questions** réutilisable.
 
+### Profils d'apprentissage et différenciation
+
+![Fiche d'élève, thème clair](docs/screenshots/student-light.png)
+
+Déclarez sur la fiche de chaque élève ses besoins : **dyslexie, dyscalculie, dyspraxie, daltonisme, malvoyance, TDA/H, TSA, déficience auditive, élève allophone, haut potentiel**. Le contenu et les exercices restent **les mêmes pour tous** ; seule la **présentation** s'adapte : grands caractères, police adaptée aux dys, guide de lecture, découpage en étapes, un exercice par page, couleurs sûres pour le daltonisme, contraste élevé, zones de réponse agrandies, aides en maths, pictogrammes, consignes explicites, section « défi » et temps majoré.
+
+- **Générateur de fiches** : en un clic, une **version par profil** ou une **copie nommée par élève**.
+- **Quiz en direct** : le quiz s'adapte sur le téléphone de chaque élève concerné.
+- **Documents** : marquez un document « **adapté pour** » un besoin ; il est alors suggéré sur la fiche de l'élève.
+- **Conseils de classe par besoin** : pistes concrètes pour chaque profil.
+
+Ces profils sont des aides pédagogiques et ne remplacent ni un diagnostic ni l'avis du CPMdocs/screenshots/CLB.
+
 ### Quiz en direct (« En classe »)
 
 ![En classe](docs/screenshots/live.png)
@@ -176,6 +192,20 @@ Des quiz interactifs auxquels les élèves répondent depuis leur propre apparei
 
 Limites : les temps de trajet sont des **estimations** (ils ne tiennent pas compte des incidents ni des travaux). Le géocodage et le calcul d'itinéraire passent par des services en ligne facultatifs ; sans connexion, le reste de l'application fonctionne normalement.
 
+### Agenda et calendrier
+
+![Agenda](docs/screenshots/agenda.png)
+![Agenda, thème clair](docs/screenshots/agenda-light.png)
+
+- Vue **mois** et vue **semaine** de vos événements (sorties, conseils de classe, réunions de parents, visites médicales…).
+- **Congés scolaires officiels** de la FWB, de la Vlaanderen et de l'Ostbelgien pour **2026-2027 et 2027-2028**. Attention : le calendrier de la Communauté germanophone diffère de la réforme appliquée en FWB.
+- **Export `.ics`** vers Google Agenda, Outlook ou Apple Calendrier, avec **rappels** ; les jours de congé sont ignorés.
+- **Import `.ics`** pour récupérer un agenda existant.
+
+### Notifications, rappels et tâches
+
+Une **cloche** regroupe les alertes : **heure de départ** (selon la circulation habituelle), événements proches, **liste de contrôle la veille d'une sortie**, points à encoder, suites à donner aux contacts avec les parents, et **tâches** à échéance ou en retard. Sur ordinateur, iTeach envoie des **notifications système** ; sur mobile, les alertes s'affichent **dans l'application** (et les **alarmes `.ics`** peuvent être utilisées sur téléphone).
+
 ### Mode Direction
 
 ![Mode Direction](docs/screenshots/direction.png)
@@ -186,7 +216,17 @@ Voir la section [Mode Direction](#mode-direction).
 
 ![Paramètres](docs/screenshots/settings.png)
 
-Langue, groupes d'enseignement et matières, établissements, chiffrement et verrouillage, sauvegardes chiffrées, mises à jour, export et suppression complète de vos données.
+Langue, **thème** (clair, sombre, automatique), groupes d'enseignement et matières, établissements, chiffrement et verrouillage, sauvegardes chiffrées, mises à jour, export et suppression complète de vos données.
+
+### Thème clair, sombre ou automatique
+
+![Tableau de bord, thème clair](docs/screenshots/dashboard-light.png)
+
+Dans **Paramètres › Préférences**, choisissez le thème **clair**, **sombre** ou **automatique** (suit le système). Comparez avec le thème sombre du [tableau de bord](#tableau-de-bord-configurable) ci-dessus.
+
+### Visite guidée
+
+Une **visite guidée** intégrée présente l'application au premier lancement. Vous pouvez l'ignorer à tout moment et la relancer via le bouton **« ? »** ou dans **Paramètres**.
 
 ---
 
@@ -286,6 +326,7 @@ Variables d'environnement utiles pour le développement et les démonstrations :
 | `ITEACH_DEMO=fr\|nl\|de\|en` | Démarre avec les données de démonstration dans la langue choisie |
 | `ITEACH_PAGE=<page>` | Ouvre directement une page (`class`, `student`, `encode`, `classes`…) |
 | `ITEACH_TODAY=AAAA-MM-JJ` | Simule la date du jour |
+| `ITEACH_THEME=light\|dark\|auto` | Force le thème de l'interface (captures d'écran) |
 | `ITEACH_DATA_DIR=<dossier>` | Remplace le dossier de données (tests, démo, version portable) |
 
 Les captures d'écran de cette documentation se régénèrent avec `scripts/screenshots.sh` (macOS ; voir [CONTRIBUTING.md](CONTRIBUTING.md)).
