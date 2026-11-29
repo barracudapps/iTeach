@@ -775,6 +775,43 @@ pub fn demo_data(lang: Lang) -> Data {
         Widget::new(WidgetKind::Upcoming),
     ];
 
+    // Progression : planification annuelle de mathématiques en P5.
+    {
+        let seqs: [(u32, [&str; 4]); 4] = [
+            (
+                8,
+                [
+                    "Les nombres jusqu'à 1 000 000",
+                    "Getallen tot 1 000 000",
+                    "Zahlen bis 1 000 000",
+                    "Numbers up to 1,000,000",
+                ],
+            ),
+            (10, ["Les fractions", "Breuken", "Brüche", "Fractions"]),
+            (8, ["Les solides", "Ruimtefiguren", "Körper", "Solids"]),
+            (
+                6,
+                [
+                    "Les grandeurs : longueurs et masses",
+                    "Grootheden: lengte en massa",
+                    "Größen: Längen und Massen",
+                    "Measures: length and mass",
+                ],
+            ),
+        ];
+        for (i, (n, t)) in seqs.iter().enumerate() {
+            let mut q = crate::progression::Sequence::new(
+                &p5.id,
+                Some("mathematiques"),
+                &pick(lang, t[0], t[1], t[2], t[3]),
+                *n,
+            );
+            q.order = i as u32;
+            q.done = i == 0;
+            data.progression.push(q);
+        }
+    }
+
     data.profile.direction_mode = true;
     data.profile.community = crate::holidays::for_lang(lang);
     data.direction = crate::timetable::demo_direction();
