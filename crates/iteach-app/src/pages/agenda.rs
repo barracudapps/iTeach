@@ -8,7 +8,7 @@ use chrono::{Datelike, Days, Months, NaiveDate, NaiveTime, Timelike};
 use dioxus::prelude::*;
 use iteach_core::calendar::{export_ics, import_events, parse_ics, IcsOptions};
 use iteach_core::holidays::{
-    holiday_on, is_school_day, next_holiday, school_days_between, school_years, Community,
+    closure_on, is_school_day_for, next_holiday, school_days_between_for, school_years, Community,
 };
 use iteach_core::i18n::weekday_name;
 use iteach_core::model::{Data, Event, ScheduleSlot};
@@ -73,7 +73,7 @@ fn tasks_on(data: &Data, d: NaiveDate) -> Vec<&iteach_core::reminders::Task> {
 }
 
 fn slots_on(data: &Data, d: NaiveDate) -> Vec<&ScheduleSlot> {
-    if !is_school_day(data.profile.community, d) {
+    if !is_school_day_for(data, d, None) {
         return vec![];
     }
     let wd = d.weekday().number_from_monday() as u8;
@@ -302,6 +302,7 @@ pub fn Agenda() -> Element {
                 }
                 div { class: "ag-side",
                     NextHolidayCard { today }
+                    crate::pages::daysoff::DaysOffCard {}
                     Card { title: app.t("agenda.community"),
                         Select {
                             value: community.id().to_string(),
@@ -330,7 +331,6 @@ fn MonthView(cursor: NaiveDate, selected: NaiveDate, onselect: EventHandler<Naiv
     let app = use_app();
     let lang = app.lang();
     let data = app.data.read();
-    let community = data.profile.community;
     let today = platform::today();
     let first = first_of_month(cursor);
     let start = monday_of(first);
@@ -347,7 +347,7 @@ fn MonthView(cursor: NaiveDate, selected: NaiveDate, onselect: EventHandler<Naiv
                 {
                     let chips = chips_on(&data, d);
                     let extra = chips.len().saturating_sub(3);
-                    let holiday = holiday_on(community, d);
+                    let holiday = closure_on(&data, d);
                     let mut class = String::from("ag-cell");
                     if d.month() != first.month() { class.push_str(" other"); }
                     if d.weekday().number_from_monday() >= 6 { class.push_str(" weekend"); }
@@ -379,8 +379,7 @@ fn DayDetail(date: NaiveDate) -> Element {
     let app = use_app();
     let lang = app.lang();
     let data = app.data.read();
-    let community = data.profile.community;
-    let holiday = holiday_on(community, date);
+    let holiday = closure_on(&data, date);
     let slots = slots_on(&data, date);
     let events = events_on(&data, date);
     let evals = evals_on(&data, date);
@@ -394,8 +393,8 @@ fn DayDetail(date: NaiveDate) -> Element {
 
     rsx! {
         Card { title: heading, class: "ag-detail",
-            if let Some(p) = holiday {
-                p { class: "ag-banner", "🏖 {p.label(lang)} ({dmy(p.start)} → {dmy(p.end)})" }
+            if let Some(p) = &holiday {
+                p { class: "ag-banner", "🏖 {p.label(lang)} ({dmy(p.start())} → {dmy(p.end())})" }
             }
             if nothing && holiday.is_none() {
                 Empty { text: app.t("planning.nothing") }
@@ -459,7 +458,6 @@ fn WeekView(cursor: NaiveDate) -> Element {
     let app = use_app();
     let lang = app.lang();
     let data = app.data.read();
-    let community = data.profile.community;
     let today = platform::today();
     let monday = monday_of(cursor);
     let hours: Vec<u32> = (DAY_START..DAY_END).collect();
@@ -531,7 +529,7 @@ fn WeekView(cursor: NaiveDate) -> Element {
                     for (d , _ , _) in columns.iter() {
                         div {
                             key: "{d}",
-                            class: if *d == today { "wk-dh today" } else if holiday_on(community, *d).is_some() { "wk-dh holiday" } else { "wk-dh" },
+                            class: if *d == today { "wk-dh today" } else if closure_on(&data, *d).is_some() { "wk-dh holiday" } else { "wk-dh" },
                             span { {weekday_name(lang, d.weekday().number_from_monday() as u8).chars().take(3).collect::<String>()} }
                             strong { "{d.day()}" }
                         }
@@ -540,8 +538,8 @@ fn WeekView(cursor: NaiveDate) -> Element {
                 div { class: "wk-allday",
                     div { class: "wk-lbl", "" }
                     for (d , chips , _) in columns.iter() {
-                        div { key: "{d}", class: if holiday_on(community, *d).is_some() { "wk-ad holiday" } else { "wk-ad" },
-                            if let Some(p) = holiday_on(community, *d) {
+                        div { key: "{d}", class: if closure_on(&data, *d).is_some() { "wk-ad holiday" } else { "wk-ad" },
+                            if let Some(p) = closure_on(&data, *d) {
                                 span { class: "ag-hol", title: p.label(lang), {p.label(lang)} }
                             }
                             for (i, c) in chips.iter().enumerate() {
@@ -559,7 +557,7 @@ fn WeekView(cursor: NaiveDate) -> Element {
                     for (d , _ , blocks) in columns.iter() {
                         div {
                             key: "{d}",
-                            class: if holiday_on(community, *d).is_some() || d.weekday().number_from_monday() >= 6 { "wk-col dim" } else { "wk-col" },
+                            class: if closure_on(&data, *d).is_some() || d.weekday().number_from_monday() >= 6 { "wk-col dim" } else { "wk-col" },
                             style: "height: {total_h}px",
                             for (i, (b, lane, n)) in blocks.iter().enumerate() {
                                 {
@@ -606,7 +604,7 @@ fn NextHolidayCard(today: NaiveDate) -> Element {
                     let left = if ongoing {
                         0
                     } else {
-                        school_days_between(community, today, p.start - Days::new(1))
+                        school_days_between_for(&app.data.read(), today, p.start - Days::new(1))
                     };
                     rsx! {
                         strong { class: "ag-next", {p.label(lang)} }
@@ -642,11 +640,10 @@ fn ExportCard(today: NaiveDate) -> Element {
             return app.error(app.t("agenda.export_range_error"));
         }
         let data = app.data.read();
-        let community = data.profile.community;
         let skip_dates: Vec<NaiveDate> = if skip() {
             a.iter_days()
                 .take_while(|d| *d <= b)
-                .filter(|d| holiday_on(community, *d).is_some())
+                .filter(|d| closure_on(&data, *d).is_some())
                 .collect()
         } else {
             vec![]

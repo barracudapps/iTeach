@@ -4,6 +4,7 @@ pub mod agenda;
 pub mod classes;
 pub mod collab;
 pub mod dashboard;
+pub mod daysoff;
 pub mod direction;
 pub mod documents;
 pub mod generator;

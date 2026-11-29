@@ -296,8 +296,163 @@ pub fn school_days_between(c: Community, a: NaiveDate, b: NaiveDate) -> usize {
         .count()
 }
 
+// ─────────────── Congés propres à l'établissement ───────────────
+
+/// Type de jour sans cours décidé localement.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DayOffKind {
+    /// Journée pédagogique / conférence pédagogique.
+    #[default]
+    Pedagogical,
+    /// Congé communal ou local (carnaval de Binche, de Malmedy, fête locale…).
+    Local,
+    /// Fermeture de l'établissement (travaux, élections…).
+    Closure,
+    Other,
+}
+
+impl DayOffKind {
+    pub const ALL: [DayOffKind; 4] = [
+        DayOffKind::Pedagogical,
+        DayOffKind::Local,
+        DayOffKind::Closure,
+        DayOffKind::Other,
+    ];
+    pub fn id(self) -> &'static str {
+        match self {
+            DayOffKind::Pedagogical => "pedagogical",
+            DayOffKind::Local => "local",
+            DayOffKind::Closure => "closure",
+            DayOffKind::Other => "other",
+        }
+    }
+    pub fn from_id(id: &str) -> DayOffKind {
+        DayOffKind::ALL
+            .into_iter()
+            .find(|k| k.id() == id)
+            .unwrap_or_default()
+    }
+    pub fn key(self) -> String {
+        format!("holiday.dayoff_{}", self.id())
+    }
+}
+
+/// Jour(s) sans cours saisis par l'enseignant, pour tout l'horaire ou une implantation.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct DayOff {
+    pub id: String,
+    pub start: NaiveDate,
+    pub end: NaiveDate,
+    #[serde(default)]
+    pub label: String,
+    #[serde(default)]
+    pub kind: DayOffKind,
+    /// Implantation concernée (None = toutes).
+    #[serde(default)]
+    pub school_id: Option<String>,
+}
+
+/// Jour sans cours : congé officiel de la Communauté ou congé local.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Closure<'a> {
+    Official(&'static Period),
+    Local(&'a DayOff),
+}
+
+impl Closure<'_> {
+    pub fn label(&self, lang: Lang) -> String {
+        match self {
+            Closure::Official(p) => p.label(lang),
+            Closure::Local(d) => {
+                if d.label.trim().is_empty() {
+                    crate::i18n::tr(lang, &d.kind.key())
+                } else {
+                    d.label.clone()
+                }
+            }
+        }
+    }
+    pub fn start(&self) -> NaiveDate {
+        match self {
+            Closure::Official(p) => p.start,
+            Closure::Local(d) => d.start,
+        }
+    }
+    pub fn end(&self) -> NaiveDate {
+        match self {
+            Closure::Official(p) => p.end,
+            Closure::Local(d) => d.end,
+        }
+    }
+    pub fn is_local(&self) -> bool {
+        matches!(self, Closure::Local(_))
+    }
+}
+
+/// Congé (officiel ou local valable pour toutes les implantations) à cette date.
+pub fn closure_on(data: &crate::model::Data, date: NaiveDate) -> Option<Closure<'_>> {
+    holiday_on(data.profile.community, date)
+        .map(Closure::Official)
+        .or_else(|| {
+            data.days_off
+                .iter()
+                .find(|d| d.school_id.is_none() && d.start <= date && date <= d.end)
+                .map(Closure::Local)
+        })
+}
+
+/// L'implantation `school_id` a-t-elle cours ce jour-là ? (congés officiels et locaux)
+pub fn is_school_day_for(
+    data: &crate::model::Data,
+    date: NaiveDate,
+    school_id: Option<&str>,
+) -> bool {
+    is_school_day(data.profile.community, date)
+        && !data.days_off.iter().any(|d| {
+            d.start <= date
+                && date <= d.end
+                && (d.school_id.is_none() || d.school_id.as_deref() == school_id)
+        })
+}
+
+/// Jours de cours entre deux dates (incluses), congés locaux compris.
+pub fn school_days_between_for(data: &crate::model::Data, a: NaiveDate, b: NaiveDate) -> usize {
+    a.iter_days()
+        .take_while(|d| *d <= b)
+        .filter(|d| is_school_day_for(data, *d, None))
+        .count()
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn local_days_off() {
+        let mut d = crate::demo::demo_data(Lang::Fr);
+        d.profile.community = Community::Fwb;
+        let day = NaiveDate::from_ymd_opt(2026, 12, 8).unwrap(); // mardi
+        assert!(is_school_day_for(&d, day, None));
+        d.days_off.push(DayOff {
+            id: "j".into(),
+            start: day,
+            end: day,
+            label: String::new(),
+            kind: DayOffKind::Pedagogical,
+            school_id: None,
+        });
+        assert!(!is_school_day_for(&d, day, None));
+        let c = closure_on(&d, day).unwrap();
+        assert!(c.is_local() && !c.label(Lang::Fr).starts_with("holiday."));
+        // Congé d'une seule implantation.
+        d.days_off[0].school_id = Some("autre".into());
+        assert!(is_school_day_for(&d, day, Some("ici")));
+        assert!(!is_school_day_for(&d, day, Some("autre")));
+        assert!(closure_on(&d, day).is_none());
+        // Un congé officiel reste prioritaire.
+        let xmas = NaiveDate::from_ymd_opt(2026, 12, 25).unwrap();
+        assert!(matches!(closure_on(&d, xmas), Some(Closure::Official(_))));
+    }
+
     use super::*;
 
     fn d(y: i32, m: u32, day: u32) -> NaiveDate {

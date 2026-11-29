@@ -163,6 +163,10 @@ pub fn day_plan(
 
     for s in data.slots.iter().filter(|s| s.weekday == weekday) {
         let place = data.slot_place(s);
+        // Pas de cours pendant les congés (officiels ou propres à l'implantation).
+        if !crate::holidays::is_school_day_for(data, date, place.map(|(sc, _)| sc.id.as_str())) {
+            continue;
+        }
         let class_name = s
             .class_id
             .as_deref()

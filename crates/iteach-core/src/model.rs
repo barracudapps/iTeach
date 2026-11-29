@@ -773,6 +773,9 @@ pub struct Data {
     /// Alertes masquées par l'enseignant.
     #[serde(default)]
     pub dismissed_alerts: Vec<String>,
+    /// Jours sans cours propres à l'établissement (journées pédagogiques, congés locaux…).
+    #[serde(default)]
+    pub days_off: Vec<crate::holidays::DayOff>,
 }
 
 impl Default for Data {
@@ -794,6 +797,7 @@ impl Default for Data {
             direction: Default::default(),
             tasks: vec![],
             dismissed_alerts: vec![],
+            days_off: vec![],
         }
     }
 }
