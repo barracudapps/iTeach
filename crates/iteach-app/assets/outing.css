@@ -28,3 +28,7 @@
 @media (max-width: 600px) {
   .out-consent { flex: 1 1 100px; }
 }
+.out-due { min-width: 92px; text-align: left; }
+.out-check li { gap: 8px; }
+.out-check li .inline { flex: 1; margin: 0; justify-content: flex-start; text-align: left; }
+.rows.out-check li { flex-direction: row; justify-content: space-between; align-items: center; padding: 4px; }

@@ -643,6 +643,7 @@ mod tests {
 
     fn setup() -> (Data, String) {
         let mut d = demo_data(Lang::Fr);
+        d.outings.clear(); // la démo contient déjà un dossier de sortie
         let class = d.classes[0].id.clone();
         let id = new_id();
         d.events.push(Event {

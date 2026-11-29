@@ -377,7 +377,17 @@ fn MonthView(cursor: NaiveDate, selected: NaiveDate, onselect: EventHandler<Naiv
 #[component]
 fn DayDetail(date: NaiveDate) -> Element {
     let app = use_app();
-    let mut managed = use_signal(|| None::<String>);
+    // `ITEACH_OUTING=1` ouvre le dossier de la sortie du jour (captures d'écran).
+    let mut managed = use_signal(move || {
+        std::env::var("ITEACH_OUTING").ok().and_then(|_| {
+            app.data
+                .peek()
+                .events
+                .iter()
+                .find(|e| e.kind == iteach_core::model::EventKind::Outing && e.start.date() == date)
+                .map(|e| e.id.clone())
+        })
+    });
     let lang = app.lang();
     let data = app.data.read();
     let holiday = closure_on(&data, date);

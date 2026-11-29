@@ -908,6 +908,43 @@ pub fn demo_data(lang: Lang) -> Data {
         }
     }
 
+    // Dossier de la sortie à la Citadelle : coûts, autorisations, paiements.
+    if let Some(eid) = data
+        .events
+        .iter()
+        .find(|e| e.kind == EventKind::Outing)
+        .map(|e| e.id.clone())
+    {
+        if let Some(i) = crate::outing::ensure_file(&mut data, &eid) {
+            let file = &mut data.outings[i];
+            file.cost_total = 180.0;
+            file.subsidy = 60.0;
+            file.emergency_phone = "0470 12 34 56".into();
+            for (n, p) in file.pupils.iter_mut().enumerate() {
+                p.consent = match n % 5 {
+                    0 | 1 | 2 => crate::outing::Consent::Yes,
+                    3 => crate::outing::Consent::Pending,
+                    _ => crate::outing::Consent::Yes,
+                };
+                if n % 4 != 3 {
+                    p.paid = 10.0;
+                }
+            }
+            if let Some(p) = file.pupils.get_mut(2) {
+                p.medical_note = pick(
+                    lang,
+                    "Allergie aux arachides (trousse avec auto-injecteur)",
+                    "Pinda-allergie (EpiPen in de EHBO-tas)",
+                    "Erdnussallergie (Autoinjektor im Erste-Hilfe-Set)",
+                    "Peanut allergy (auto-injector in first-aid kit)",
+                );
+            }
+            for item in file.checklist.iter_mut().take(3) {
+                item.done = true;
+            }
+        }
+    }
+
     data.profile.direction_mode = true;
     data.profile.community = crate::holidays::for_lang(lang);
     data.direction = crate::timetable::demo_direction();

@@ -216,7 +216,7 @@ pub fn OutingPanel(event_id: String) -> Element {
                                         input { class: "out-paid", inputmode: "decimal", title: app.t("outing.col_paid"), value: fmt_number(lang, p.paid, 2),
                                             onchange: move |e| if let Some(v) = parse_number(&e.value()) { edit(app, &id3, |f| if let Some(x) = f.pupils.iter_mut().find(|x| x.student_id == s3) { x.paid = v.max(0.0) }) } }
                                         if each > 0.0 {
-                                            small { class: if left > 0.005 { "bad" } else { "good" },
+                                            small { class: if left > 0.005 { "out-due bad" } else { "out-due good" },
                                                 if left > 0.005 { {app.ta("outing.due_left", &[("amount", eur(lang, left))])} } else { {app.t("outing.settled")} }
                                             }
                                         }
