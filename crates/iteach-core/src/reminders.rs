@@ -37,6 +37,7 @@ pub enum AlertKind {
     AttendanceWarning,
     AttendanceReport,
     PiaReview,
+    OutingConsents,
 }
 
 impl AlertKind {
@@ -52,6 +53,7 @@ impl AlertKind {
             AlertKind::AttendanceWarning => "attendance_warning",
             AlertKind::AttendanceReport => "attendance_report",
             AlertKind::PiaReview => "pia_review",
+            AlertKind::OutingConsents => "outing_consents",
         }
     }
     pub fn title_key(self) -> String {
@@ -69,6 +71,7 @@ impl AlertKind {
             AlertKind::FollowUp => "message",
             AlertKind::AttendanceWarning | AlertKind::AttendanceReport => "check",
             AlertKind::PiaReview => "calendar",
+            AlertKind::OutingConsents => "check",
         }
     }
 }
@@ -305,6 +308,22 @@ pub fn compute(data: &Data, now: NaiveDateTime, mode: TravelMode) -> Vec<Alert> 
             ],
             urgent: false,
             target: Some(p.student_id.clone()),
+        });
+    }
+
+    // Sorties scolaires : autorisations parentales manquantes (7 jours).
+    for (e, missing) in crate::outing::upcoming_missing(data, today, 7) {
+        out.push(Alert {
+            id: format!("outing_consents:{}", e.id),
+            kind: AlertKind::OutingConsents,
+            at: e.start,
+            params: vec![
+                ("title".into(), e.title.clone()),
+                ("time".into(), e.start.format("%d/%m %H:%M").to_string()),
+                ("count".into(), missing.to_string()),
+            ],
+            urgent: false,
+            target: Some(e.id.clone()),
         });
     }
 

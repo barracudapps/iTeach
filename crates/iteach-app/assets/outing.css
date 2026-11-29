@@ -1,0 +1,30 @@
+.outing { display: flex; flex-direction: column; gap: 8px; }
+.outing h3 { margin: 14px 0 4px; }
+.out-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.out-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2, var(--surface)); color: var(--text); font-size: 0.85rem; }
+.out-chip.good { background: var(--good-soft); border-color: var(--good); }
+.out-chip.warn { background: var(--mid-soft); border-color: var(--mid); }
+.out-x { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0 2px; }
+.out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.out-grid .field, .outing > .field { display: flex; flex-direction: column; gap: 4px; }
+.out-grid input, .outing textarea { width: 100%; box-sizing: border-box; }
+.out-pupils { list-style: none; padding: 0; margin: 0; }
+.out-pupil { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.out-pupil.off { opacity: 0.6; }
+.out-pupil-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.out-name { flex: 1 1 160px; min-width: 0; }
+.out-consent { min-width: 104px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; }
+.out-consent.c-yes { background: var(--good-soft); border-color: var(--good); }
+.out-consent.c-no { background: var(--bad-soft); border-color: var(--bad); }
+.out-consent.c-pending { background: var(--mid-soft); border-color: var(--mid); }
+.out-paid { width: 84px; text-align: right; }
+.out-ratio { width: 64px; }
+.out-med.has { color: var(--mid); }
+.out-medical { margin-top: 6px; background: var(--mid-soft); }
+.out-check { list-style: none; padding: 0; margin: 0; }
+.out-check li { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+.out-check li.done span { text-decoration: line-through; color: var(--muted); }
+.out-print { flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 600px) {
+  .out-consent { flex: 1 1 100px; }
+}

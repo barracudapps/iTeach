@@ -827,6 +827,9 @@ pub struct Data {
     /// Modèles de messages aux familles créés par l'enseignant.
     #[serde(default)]
     pub message_templates: Vec<crate::messages::Template>,
+    /// Dossiers des sorties scolaires.
+    #[serde(default)]
+    pub outings: Vec<crate::outing::OutingFile>,
 }
 
 impl Default for Data {
@@ -859,6 +862,7 @@ impl Default for Data {
             progression: vec![],
             pias: vec![],
             message_templates: vec![],
+            outings: vec![],
         }
     }
 }

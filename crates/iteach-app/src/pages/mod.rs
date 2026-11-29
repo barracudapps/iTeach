@@ -18,6 +18,7 @@ pub mod live;
 pub mod messages;
 pub mod notifications;
 pub mod onboarding;
+pub mod outing;
 pub mod palette;
 pub mod pia;
 pub mod planning;

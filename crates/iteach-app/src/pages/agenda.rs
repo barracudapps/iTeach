@@ -377,6 +377,7 @@ fn MonthView(cursor: NaiveDate, selected: NaiveDate, onselect: EventHandler<Naiv
 #[component]
 fn DayDetail(date: NaiveDate) -> Element {
     let app = use_app();
+    let mut managed = use_signal(|| None::<String>);
     let lang = app.lang();
     let data = app.data.read();
     let holiday = closure_on(&data, date);
@@ -421,6 +422,21 @@ fn DayDetail(date: NaiveDate) -> Element {
                             {app.t(&e.kind.key())}
                             if !e.place.label.is_empty() { {format!(" · {}", e.place.label)} }
                         }
+                        if e.kind == iteach_core::model::EventKind::Outing {
+                            {
+                                let eid = e.id.clone();
+                                let is_open = managed().as_deref() == Some(e.id.as_str());
+                                rsx! {
+                                    button { class: "btn ghost small",
+                                        onclick: move |_| managed.set(if is_open { None } else { Some(eid.clone()) }),
+                                        {app.t("outing.manage")}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if e.kind == iteach_core::model::EventKind::Outing && managed().as_deref() == Some(e.id.as_str()) {
+                        crate::pages::outing::OutingPanel { key: "o{e.id}", event_id: e.id.clone() }
                     }
                 }
             }

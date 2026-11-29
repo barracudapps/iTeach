@@ -34,6 +34,7 @@
 //! | `pia`        | Plan individuel d'apprentissage, aménagements raisonnables  |
 //! | `risk`       | Élèves à suivre : détection précoce du décrochage           |
 //! | `messages`   | Modèles de messages aux familles                            |
+//! | `outing`     | Sorties scolaires : autorisations, coûts, liste du jour     |
 //! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
@@ -59,6 +60,7 @@ pub mod messages;
 pub mod model;
 #[cfg(feature = "online")]
 pub mod online;
+pub mod outing;
 pub mod pia;
 pub mod planning;
 pub mod progression;
