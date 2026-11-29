@@ -114,6 +114,7 @@ delete = "Klasse löschen"
 confirm_delete = "Diese Klasse, ihre Schüler und deren Noten endgültig löschen?"
 
 [class]
+absences_detail = "{evals} Abwesenheit(en) bei Bewertungen · {halves} unentschuldigte(r) Halbtag(e)"
 name = "Name der Klasse"
 name_placeholder = "z. B. 5A, 3. Sek. B, Bachelor 1 – Gruppe 2"
 label = "Klasse"

@@ -363,13 +363,19 @@ pub fn ClassDetail(id: String) -> Element {
                                     let sid = s.id.clone();
                                     let avg = stats::student_average(&data, &s.id, &filter);
                                     let vals: Vec<f64> = stats::student_series(&data, &s.id, &filter).iter().map(|p| p.value).collect();
+                                    // Absences aux évaluations + demi-jours injustifiés (présences).
                                     let (abs, _) = stats::absences(&data, &s.id);
+                                    let half = iteach_core::attendance::year_counters(&data, &s.id, crate::platform::today()).unjustified;
+                                    let abs_title = app.ta("class.absences_detail", &[("evals", abs.to_string()), ("halves", half.to_string())]);
                                     rsx! {
                                         tr { key: "{s.id}", class: "clickable", onclick: move |_| app.go(Page::Student(sid.clone())),
                                             td { span { class: "name-cell", crate::components::Avatar { name: s.full_name(), size: 26 } {s.full_name()} } if !s.accommodations.is_empty() { span { class: "badge", title: "{s.accommodations}", "AR" } } }
                                             td { class: "num", if let Some(a) = avg { span { class: tone(a, th), {fmt_percent(lang, a)} } } else { "—" } }
                                             td { class: "num", Trend { value: stats::trend(&vals) } }
-                                            td { class: "num", if abs > 0 { "{abs}" } }
+                                            td { class: "num", title: "{abs_title}",
+                                                if abs > 0 { "{abs}" }
+                                                if half > 0 { span { class: if half >= iteach_core::attendance::REPORT_THRESHOLD { "badge ko" } else { "badge" }, "{half} ½j" } }
+                                            }
                                         }
                                     }
                                 }

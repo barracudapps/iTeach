@@ -114,6 +114,7 @@ delete = "Supprimer la classe"
 confirm_delete = "Supprimer définitivement cette classe, ses élèves et leurs points ?"
 
 [class]
+absences_detail = "{evals} absence(s) aux évaluations · {halves} demi-jour(s) d'absence injustifiée"
 name = "Nom de la classe"
 name_placeholder = "Ex. : 5e A, 3TQ, Bloc 1 – groupe 2"
 label = "Classe"

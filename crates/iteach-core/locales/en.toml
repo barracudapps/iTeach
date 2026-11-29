@@ -114,6 +114,7 @@ delete = "Delete class"
 confirm_delete = "Permanently delete this class, its pupils and their marks?"
 
 [class]
+absences_detail = "{evals} missed assessment(s) · {halves} unexcused half-day(s)"
 name = "Class name"
 name_placeholder = "e.g. 5A, Year 3 B, Bachelor 1 – group 2"
 label = "Class"

@@ -100,6 +100,7 @@ task_placeholder = "Nouvelle tâche (préparer, corriger, téléphoner…)"
 help = "Les rappels urgents (départ imminent, tâche à échéance, événement proche) s'affichent aussi en notification sur votre ordinateur."
 
 [prefs]
+text_scale = "Taille du texte : {percent} %"
 title = "Préférences"
 theme = "Apparence"
 community = "Communauté (calendrier scolaire et congés)"

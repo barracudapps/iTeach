@@ -114,6 +114,7 @@ delete = "Klas verwijderen"
 confirm_delete = "Deze klas, haar leerlingen en hun punten definitief verwijderen?"
 
 [class]
+absences_detail = "{evals} afwezigheid/afwezigheden bij evaluaties · {halves} halve dag(en) ongewettigd afwezig"
 name = "Naam van de klas"
 name_placeholder = "Bv. 5A, 3 STEM, Bachelor 1 – groep 2"
 label = "Klas"

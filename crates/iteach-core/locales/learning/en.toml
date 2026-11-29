@@ -100,6 +100,7 @@ task_placeholder = "New task (prepare, mark, phone…)"
 help = "Urgent reminders (imminent departure, task due, upcoming event) also appear as notifications on your computer."
 
 [prefs]
+text_scale = "Text size: {percent}%"
 title = "Preferences"
 theme = "Appearance"
 community = "Community (school calendar and holidays)"

@@ -175,6 +175,11 @@ pub fn PreferencesCard() -> Element {
                     oninput: move |e| if let Ok(v) = e.value().parse::<u32>() { app.mutate(|d| d.profile.reminder_minutes = v) } }
             }
             p { class: "muted small", {app.t("prefs.notifications_help")} }
+            label { class: "field",
+                span { {app.ta("prefs.text_scale", &[("percent", p.text_scale.to_string())])} }
+                input { r#type: "range", min: "90", max: "130", step: "10", value: "{p.text_scale}",
+                    oninput: move |e| if let Ok(v) = e.value().parse::<u32>() { app.mutate(|d| d.profile.text_scale = v) } }
+            }
             button { class: "btn", onclick: move |_| crate::pages::tutorial::start(&app), Icon { name: "help" } {app.t("tour.replay")} }
         }
     }

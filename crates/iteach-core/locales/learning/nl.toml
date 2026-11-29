@@ -100,6 +100,7 @@ task_placeholder = "Nieuwe taak (voorbereiden, verbeteren, bellen…)"
 help = "Dringende herinneringen (nakend vertrek, taak met deadline, evenement in de buurt) verschijnen ook als melding op je computer."
 
 [prefs]
+text_scale = "Tekstgrootte: {percent} %"
 title = "Voorkeuren"
 theme = "Weergave"
 community = "Gemeenschap (schoolkalender en vakanties)"
