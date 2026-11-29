@@ -8,7 +8,6 @@ edition = "2021"
 license = "MIT"
 authors = ["barracudapps"]
 repository = "https://github.com/barracudapps/iTeach"
-homepage = "https://github.com/barracudapps/iTeach"
 rust-version = "1.88"
 
 [workspace.dependencies]

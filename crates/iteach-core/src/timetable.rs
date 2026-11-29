@@ -916,11 +916,10 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
 
     // Diagnostic des contraintes dures restantes.
     for &day in &e.days.clone() {
-        for t in 0..d.staff.len() {
+        for (t, staff) in d.staff.iter().enumerate() {
             let mut q = Quality::default();
             e.teacher_day_cost(t, day, Some(&mut q));
             if q.hard_violations > 0 {
-                let staff = &d.staff[t];
                 let any_unavail = (0..e.lessons.len()).any(|l| {
                     e.place[l].0 == day && e.teaches(l, t) && {
                         let iv = e.interval(l);
@@ -972,12 +971,12 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
             }
         }
     }
-    for t in 0..d.staff.len() {
+    for (t, staff) in d.staff.iter().enumerate() {
         if e.teacher_load_cost(t) > 0.0 {
             conflicts.push(Conflict {
                 kind: ConflictKind::Overload,
                 requirement_id: None,
-                staff_id: Some(d.staff[t].id.clone()),
+                staff_id: Some(staff.id.clone()),
                 weekday: None,
             });
         }
