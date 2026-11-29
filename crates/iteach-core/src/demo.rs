@@ -921,10 +921,10 @@ pub fn demo_data(lang: Lang) -> Data {
             file.subsidy = 60.0;
             file.emergency_phone = "0470 12 34 56".into();
             for (n, p) in file.pupils.iter_mut().enumerate() {
-                p.consent = match n % 5 {
-                    0 | 1 | 2 => crate::outing::Consent::Yes,
-                    3 => crate::outing::Consent::Pending,
-                    _ => crate::outing::Consent::Yes,
+                p.consent = if n % 5 == 3 {
+                    crate::outing::Consent::Pending
+                } else {
+                    crate::outing::Consent::Yes
                 };
                 if n % 4 != 3 {
                     p.paid = 10.0;
