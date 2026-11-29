@@ -39,6 +39,7 @@ pub fn StudentExtras(id: String) -> Element {
 
     rsx! {
         crate::pages::learning::StudentLearning { id: id.clone() }
+        AttendanceSummary { id: id.clone() }
         div { class: "two-cols",
             Card { title: app.t("extra.comment_title"),
                 p { class: "muted small", {app.t("extra.comment_help")} }
@@ -134,6 +135,52 @@ pub fn StudentExtras(id: String) -> Element {
                     },
                     Icon { name: "lock" }
                     {app.t("extra.liaison_package")}
+                }
+            }
+        }
+    }
+}
+
+/// Résumé des présences de l'élève sur l'année scolaire en cours.
+#[component]
+pub fn AttendanceSummary(id: String) -> Element {
+    let app = use_app();
+    let today = platform::today();
+    let data = app.data.read();
+    let c = iteach_core::attendance::year_counters(&data, &id, today);
+    let from = iteach_core::attendance::school_year_start(today);
+    let mut recent: Vec<_> = data
+        .attendance
+        .iter()
+        .filter(|r| r.student_id == id && r.date >= from)
+        .collect();
+    recent.sort_by_key(|r| std::cmp::Reverse((r.date, r.half)));
+    recent.truncate(5);
+    let empty = c == iteach_core::attendance::Counters::default() && recent.is_empty();
+    let cls = if c.unjustified >= iteach_core::attendance::REPORT_THRESHOLD {
+        "pill bad"
+    } else if c.unjustified >= iteach_core::attendance::WARN_THRESHOLD {
+        "pill mid"
+    } else {
+        "pill good"
+    };
+    rsx! {
+        Card { title: app.t("attendance.summary_title"),
+            if empty {
+                Empty { text: app.t("attendance.summary_empty") }
+            } else {
+                div { class: "att-summary-card",
+                    span { class: "{cls}", {app.t("attendance.unjustified")} " : {c.unjustified}" }
+                    span { class: "pill", {app.t("attendance.justified")} " : {c.justified}" }
+                    span { class: "pill", {app.t("attendance.lates")} " : {c.lates} ({c.late_minutes} min)" }
+                }
+                ul { class: "rows",
+                    for (i, r) in recent.iter().enumerate() {
+                        li { key: "{i}",
+                            span { strong { {r.date.format("%d/%m/%Y").to_string()} } " · " {app.t(&r.half.key())} " · " {app.t(&r.mark.key())} }
+                            if !r.note.is_empty() { small { class: "muted", " — {r.note}" } }
+                        }
+                    }
                 }
             }
         }

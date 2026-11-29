@@ -1,0 +1,31 @@
+/* Prise des présences */
+.att-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 12px; }
+.att-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.att-count { padding: 4px 12px; border-radius: 99px; background: var(--surface-2); font-size: 14px; }
+.att-count strong { font-size: 16px; }
+.att-count.present { background: var(--good-soft); }
+.att-count.absent { background: var(--bad-soft); }
+.att-count.late { background: var(--mid-soft); }
+.att-count.excused { background: var(--info-soft); }
+.att-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.att-item { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.att-item.absent { background: var(--bad-soft); border-color: var(--bad); }
+.att-item.late { background: var(--mid-soft); border-color: var(--mid); }
+.att-item.excused { background: var(--info-soft); border-color: var(--accent); }
+.att-tap { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 8px 12px; border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.att-name { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.att-status { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.att-status.present { color: var(--good); }
+.att-status.absent { color: var(--bad); }
+.att-status.late { color: var(--mid); }
+.att-status.excused { color: var(--accent); }
+.att-detail { display: flex; gap: 8px; padding: 0 12px 10px; flex-wrap: wrap; }
+.att-note { flex: 1; min-width: 140px; }
+.att-min { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.att-min input { width: 70px; }
+.att-table-wrap { overflow-x: auto; }
+.att-n { text-align: right; font-variant-numeric: tabular-nums; }
+.att-n.mid { color: var(--mid); font-weight: 700; }
+.att-n.bad { color: var(--bad); font-weight: 700; }
+.att-summary-card { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) { .att-list { grid-template-columns: 1fr; } }

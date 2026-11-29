@@ -34,6 +34,8 @@ pub enum AlertKind {
     OutingTomorrow,
     GradesMissing,
     FollowUp,
+    AttendanceWarning,
+    AttendanceReport,
 }
 
 impl AlertKind {
@@ -46,6 +48,8 @@ impl AlertKind {
             AlertKind::OutingTomorrow => "outing_tomorrow",
             AlertKind::GradesMissing => "grades_missing",
             AlertKind::FollowUp => "follow_up",
+            AlertKind::AttendanceWarning => "attendance_warning",
+            AlertKind::AttendanceReport => "attendance_report",
         }
     }
     pub fn title_key(self) -> String {
@@ -61,6 +65,7 @@ impl AlertKind {
             AlertKind::EventSoon | AlertKind::OutingTomorrow => "calendar",
             AlertKind::GradesMissing => "edit",
             AlertKind::FollowUp => "message",
+            AlertKind::AttendanceWarning | AlertKind::AttendanceReport => "check",
         }
     }
 }
@@ -250,6 +255,33 @@ pub fn compute(data: &Data, now: NaiveDateTime, mode: TravelMode) -> Vec<Alert> 
         });
     }
 
+    // Absences injustifiées : avertissement (5) puis seuil de signalement (9).
+    for a in crate::attendance::alerts(data, today) {
+        let (kind, tag) = match a.level {
+            crate::attendance::Level::Warning => (AlertKind::AttendanceWarning, "warn"),
+            crate::attendance::Level::Report => (AlertKind::AttendanceReport, "report"),
+        };
+        let name = data
+            .student(&a.student_id)
+            .map(|s| s.full_name())
+            .unwrap_or_default();
+        out.push(Alert {
+            id: format!("attendance:{}:{}", a.student_id, tag),
+            kind,
+            at: today.and_hms_opt(8, 0, 0).expect("heure"),
+            params: vec![
+                ("name".into(), name),
+                ("count".into(), a.unjustified.to_string()),
+                (
+                    "threshold".into(),
+                    crate::attendance::REPORT_THRESHOLD.to_string(),
+                ),
+            ],
+            urgent: false,
+            target: Some(a.student_id.clone()),
+        });
+    }
+
     out.retain(|a| !data.dismissed_alerts.contains(&a.id));
     out.sort_by_key(|a| (a.kind, a.at));
     out
@@ -305,6 +337,32 @@ mod tests {
         assert!(!compute(&d, at(2026, 11, 26, 9, 0), TravelMode::Car)
             .iter()
             .any(|x| x.kind == AlertKind::TaskOverdue));
+    }
+
+    #[test]
+    fn attendance_alerts() {
+        use crate::attendance::{set_mark, Half, Mark};
+        let mut d = demo_data(Lang::Fr);
+        d.attendance.clear();
+        let sid = d.students[0].id.clone();
+        for day in 1..=9 {
+            let date = NaiveDate::from_ymd_opt(2026, 10, day).unwrap();
+            set_mark(&mut d, &sid, date, Half::Am, None, Mark::Absent, 0, "");
+        }
+        let now = at(2026, 11, 26, 9, 0);
+        let a = compute(&d, now, TravelMode::Car);
+        let rep = a
+            .iter()
+            .find(|x| x.kind == AlertKind::AttendanceReport)
+            .expect("signalement");
+        for lang in Lang::ALL {
+            assert!(!rep.title(lang).starts_with("alert."));
+            assert!(!rep.body(lang).contains('{'));
+        }
+        d.dismissed_alerts.push(rep.id.clone());
+        assert!(!compute(&d, now, TravelMode::Car)
+            .iter()
+            .any(|x| x.kind == AlertKind::AttendanceReport));
     }
 
     #[test]
