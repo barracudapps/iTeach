@@ -131,7 +131,8 @@ jobs:
         run: |
           cargo binstall -y --force dioxus-cli@$DX_VERSION
           export DYLD_FALLBACK_LIBRARY_PATH="$(rustc --print sysroot)/lib"
-          dx bundle --release --platform ios --target aarch64-apple-ios
+          # Paquet .app non signé (un .ipa exige une signature Apple Developer).
+          dx bundle --release --platform ios --target aarch64-apple-ios --package-types ios
           mkdir -p ../../dist
           APP=$(find ../../target/dx -type d -name '*.app' -path '*ios*' | head -1)
           (cd "$(dirname "$APP")" && zip -qr "$GITHUB_WORKSPACE/dist/iTeach-${GITHUB_REF_NAME}-ios-unsigned.zip" "$(basename "$APP")")
