@@ -1,0 +1,158 @@
+# Publication : à chaque tag vX.Y.Z (SemVer). Rien n'est publié si les tests échouent.
+# Les applications de bureau détectent ensuite la nouvelle version et se mettent à jour.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  DX_VERSION: 0.7.10
+  LINUX_DEPS: libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev librsvg2-dev
+
+jobs:
+  verify:
+    name: Version du tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Le tag correspond à la version de Cargo.toml
+        run: |
+          CARGO_VERSION=$(grep -m1 -A1 '^\[workspace.package\]' Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p')
+          [ "v$CARGO_VERSION" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME ≠ version v$CARGO_VERSION"; exit 1; }
+
+  ci:
+    name: Tests
+    needs: verify
+    uses: ./.github/workflows/ci.yml
+
+  desktop:
+    name: Bureau (${{ matrix.target }})
+    needs: ci
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, target: aarch64-apple-darwin, archive: tar.gz }
+          - { os: macos-latest, target: x86_64-apple-darwin, archive: tar.gz }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, archive: tar.gz }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, archive: zip }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y $LINUX_DEPS
+      - name: Binaire (utilisé par la mise à jour automatique)
+        shell: bash
+        run: |
+          cargo build --release -p iteach --target ${{ matrix.target }}
+          mkdir -p dist
+          BIN=target/${{ matrix.target }}/release/iteach
+          if [ "${{ matrix.archive }}" = zip ]; then
+            7z a "dist/iteach-${GITHUB_REF_NAME}-${{ matrix.target }}.zip" "./$BIN.exe"
+          else
+            tar -czf "dist/iteach-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz" -C "$(dirname $BIN)" iteach
+          fi
+      - uses: cargo-bins/cargo-binstall@main
+      - name: Installeurs (dmg, msi, deb, AppImage)
+        continue-on-error: true
+        shell: bash
+        working-directory: crates/iteach-app
+        run: |
+          cargo binstall -y --force dioxus-cli@$DX_VERSION
+          dx bundle --release --platform desktop --target ${{ matrix.target }}
+          find ../../target/dx -type f \( -name '*.dmg' -o -name '*.msi' -o -name '*-setup.exe' -o -name '*.deb' -o -name '*.AppImage' -o -name '*.rpm' \) \
+            -exec bash -c 'for f; do cp "$f" "../../dist/$(basename "${f%.*}")-${{ matrix.target }}.${f##*.}"; done' _ {} +
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.target }}
+          path: dist/*
+
+  android:
+    name: Android
+    needs: ci
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: cargo-bins/cargo-binstall@main
+      - name: APK
+        working-directory: crates/iteach-app
+        run: |
+          export ANDROID_HOME="$ANDROID_SDK_ROOT" NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo binstall -y --force dioxus-cli@$DX_VERSION
+          dx bundle --release --platform android
+          mkdir -p ../../dist
+          find ../../target/dx -type f -name '*.apk' -exec cp {} "../../dist/iTeach-${GITHUB_REF_NAME}-android.apk" \; -quit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist/*
+
+  ios:
+    name: iOS (non signé)
+    needs: ci
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ios
+      - uses: cargo-bins/cargo-binstall@main
+      - name: Application iOS
+        working-directory: crates/iteach-app
+        run: |
+          cargo binstall -y --force dioxus-cli@$DX_VERSION
+          dx bundle --release --platform ios --target aarch64-apple-ios
+          mkdir -p ../../dist
+          APP=$(find ../../target/dx -type d -name '*.app' -path '*ios*' | head -1)
+          (cd "$(dirname "$APP")" && zip -qr "$GITHUB_WORKSPACE/dist/iTeach-${GITHUB_REF_NAME}-ios-unsigned.zip" "$(basename "$APP")")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: dist/*
+
+  publish:
+    name: Publication GitHub
+    needs: [desktop, android, ios]
+    if: ${{ !cancelled() && needs.desktop.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Notes de version (depuis l'historique Git)
+        run: scripts/release-notes.sh "$GITHUB_REF_NAME" > notes.md && cat notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: notes.md
+          files: dist/*
+          prerelease: ${{ contains(github.ref_name, '-') }}
