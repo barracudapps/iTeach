@@ -27,10 +27,14 @@
 //! | `reminders`  | Tâches, rappels et alertes (départs, événements, encodage)  |
 //! | `seating`    | Plan de classe (placement automatique, contraintes)         |
 //! | `adapt`      | Adaptation automatique de documents par profil              |
+//! | `attendance` | Prise des présences, demi-jours, alertes d'absentéisme    |
+//! | `journal`    | Journal de classe / cahier de matières, devoirs            |
+//! | `rubric`     | Grilles d'évaluation critériées                             |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod adapt;
 pub mod advice;
+pub mod attendance;
 pub mod calendar;
 pub mod catalog;
 pub mod crypto;
@@ -38,6 +42,7 @@ pub mod demo;
 pub mod export;
 pub mod generator;
 pub mod holidays;
+pub mod journal;
 pub mod i18n;
 pub mod learning;
 pub mod live;
@@ -49,6 +54,7 @@ pub mod online;
 pub mod planning;
 pub mod reminders;
 pub mod reports;
+pub mod rubric;
 pub mod rng;
 pub mod seating;
 pub mod share;

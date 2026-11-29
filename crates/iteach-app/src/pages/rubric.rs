@@ -1,0 +1,1 @@
+//! Grilles critériées (encodage).

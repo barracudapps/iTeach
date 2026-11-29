@@ -785,6 +785,18 @@ pub struct Data {
     /// Adapter automatiquement les documents importés pour les profils de la classe.
     #[serde(default = "yes")]
     pub auto_adapt_documents: bool,
+    /// Prise des présences (seuls les élèves non présents sont stockés).
+    #[serde(default)]
+    pub attendance: Vec<crate::attendance::Record>,
+    /// Journal de classe / cahier de matières.
+    #[serde(default)]
+    pub journal: Vec<crate::journal::Entry>,
+    /// Grilles d'évaluation critériées.
+    #[serde(default)]
+    pub rubrics: Vec<crate::rubric::Rubric>,
+    /// Niveaux attribués avec les grilles critériées.
+    #[serde(default)]
+    pub rubric_scores: Vec<crate::rubric::Score>,
 }
 
 impl Default for Data {
@@ -810,6 +822,10 @@ impl Default for Data {
             adapt_templates: vec![],
             seating: Default::default(),
             auto_adapt_documents: true,
+            attendance: vec![],
+            journal: vec![],
+            rubrics: vec![],
+            rubric_scores: vec![],
         }
     }
 }

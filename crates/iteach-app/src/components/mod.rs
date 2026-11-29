@@ -12,6 +12,9 @@ use iteach_core::i18n::{fmt_percent, Lang};
 /// Icônes au trait (style Feather, MIT).
 fn icon_paths(name: &str) -> &'static str {
     match name {
+        "book" => {
+            r#"<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>"#
+        }
         "home" => {
             r#"<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>"#
         }

@@ -3,6 +3,8 @@
 name = "iTeach"
 
 [nav]
+attendance = "Présences"
+journal = "Journal de classe"
 more = "Plus"
 agenda = "Agenda"
 live = "En classe"
