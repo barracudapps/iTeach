@@ -1,0 +1,12 @@
+/target
+/dist
+**/*.rs.bk
+.DS_Store
+*.swp
+.idea/
+.vscode/
+# Données locales éventuelles (ne jamais commiter de données d'élèves)
+iTeach-data/
+*.iteach
+data.json
+data.enc
