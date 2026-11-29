@@ -1,10 +1,16 @@
-# Vérification manuelle de la chaîne de signature Android, avec une clé
-# JETABLE générée pour l'occasion (aucun secret requis) :
-#   gh workflow run android-check.yml
+# Vérification manuelle de la chaîne de signature Android :
+#   gh workflow run android-check.yml                 → clé JETABLE (aucun secret)
+#   gh workflow run android-check.yml -f real_key=true → clé d'upload (secrets),
+#     affiche l'empreinte du certificat ; aucun artefact n'est publié.
 name: Android signing check
 
 on:
   workflow_dispatch:
+    inputs:
+      real_key:
+        description: "Signer avec la clé d'upload (secrets du dépôt)"
+        type: boolean
+        default: false
 
 env:
   CARGO_TERM_COLOR: always
@@ -27,23 +33,31 @@ jobs:
           java-version: "17"
       - uses: cargo-bins/cargo-binstall@main
       - name: Clé jetable
+        if: ${{ !inputs.real_key }}
         run: |
           keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/test.jks" -alias upload \
             -keyalg RSA -keysize 2048 -validity 2 -storepass test-password -keypass test-password -dname "CN=test"
-          echo "ANDROID_KEYSTORE_BASE64=$(base64 -w0 "$RUNNER_TEMP/test.jks")" >> "$GITHUB_ENV"
+          echo "TEST_KEYSTORE_BASE64=$(base64 -w0 "$RUNNER_TEMP/test.jks")" >> "$GITHUB_ENV"
       - name: Build et signature
         env:
-          ANDROID_KEYSTORE_PASSWORD: test-password
-          ANDROID_KEY_ALIAS: upload
-          ANDROID_KEY_PASSWORD: test-password
+          REAL_KEYSTORE: ${{ inputs.real_key && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ inputs.real_key && secrets.ANDROID_KEYSTORE_PASSWORD || 'test-password' }}
+          ANDROID_KEY_ALIAS: ${{ inputs.real_key && secrets.ANDROID_KEY_ALIAS || 'upload' }}
+          ANDROID_KEY_PASSWORD: ${{ inputs.real_key && secrets.ANDROID_KEY_PASSWORD || 'test-password' }}
         run: |
+          export ANDROID_KEYSTORE_BASE64="${REAL_KEYSTORE:-${TEST_KEYSTORE_BASE64:-}}"
           export ANDROID_HOME="$ANDROID_SDK_ROOT" NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           cargo binstall -y --force dioxus-cli@$DX_VERSION
           (cd crates/iteach-app && dx bundle --release --platform android)
           VERSION=$(grep -m1 -A1 '^\[workspace.package\]' Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p')
           scripts/android-release.sh "$VERSION" dist
           ls -la dist
+      - name: Empreinte du certificat de signature
+        run: |
+          APKSIGNER=$(ls "$ANDROID_SDK_ROOT"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs dist/*.apk | grep -i "SHA-256"
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.real_key }}
         with:
           name: android-signed-test
           path: dist/*
