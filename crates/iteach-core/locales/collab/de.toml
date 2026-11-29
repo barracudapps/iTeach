@@ -1,1 +1,13 @@
 # Module « collab » — de
+[share]
+sms_body = "Guten Tag {name}, hier ist Ihr Stundenplan ({from}). Öffnen Sie diesen Link mit iTeach: {link}"
+
+[collab]
+liaison_title = "Übergabeblatt"
+liaison_class = "Klasse"
+liaison_accommodations = "Angemessene Vorkehrungen"
+liaison_notes = "Anmerkungen"
+liaison_contacts = "Kontakte mit den Eltern"
+liaison_none = "Keine"
+liaison_confidential = "Vertrauliches Dokument — personenbezogene Daten eines Schülers. Nicht weitergeben."
+liaison_follow_up = "Weiteres Vorgehen"

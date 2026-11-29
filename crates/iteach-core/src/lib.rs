@@ -19,6 +19,7 @@
 //! | `timetable`  | Mode Direction : génération d'horaires multi-établissements |
 //! | `crypto`     | Chiffrement des données (Argon2id + XChaCha20-Poly1305)     |
 //! | `reports`    | Commentaires de bulletin, conseil de classe, remplacement   |
+//! | `share`      | Horaires par lien/SMS, paquets de collaboration             |
 //! | `tools`      | Tirage au sort, groupes (hétérogènes, homogènes, aléatoires)|
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
@@ -38,6 +39,7 @@ pub mod online;
 pub mod planning;
 pub mod reports;
 pub mod rng;
+pub mod share;
 pub mod stats;
 pub mod storage;
 pub mod timetable;

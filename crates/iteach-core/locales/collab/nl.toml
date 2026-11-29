@@ -1,1 +1,13 @@
 # Module « collab » — nl
+[share]
+sms_body = "Dag {name}, hier is uw lessenrooster ({from}). Open deze link met iTeach: {link}"
+
+[collab]
+liaison_title = "Overdrachtsfiche"
+liaison_class = "Klas"
+liaison_accommodations = "Redelijke aanpassingen"
+liaison_notes = "Opmerkingen"
+liaison_contacts = "Contacten met de ouders"
+liaison_none = "Geen"
+liaison_confidential = "Vertrouwelijk document — persoonsgegevens van een leerling. Niet verspreiden."
+liaison_follow_up = "Op te volgen"
