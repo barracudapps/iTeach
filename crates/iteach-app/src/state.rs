@@ -1,0 +1,140 @@
+//! État global de l'application, partagé par contexte Dioxus.
+
+use dioxus::prelude::*;
+use iteach_core::i18n::{self, Lang};
+use iteach_core::model::Data;
+use iteach_core::online::Release;
+use iteach_core::storage::Store;
+
+/// Pages de l'application.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Page {
+    Dashboard,
+    Classes,
+    Class(String),
+    Student(String),
+    Grades(Option<String>),
+    Documents,
+    Generator,
+    Planning,
+    Settings,
+}
+
+impl Page {
+    /// Page initiale (variable `ITEACH_PAGE`, utilisée pour les captures d'écran).
+    pub fn from_env(data: &iteach_core::model::Data) -> Page {
+        match std::env::var("ITEACH_PAGE").unwrap_or_default().as_str() {
+            "class" => data
+                .classes
+                .first()
+                .map(|c| Page::Class(c.id.clone()))
+                .unwrap_or(Page::Classes),
+            "student" => data
+                .students
+                .first()
+                .map(|s| Page::Student(s.id.clone()))
+                .unwrap_or(Page::Classes),
+            "encode" => data
+                .evaluations
+                .last()
+                .map(|e| Page::Grades(Some(e.id.clone())))
+                .unwrap_or(Page::Grades(None)),
+            "classes" => Page::Classes,
+            "grades" => Page::Grades(None),
+            "documents" => Page::Documents,
+            "generator" => Page::Generator,
+            "planning" => Page::Planning,
+            "settings" => Page::Settings,
+            _ => Page::Dashboard,
+        }
+    }
+
+    /// Entrée de menu à mettre en évidence.
+    pub fn nav_root(&self) -> &'static str {
+        match self {
+            Page::Dashboard => "dashboard",
+            Page::Classes | Page::Class(_) | Page::Student(_) => "classes",
+            Page::Grades(_) => "grades",
+            Page::Documents => "documents",
+            Page::Generator => "generator",
+            Page::Planning => "planning",
+            Page::Settings => "settings",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Toast {
+    pub message: String,
+    pub error: bool,
+    pub id: u64,
+}
+
+/// Contexte applicatif. Toutes les valeurs sont des signaux (`Copy`).
+#[derive(Clone, Copy)]
+pub struct AppState {
+    pub data: Signal<Data>,
+    pub page: Signal<Page>,
+    pub store: Signal<Store>,
+    pub toast: Signal<Option<Toast>>,
+    pub update: Signal<Option<Release>>,
+}
+
+impl AppState {
+    pub fn lang(&self) -> Lang {
+        self.data.read().profile.lang
+    }
+
+    pub fn t(&self, key: &str) -> String {
+        i18n::tr(self.lang(), key)
+    }
+
+    pub fn ta(&self, key: &str, args: &[(&str, String)]) -> String {
+        i18n::tr_args(self.lang(), key, args)
+    }
+
+    pub fn go(&self, page: Page) {
+        let mut p = self.page;
+        p.set(page);
+        // Revenir en haut de la page lors d'un changement d'écran.
+        document::eval("document.querySelector('main')?.scrollTo(0,0)");
+    }
+
+    /// Modifie les données puis les enregistre.
+    pub fn mutate(&self, f: impl FnOnce(&mut Data)) {
+        let mut data = self.data;
+        f(&mut data.write());
+        self.save();
+    }
+
+    pub fn save(&self) {
+        let result = self.store.read().save(&self.data.read());
+        if let Err(e) = result {
+            self.error(format!("{} ({e})", self.t("toast.save_error")));
+        }
+    }
+
+    fn show(&self, message: String, error: bool) {
+        let mut toast = self.toast;
+        let id = toast.peek().as_ref().map(|t| t.id + 1).unwrap_or(1);
+        toast.set(Some(Toast { message, error, id }));
+        spawn(async move {
+            crate::platform::sleep_ms(if error { 7000 } else { 3500 }).await;
+            if toast.peek().as_ref().map(|t| t.id) == Some(id) {
+                toast.set(None);
+            }
+        });
+    }
+
+    pub fn notify(&self, message: impl Into<String>) {
+        self.show(message.into(), false);
+    }
+
+    pub fn error(&self, message: impl Into<String>) {
+        self.show(message.into(), true);
+    }
+}
+
+pub fn use_app() -> AppState {
+    use_context::<AppState>()
+}

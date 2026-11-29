@@ -1,0 +1,24 @@
+# Configuration de Dioxus CLI (`dx`) : packaging desktop, Android et iOS.
+# Construire : `dx bundle --release --platform desktop|android|ios` (depuis ce dossier).
+
+[application]
+
+[bundle]
+identifier = "be.barracudapps.iteach"
+publisher = "barracudapps"
+category = "Education"
+copyright = "© barracudapps – licence MIT"
+short_description = "L'assistant quotidien des enseignants belges"
+long_description = "Encodage des points, documents, fiches d'exercices, planning avec trajets et conseils pédagogiques personnalisés. FR · NL · DE · EN."
+icon = [
+  "assets/icons/icon-32.png",
+  "assets/icons/icon-128.png",
+  "assets/icons/icon-256.png",
+  "assets/icons/icon-512.png",
+  "assets/icons/icon.icns",
+  "assets/icons/icon.ico",
+]
+
+# Géolocalisation : point de départ « ma position actuelle » du planning.
+[permissions]
+location = { precision = "fine", description = "iTeach utilise votre position pour calculer vos temps de trajet entre écoles et vers les sorties scolaires." }

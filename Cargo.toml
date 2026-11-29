@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/iteach-core"]
+members = ["crates/iteach-core", "crates/iteach-app"]
 
 [workspace.package]
 version = "0.1.0"
