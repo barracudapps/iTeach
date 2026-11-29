@@ -72,6 +72,21 @@ Auf der Klassenseite können Sie mit dem **Sitzplan** die Schüler anordnen wie 
 
 Mit der belgischen Methode der Gesamtpunktzahl; die Vermerke **Abw.** (abwesend) und **Befr.** (befreit) zählen nicht zum Durchschnitt.
 
+### Bewertungsraster
+
+- Wiederverwendbare Raster mit gewichteten Kriterien und vier Stufen (nicht erworben, im Erwerb, erworben, beherrscht) samt Deskriptoren; fertige Vorlagen.
+- Ein Klick pro Kriterium: die Note wird berechnet und eingetragen, mit Rückmeldungsvorschlag; Verteilung pro Kriterium und druckbare Raster.
+
+### Anwesenheit
+
+- Anwesenheit pro Stunde oder Halbtag: anwesend, abwesend, verspätet oder entschuldigt; „Alle anwesend" und „Vorherige kopieren".
+- Zählung nach Halbtagen mit Warnungen; CSV-Export, druckbare Übersicht und Zusammenfassung auf der Schülerseite.
+
+### Klassenbuch
+
+- Pro Stunde: behandelter Stoff, Hausaufgabe mit Termin, nächste Schritte und verwendete Dokumente; „Wo waren wir stehen geblieben?".
+- Anstehende Hausaufgaben im Dashboard, Warnung bei überladenen Tagen, Export für die Inspektion und Hausaufgaben als Text.
+
 ### Schülerseite, Empfehlungen und Begleitung
 
 ![Schüler](../screenshots/student.png)

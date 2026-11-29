@@ -126,6 +126,30 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 - Moyenne, dispersion, tendance et répartition calculées automatiquement.
 - Les points d'un quiz en direct peuvent être transformés en évaluation (voir [En classe](#quiz-en-direct--comment-ça-marche)).
 
+### Grilles critériées
+
+- Grilles réutilisables : critères pondérés, quatre niveaux de maîtrise (non acquis, en cours d'acquisition, acquis, maîtrisé) avec descripteurs ; modèles prêts à l'emploi (production écrite, exposé oral, démarche scientifique, projet de groupe).
+- Correction en un toucher par critère : la note sur le total de l'évaluation est calculée et encodée, avec un commentaire « points forts / à travailler » proposé.
+- Répartition des niveaux par critère pour repérer la compétence qui pose problème à la classe ; grille vierge et grilles complétées imprimables.
+
+### Prise des présences
+
+![Prise des présences](docs/screenshots/attendance.png)
+
+- Appel en quelques touches, par cours ou par demi-jour : présent, absent, en retard (minutes) ou justifié. La classe et le cours du moment sont proposés selon votre horaire.
+- « Tous présents » et « Copier l'appel précédent » pour aller vite.
+- Comptage par **demi-jour** et alertes à 5 demi-jours injustifiés puis au seuil de signalement (9 en Fédération Wallonie-Bruxelles ; les règles diffèrent en Flandre et en Communauté germanophone).
+- Export CSV (Excel), récapitulatif imprimable et résumé sur la fiche de chaque élève.
+
+### Journal de classe
+
+![Journal de classe](docs/screenshots/journal.png)
+
+- Pour chaque cours de l'horaire : matière vue, devoir et échéance (bouton « prochain cours »), suites à donner et documents utilisés.
+- « Où en étions-nous ? » : les suites notées au cours précédent sont rappelées.
+- Devoirs à venir sur le tableau de bord, alerte quand une classe a trois devoirs ou interros le même jour, rappel des cours non notés.
+- Export du **cahier de matières** imprimable (inspection, remplacement) et copie des devoirs en texte, sans donnée d'élève.
+
 ### Fiche d'élève, conseils et suivi
 
 ![Fiche d'élève](docs/screenshots/student.png)

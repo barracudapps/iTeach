@@ -29,7 +29,7 @@ shot() { # shot <lang> <page> <fichier> [thème]
   echo "✓ $OUT/$file"
 }
 
-for page in dashboard classes class student encode live agenda documents generator planning direction settings; do
+for page in dashboard classes class student encode live attendance journal agenda documents generator planning direction settings; do
   shot fr "$page" "$page.png"
 done
 for lang in nl de en; do
@@ -48,7 +48,7 @@ unset ITEACH_WINDOW_SIZE RESIZE
 
 # GIF : visite guidée et les 4 langues.
 magick -delay 220 -loop 0 \
-  "$OUT"/{dashboard,dashboard-light,class,student,student-light,encode,live,agenda,agenda-light,generator,planning,direction}.png -resize 900x -layers Optimize -colors 128 "$OUT/tour.gif"
+  "$OUT"/{dashboard,dashboard-light,class,student,student-light,encode,live,attendance,journal,agenda,agenda-light,generator,planning,direction}.png -resize 900x -layers Optimize -colors 128 "$OUT/tour.gif"
 magick -delay 160 -loop 0 \
   "$OUT"/dashboard.png "$OUT"/dashboard-{nl,de,en}.png -resize 900x -layers Optimize -colors 128 "$OUT/languages.gif"
 rm -rf "$TMP"

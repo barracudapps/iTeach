@@ -72,6 +72,21 @@ Op de klaspagina kun je met het **klasplan** de leerlingen indelen zoals in je l
 
 Met de Belgische methode van het totaal aantal punten, en de vermeldingen **Afw.** (afwezig) en **Vrijst.** (vrijgesteld), die niet meetellen in het gemiddelde.
 
+### Evaluatieroosters
+
+- Herbruikbare rubrieken met gewogen criteria en vier niveaus (niet verworven, in ontwikkeling, verworven, beheerst) met descriptoren; kant-en-klare modellen.
+- Eén tik per criterium: de score wordt berekend en ingevoerd, met voorgestelde feedback; verdeling per criterium en afdrukbare roosters.
+
+### Aanwezigheden
+
+- Aanwezigheden opnemen per les of per halve dag: aanwezig, afwezig, te laat of gewettigd; "Iedereen aanwezig" en "Vorige kopiëren".
+- Telling per halve dag met waarschuwingen; CSV-export, afdrukbaar overzicht en samenvatting op de leerlingenfiche.
+
+### Klasagenda
+
+- Per les: leerstof, taak en deadline, vervolg en gebruikte documenten; "waar waren we gebleven?".
+- Komende taken op het dashboard, waarschuwing bij overvolle dagen, export voor de inspectie en takenlijst als tekst.
+
 ### Leerlingenfiche, advies en opvolging
 
 ![Leerling](../screenshots/student.png)

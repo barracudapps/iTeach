@@ -72,6 +72,21 @@ On the class page, the **seating plan** lets you lay pupils out as in your room.
 
 Belgian "total points" method, with **Abs.** (absent) and **Disp.** (exempt) marks excluded from averages.
 
+### Rubrics
+
+- Reusable rubrics with weighted criteria and four mastery levels (not acquired, developing, acquired, mastered) with descriptors; ready-made templates.
+- One tap per criterion: the mark is computed and entered, with suggested feedback; per-criterion class distribution and printable rubrics.
+
+### Attendance
+
+- Take the register per lesson or half-day: present, absent, late or excused; "All present" and "Copy previous".
+- Counted by half-day with warnings at 5 unjustified half-days and at the reporting threshold (9 in the French-speaking Community); CSV export, printable summary and pupil-page summary.
+
+### Class log
+
+- For each lesson: content covered, homework and due date, next steps and documents used; "where did we leave off?".
+- Upcoming homework on the dashboard, overload warning, printable log for inspection and homework as plain text.
+
 ### Pupil page, advice and follow-up
 
 ![Pupil](../screenshots/student.png)
