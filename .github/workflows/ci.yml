@@ -39,6 +39,19 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
+  audit:
+    name: Audit de sécurité des dépendances (RustSec)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      # Échoue sur toute vulnérabilité connue ; les avertissements (crates non
+      # maintenues des dépendances graphiques) sont suivis dans SECURITY.md.
+      - run: cargo audit
+
   test:
     name: Tests (${{ matrix.os }})
     strategy:
