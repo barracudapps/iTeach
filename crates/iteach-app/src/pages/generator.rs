@@ -203,6 +203,7 @@ pub fn Generator() -> Element {
                 div { class: "row wrap",
                     button { class: "btn", onclick: move |_| spec.write().seed = Rng::time_seed(), Icon { name: "refresh" } {app.t("generator.new_variant")} }
                     label { class: "inline", input { r#type: "checkbox", checked: answers(), onchange: move |_| answers.toggle() } {app.t("generator.with_answers")} }
+                    label { class: "inline", title: app.t("extra.adapted_help"), input { r#type: "checkbox", checked: s.adapted, onchange: move |_| { let mut w = spec.write(); w.adapted = !w.adapted; } } {app.t("extra.adapted")} }
                 }
                 div { class: "row wrap",
                     button { class: "btn primary", onclick: save_doc, Icon { name: "folder" } {app.t("generator.save")} }

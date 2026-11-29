@@ -1,0 +1,33 @@
+/* Page « Direction ». */
+.direction .narrow { max-width: 80px; flex: 0 0 auto; }
+.direction .check { gap: 8px; }
+.direction .table-wrap { overflow-x: auto; }
+.direction tr.clickable { cursor: pointer; }
+.direction tr.on, .direction li.on { background: var(--accent-soft); }
+.direction .tabs.inline { margin: 0; }
+.direction .btn.on { background: var(--accent-soft); border-color: var(--accent); }
+.direction .small { font-size: 13px; }
+.dir-periods { display: flex; flex-direction: column; }
+.dir-periods .row { margin-top: 4px; }
+.dir-reqs td { vertical-align: top; }
+.dir-reqs select, .dir-reqs input:not([type=checkbox]) { max-width: 190px; }
+.dir-grid th.dir-time { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); text-transform: none; }
+.dir-grid td { min-width: 130px; vertical-align: top; }
+.dir-grid .slot { margin-bottom: 6px; }
+.dir-grid .slot.dir-tight { border-left-color: var(--bad); background: var(--bad-soft); }
+.dir-move { color: var(--accent); }
+.dir-alert { display: flex; gap: 10px; align-items: center; background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; font-size: 15px; }
+.dir-spinner { width: 18px; height: 18px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: dir-spin .8s linear infinite; }
+@keyframes dir-spin { to { transform: rotate(360deg); } }
+.dir-qr { width: 220px; max-width: 100%; background: #fff; padding: 10px; border-radius: 10px; margin-top: 12px; }
+.dir-qr svg { width: 100%; height: auto; display: block; }
+.dir-act { border-left: 5px solid var(--good); }
+.dir-act.ko { border-left-color: var(--bad); }
+.dir-status { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.dir-status.good { background: var(--good-soft); }
+.dir-status.bad { background: var(--bad-soft); }
+.dir-departure { display: flex; gap: 6px; align-items: center; font-weight: 600; color: var(--accent); margin: 8px 0; }
+.direction input[type=checkbox] { flex: none; width: auto; }
+.direction .row.check { justify-content: flex-start; }
+.direction input[type=time] { flex: 0 0 130px; width: 130px; }
+.direction .row > input[type=date] { flex: 0 0 auto; }

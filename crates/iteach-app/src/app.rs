@@ -10,9 +10,17 @@ use iteach_core::i18n::Lang;
 use iteach_core::model::Data;
 use iteach_core::storage::Store;
 
-const CSS: &str = include_str!("../assets/style.css");
+const CSS: &str = concat!(
+    include_str!("../assets/style.css"),
+    include_str!("../assets/live.css"),
+    include_str!("../assets/direction.css")
+);
 
-fn initial_data(store: &Store) -> (Data, Option<String>) {
+fn initial_data(store: &Store) -> (Data, Option<String>, bool) {
+    // Données chiffrées : on attend le mot de passe (écran de verrouillage).
+    if store.is_encrypted() {
+        return (Data::default(), None, true);
+    }
     let (mut data, error) = match store.load() {
         Ok(d) => (d, None),
         Err(e) => (Data::default(), Some(e.to_string())),
@@ -24,7 +32,7 @@ fn initial_data(store: &Store) -> (Data, Option<String>) {
             let _ = store.save(&data);
         }
     }
-    (data, error)
+    (data, error, false)
 }
 
 #[component]
@@ -35,17 +43,46 @@ pub fn Root() -> Element {
     let page = use_signal(|| Page::from_env(&loaded.0));
     let toast = use_signal(|| None);
     let update = use_signal(|| None);
+    let locked = use_signal(|| loaded.2);
+    let pending_import = use_signal(|| None);
     let app = use_context_provider(|| AppState {
         data,
         page,
         store,
         toast,
         update,
+        locked,
+        pending_import,
     });
 
     use_hook(move || {
         if let Some(e) = loaded.1.clone() {
             app.error(format!("{} ({e})", app.t("toast.load_error")));
+        }
+        // Lien iteach:// passé au lancement (Windows, Linux).
+        if let Some(link) = std::env::args()
+            .skip(1)
+            .find(|a| a.starts_with("iteach://"))
+        {
+            app.open_link(&link);
+        }
+    });
+
+    // Liens iteach:// ouverts pendant l'exécution (macOS, iOS).
+    #[cfg(feature = "desktop")]
+    dioxus::desktop::use_wry_event_handler(move |event, _| {
+        if let dioxus::desktop::tao::event::Event::Opened { urls } = event {
+            if let Some(u) = urls.first() {
+                app.open_link(u.as_str());
+            }
+        }
+    });
+    #[cfg(all(feature = "mobile", not(feature = "desktop")))]
+    dioxus::mobile::use_wry_event_handler(move |event, _| {
+        if let dioxus::mobile::tao::event::Event::Opened { urls } = event {
+            if let Some(u) = urls.first() {
+                app.open_link(u.as_str());
+            }
         }
     });
 
@@ -67,7 +104,9 @@ pub fn Root() -> Element {
         style { {CSS} }
         div { class: "app", lang: lang.code(),
             div { class: "flag-stripe" }
-            if !onboarded {
+            if locked() {
+                LockScreen {}
+            } else if !onboarded {
                 pages::onboarding::Onboarding {}
             } else {
                 div { class: "shell",
@@ -84,13 +123,119 @@ pub fn Root() -> Element {
                                 Page::Documents => rsx! { pages::documents::Documents {} },
                                 Page::Generator => rsx! { pages::generator::Generator {} },
                                 Page::Planning => rsx! { pages::planning::Planning {} },
+                                Page::InClass => rsx! { pages::live::InClass {} },
+                                Page::Direction => rsx! { pages::direction::Direction {} },
                                 Page::Settings => rsx! { pages::settings::Settings {} },
                             }
                         }
                     }
                 }
+                ImportDialog {}
             }
             ToastView {}
+        }
+    }
+}
+
+/// Écran de verrouillage : les données chiffrées attendent le mot de passe.
+#[component]
+fn LockScreen() -> Element {
+    let app = use_app_state();
+    let mut password = use_signal(String::new);
+    let mut busy = use_signal(|| false);
+    let mut unlock = move || {
+        let pw = password();
+        if pw.is_empty() || busy() {
+            return;
+        }
+        busy.set(true);
+        let mut store = app.store.peek().clone();
+        spawn(async move {
+            // Argon2id est volontairement coûteux : calcul hors du fil de l'interface.
+            let result = platform::blocking(move || store.unlock(&pw).map(|d| (store, d))).await;
+            busy.set(false);
+            match result {
+                Ok(Ok((store, data))) => {
+                    let (mut s, mut d, mut l) = (app.store, app.data, app.locked);
+                    s.set(store);
+                    d.set(data);
+                    l.set(false);
+                    password.set(String::new());
+                }
+                _ => app.error(app.t("security.wrong_password")),
+            }
+        });
+    };
+    rsx! {
+        div { class: "onboarding",
+            div { class: "onboarding-card lock-card",
+                div { class: "hero",
+                    span { class: "logo big", Icon { name: "lock" } }
+                    h1 { {app.t("security.locked_title")} }
+                    p { class: "muted", {app.t("security.locked_text")} }
+                }
+                input {
+                    r#type: "password",
+                    autofocus: true,
+                    placeholder: app.t("security.password"),
+                    value: "{password}",
+                    oninput: move |e| password.set(e.value()),
+                    onkeydown: move |e| if e.key() == Key::Enter { unlock() },
+                }
+                div { class: "row end",
+                    button { class: "btn primary", disabled: busy(), onclick: move |_| unlock(),
+                        if busy() { {app.t("security.unlocking")} } else { {app.t("security.unlock")} }
+                    }
+                }
+                p { class: "muted small", {app.t("security.forgot")} }
+            }
+        }
+    }
+}
+
+/// Confirmation avant d'importer un horaire reçu par lien (jamais d'import silencieux).
+#[component]
+fn ImportDialog() -> Element {
+    let app = use_app_state();
+    let Some(sched) = (app.pending_import)() else {
+        return rsx! {};
+    };
+    let lang = app.lang();
+    let days: Vec<String> = {
+        let mut d: Vec<u8> = sched.slots.iter().map(|s| s.d).collect();
+        d.sort_unstable();
+        d.dedup();
+        d.into_iter()
+            .map(|w| iteach_core::i18n::weekday_name(lang, w))
+            .collect()
+    };
+    let schools: Vec<String> = sched.schools.iter().map(|s| s.n.clone()).collect();
+    let s2 = sched.clone();
+    rsx! {
+        div { class: "modal-backdrop",
+            div { class: "modal card", role: "dialog",
+                h2 { Icon { name: "calendar" } " " {app.t("import.title")} }
+                p { {app.ta("import.summary", &[("from", sched.from.clone()), ("owner", sched.owner.clone()), ("count", sched.slots.len().to_string())])} }
+                p { class: "muted small", {format!("{} · {}", days.join(", "), schools.join(", "))} }
+                p { class: "muted small", {app.t("import.replace_note")} }
+                div { class: "row end",
+                    button { class: "btn ghost", onclick: move |_| { let mut p = app.pending_import; p.set(None); }, {app.t("common.cancel")} }
+                    button {
+                        class: "btn primary",
+                        onclick: move |_| {
+                            let mut summary = None;
+                            app.mutate(|d| summary = Some(iteach_core::share::import_schedule(d, &s2)));
+                            if let Some(s) = summary {
+                                app.notify(app.ta("import.done", &[("added", s.added_slots.to_string()), ("replaced", s.replaced_slots.to_string())]));
+                            }
+                            let mut p = app.pending_import;
+                            p.set(None);
+                            app.go(Page::Planning);
+                        },
+                        {app.t("import.confirm")}
+                    }
+                }
+            }
         }
     }
 }
@@ -99,15 +244,19 @@ pub fn Root() -> Element {
 fn Nav() -> Element {
     let app = use_app_state();
     let current = (app.page)().nav_root();
-    let items: [(&str, &str, Page); 7] = [
+    let mut items: Vec<(&str, &str, Page)> = vec![
         ("dashboard", "home", Page::Dashboard),
         ("classes", "users", Page::Classes),
         ("grades", "edit", Page::Grades(None)),
+        ("live", "zap", Page::InClass),
         ("documents", "folder", Page::Documents),
         ("generator", "sparkles", Page::Generator),
         ("planning", "calendar", Page::Planning),
-        ("settings", "settings", Page::Settings),
     ];
+    if app.data.read().profile.direction_mode {
+        items.push(("direction", "grid", Page::Direction));
+    }
+    items.push(("settings", "settings", Page::Settings));
     let name = app.data.read().profile.display_name.clone();
     rsx! {
         nav { class: "nav",

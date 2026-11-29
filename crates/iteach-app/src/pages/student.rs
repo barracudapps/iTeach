@@ -95,6 +95,7 @@ pub fn StudentPage(id: String) -> Element {
         Card { title: app.ta("advice.for_student", &[("name", student.first_name.clone())]), class: "advice-card",
             AdviceList { items: tips }
         }
+        crate::pages::student_extra::StudentExtras { id: id.clone() }
         div { class: "two-cols",
             Card { title: app.t("student.results"),
                 table { class: "table",

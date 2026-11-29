@@ -1,0 +1,48 @@
+/* Page « En classe » (quiz en direct, outils). */
+.live-hidden { display: none; }
+.live-scroll { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; margin: 6px 0; }
+.live-clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 100%; }
+.live-scroll .inline { margin: 4px 0; }
+.live-questions li .row-main { align-items: center; }
+.live-questions .row { margin-top: 0; flex-wrap: nowrap; }
+.live-questions .tiny { width: 70px; }
+.live-warning { color: var(--mid); background: var(--surface-2); padding: 10px 12px; border-radius: 10px; }
+.live-qrs { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+.live-qr-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.live-qr { background: #fff; padding: 6px; border-radius: 12px; border: 1px solid var(--border); line-height: 0; }
+.live-qr svg { width: min(280px, 60vw); height: auto; }
+.live-url { text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 15px; word-break: break-all; margin: 6px 0; }
+.live-key-label { text-align: center; color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 8px; }
+.live-key { text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 54px; font-weight: 800; letter-spacing: .18em; padding-left: .18em; }
+.live-time { color: var(--accent); }
+.live-prompt { font-size: 20px; font-weight: 600; margin: 4px 0 10px; }
+.live-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.live-bar { display: grid; grid-template-columns: minmax(80px, 30%) 1fr 32px; align-items: center; gap: 10px; }
+.live-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-bar-track { height: 18px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.live-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s ease; }
+.live-bar.ok .live-bar-fill { background: var(--good); }
+.live-bar.ok .live-bar-label { font-weight: 700; color: var(--good); }
+.live-cloud { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-top: 12px; }
+.live-word { font-weight: 600; color: var(--accent); }
+.live-answer { color: var(--good); margin-top: 12px; }
+.live-board { margin: 0; padding-left: 22px; }
+.live-board li { padding: 4px 0; }
+.live-board li strong { float: right; }
+.live-pick {
+  font-size: clamp(32px, 7vw, 72px); font-weight: 800; text-align: center; padding: 36px 12px; margin: 14px 0;
+  background: var(--surface-2); border-radius: 16px; letter-spacing: -.01em;
+}
+.live-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; align-items: start; }
+.live-groups .card { margin: 0; }
+.live-group { list-style: none; padding: 0; margin: 0; }
+.live-group li { padding: 4px 0; border-bottom: 1px solid var(--border); }
+.live-group li:last-child { border-bottom: 0; }
+.live-timer {
+  font-size: clamp(64px, 16vw, 180px); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums;
+  padding: 24px 0 12px; letter-spacing: -.02em; border-radius: 16px;
+}
+.live-timer.done { color: var(--bad); animation: live-flash 1s ease-in-out 8; }
+@keyframes live-flash { 0%, 100% { background: transparent; } 50% { background: var(--surface-2); } }
+.live-progress { height: 14px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
+.live-progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s linear; }

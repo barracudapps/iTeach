@@ -133,6 +133,7 @@ pub fn Documents() -> Element {
             p { class: "muted small", {app.ta("documents.stored_in", &[("path", docs_dir.display().to_string())])} }
         }
 
+        crate::pages::collab::CollabCard {}
         div { class: "toolbar card",
             input { class: "search", placeholder: app.t("common.search"), value: "{search}", oninput: move |e| search.set(e.value()) }
             Select { value: kind_filter(), options: kinds.clone(), placeholder: app.t("documents.all_kinds"), onchange: move |v| kind_filter.set(v) }

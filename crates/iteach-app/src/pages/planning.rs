@@ -105,7 +105,7 @@ pub fn Planning() -> Element {
 
 /// Saisie d'un lieu : adresse + recherche en ligne, coordonnées, position actuelle.
 #[component]
-fn PlaceInput(place: Place, onchange: EventHandler<Place>) -> Element {
+pub(crate) fn PlaceInput(place: Place, onchange: EventHandler<Place>) -> Element {
     let app = use_app();
     let mut busy = use_signal(|| false);
     let mut results = use_signal(Vec::<online::GeoResult>::new);
@@ -326,6 +326,7 @@ fn Day() -> Element {
                 }
             }
         }
+        crate::pages::planning_extra::TripCalculator {}
     }
 }
 
@@ -439,6 +440,10 @@ fn Week() -> Element {
                 Icon { name: "plus" }
                 {app.t("common.add")}
             }
+        }
+        div { class: "two-cols",
+            crate::pages::planning_extra::ShareSchedule {}
+            crate::pages::planning_extra::SubstituteCard {}
         }
     }
 }

@@ -317,6 +317,23 @@ pub fn ClassDetail(id: String) -> Element {
         PageHead { title: class.name.clone(), subtitle,
             Select { value: subject(), options: subject_options.clone(), placeholder: app.t("common.all_subjects"), onchange: move |v| subject.set(v) }
             button { class: "btn", onclick: export_csv, Icon { name: "download" } {app.t("classes.export_csv")} }
+            button {
+                class: "btn",
+                onclick: {
+                    let cid = id.clone();
+                    let cname = class.name.clone();
+                    move |_| {
+                        let html = iteach_core::reports::class_council_html(&app.data.read(), &cid, app.lang());
+                        let result = app.store.read().write_export(&format!("{} – {}.html", app.t("report.council_title"), cname), html.as_bytes());
+                        match result {
+                            Ok(p) => { if platform::open_path(&p).is_err() { app.notify(app.ta("toast.exported", &[("path", p.display().to_string())])) } }
+                            Err(e) => app.error(e.to_string()),
+                        }
+                    }
+                },
+                Icon { name: "print" }
+                {app.t("extra.council")}
+            }
             button { class: "btn", onclick: move |_| editing.toggle(), Icon { name: "edit" } {app.t("common.edit")} }
         }
         if editing() {

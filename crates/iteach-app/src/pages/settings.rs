@@ -22,12 +22,18 @@ pub fn Settings() -> Element {
     let dir = app.store.read().dir().to_path_buf();
     let dir2 = dir.clone();
 
+    let mut restore_pw = use_signal(String::new);
     let on_restore = move |evt: FormEvent| async move {
         let Some(file) = evt.files().into_iter().next() else {
             return;
         };
         match file.read_bytes().await {
-            Ok(bytes) => match storage::restore_json(&String::from_utf8_lossy(&bytes)) {
+            Ok(bytes) => match storage::restore_bytes(
+                &bytes,
+                Some(&restore_pw())
+                    .filter(|p| !p.is_empty())
+                    .map(String::as_str),
+            ) {
                 Ok(d) => {
                     app.mutate(|data| *data = d);
                     app.notify(app.t("settings.restored"));
@@ -115,6 +121,7 @@ pub fn Settings() -> Element {
                 onchange: move |(s, c): (Vec<String>, Vec<CustomSubject>)| app.mutate(|d| { d.profile.subjects = s; d.profile.custom_subjects = c; }),
             }
         }
+        crate::pages::security::SecurityCard {}
         Card { title: app.t("settings.data"),
             p { class: "muted small", {app.ta("settings.data_location", &[("path", dir.display().to_string())])} }
             p { class: "muted small", {app.t("settings.privacy")} }
@@ -125,9 +132,12 @@ pub fn Settings() -> Element {
                 button {
                     class: "btn",
                     onclick: move |_| {
+                        // Sauvegarde chiffrée avec le même mot de passe si les données sont protégées.
                         let json = storage::backup_json(&app.data.read());
-                        let name = format!("iteach-{}-{}.json", app.t("settings.backup_file"), chrono::Local::now().format("%Y%m%d-%H%M"));
-                        let result = app.store.read().write_export(&name, json.as_bytes());
+                        let encrypted = app.store.read().is_unlocked();
+                        let ext = if encrypted { "iteachbak" } else { "json" };
+                        let name = format!("iteach-{}-{}.{ext}", app.t("settings.backup_file"), chrono::Local::now().format("%Y%m%d-%H%M"));
+                        let result = app.store.read().protect(json.as_bytes()).and_then(|b| app.store.read().write_export(&name, &b));
                         match result {
                             Ok(p) => { app.notify(app.ta("toast.exported", &[("path", p.display().to_string())])); if let Some(d) = p.parent() { let _ = platform::open_path(d); } }
                             Err(e) => app.error(e.to_string()),
@@ -139,8 +149,9 @@ pub fn Settings() -> Element {
                 label { class: "btn",
                     Icon { name: "upload" }
                     {app.t("settings.restore")}
-                    input { r#type: "file", accept: ".json", class: "hidden-file", onchange: on_restore }
+                    input { r#type: "file", accept: ".json,.iteachbak", class: "hidden-file", onchange: on_restore }
                 }
+                input { r#type: "password", class: "grow", placeholder: app.t("security.backup_password"), value: "{restore_pw}", oninput: move |e| restore_pw.set(e.value()) }
             }
             div { class: "danger-zone",
                 match confirm() {

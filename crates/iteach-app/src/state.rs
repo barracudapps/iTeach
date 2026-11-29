@@ -17,6 +17,8 @@ pub enum Page {
     Documents,
     Generator,
     Planning,
+    InClass,
+    Direction,
     Settings,
 }
 
@@ -44,6 +46,8 @@ impl Page {
             "documents" => Page::Documents,
             "generator" => Page::Generator,
             "planning" => Page::Planning,
+            "live" => Page::InClass,
+            "direction" => Page::Direction,
             "settings" => Page::Settings,
             _ => Page::Dashboard,
         }
@@ -58,6 +62,8 @@ impl Page {
             Page::Documents => "documents",
             Page::Generator => "generator",
             Page::Planning => "planning",
+            Page::InClass => "live",
+            Page::Direction => "direction",
             Page::Settings => "settings",
         }
     }
@@ -78,6 +84,10 @@ pub struct AppState {
     pub store: Signal<Store>,
     pub toast: Signal<Option<Toast>>,
     pub update: Signal<Option<Release>>,
+    /// Données chiffrées en attente du mot de passe.
+    pub locked: Signal<bool>,
+    /// Horaire reçu par lien (iteach://…), en attente de confirmation.
+    pub pending_import: Signal<Option<iteach_core::share::SharedSchedule>>,
 }
 
 impl AppState {
@@ -107,7 +117,21 @@ impl AppState {
         self.save();
     }
 
+    /// Traite un lien iteach:// (ou un SMS qui en contient un) : demande confirmation.
+    pub fn open_link(&self, text: &str) {
+        match iteach_core::share::decode_link(text) {
+            Ok(s) => {
+                let mut p = self.pending_import;
+                p.set(Some(s));
+            }
+            Err(e) => self.error(format!("{} ({e})", self.t("import.invalid_link"))),
+        }
+    }
+
     pub fn save(&self) {
+        if (self.locked)() {
+            return;
+        }
         let result = self.store.read().save(&self.data.read());
         if let Err(e) = result {
             self.error(format!("{} ({e})", self.t("toast.save_error")));
