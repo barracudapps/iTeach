@@ -34,7 +34,9 @@ pub fn Settings() -> Element {
                     .filter(|p| !p.is_empty())
                     .map(String::as_str),
             ) {
-                Ok(d) => {
+                Ok(mut d) => {
+                    // Le fichier restauré garde l'identité de CET appareil (synchro).
+                    iteach_core::sync::keep_device(&app.data.peek().profile, &mut d);
                     app.mutate(|data| *data = d);
                     app.notify(app.t("settings.restored"));
                 }
@@ -125,6 +127,7 @@ pub fn Settings() -> Element {
         crate::pages::learning::TemplatesCard {}
         crate::pages::messages::TemplatesCard {}
         crate::pages::security::SecurityCard {}
+        crate::pages::sync::SyncCard {}
         Card { title: app.t("settings.data"),
             p { class: "muted small", {app.ta("settings.data_location", &[("path", dir.display().to_string())])} }
             p { class: "muted small", {app.t("settings.privacy")} }

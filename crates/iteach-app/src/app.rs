@@ -61,6 +61,10 @@ pub fn Root() -> Element {
     let pending_import = use_signal(|| None);
     let tick = use_signal(|| 0u64);
     let undo = use_signal(|| None);
+    let sync = use_signal(|| crate::state::SyncRuntime {
+        state: iteach_core::sync::SyncState::load(store.peek().dir()),
+        ..Default::default()
+    });
     let tour = use_signal(|| {
         (loaded.0.profile.onboarded
             && !loaded.0.profile.tutorial_done
@@ -78,6 +82,7 @@ pub fn Root() -> Element {
         tick,
         tour,
         undo,
+        sync,
     });
     pages::notifications::use_reminder_loop(app);
 
@@ -169,6 +174,7 @@ pub fn Root() -> Element {
                     }
                 }
                 ImportDialog {}
+                pages::sync::SyncPrompt {}
                 pages::palette::CommandPalette {}
                 pages::tutorial::Tour {}
             }

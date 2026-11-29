@@ -158,6 +158,16 @@ pub struct Profile {
     /// Rappel avant l'heure de départ (minutes).
     #[serde(default = "default_reminder")]
     pub reminder_minutes: u32,
+    /// Dossier de synchronisation (iCloud, OneDrive…) ; `None` = désactivée.
+    /// Propre à l'appareil : jamais écrasé par une synchronisation.
+    #[serde(default)]
+    pub sync_dir: Option<String>,
+    /// Nom de cet appareil (affiché sur les autres appareils).
+    #[serde(default = "crate::sync::default_device_name")]
+    pub device_name: String,
+    /// Identifiant aléatoire de cet appareil (généré à l'activation).
+    #[serde(default)]
+    pub device_id: String,
 }
 
 fn default_reminder() -> u32 {
@@ -190,6 +200,9 @@ impl Default for Profile {
             tutorial_done: false,
             notifications: true,
             reminder_minutes: 15,
+            sync_dir: None,
+            device_name: crate::sync::default_device_name(),
+            device_id: String::new(),
         }
     }
 }

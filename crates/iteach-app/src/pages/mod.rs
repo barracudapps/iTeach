@@ -28,4 +28,5 @@ pub mod security;
 pub mod settings;
 pub mod student;
 pub mod student_extra;
+pub mod sync;
 pub mod tutorial;

@@ -81,6 +81,32 @@ impl Page {
     }
 }
 
+/// Version distante proposée à l'utilisateur (synchronisation par dossier).
+#[derive(Clone, Debug, PartialEq)]
+pub struct RemotePrompt {
+    pub header: iteach_core::sync::SyncHeader,
+    /// Des modifications locales non synchronisées existent aussi.
+    pub conflict: bool,
+}
+
+/// État d'exécution des sauvegardes automatiques et de la synchronisation.
+#[derive(Clone, Debug, Default)]
+pub struct SyncRuntime {
+    /// État persistant (`sync-state.json`).
+    pub state: iteach_core::sync::SyncState,
+    pub prompt: Option<RemotePrompt>,
+    pub last_attempt: Option<chrono::DateTime<chrono::Utc>>,
+    /// Un envoi / une vérification est en cours.
+    pub busy: bool,
+    pub backup_busy: bool,
+    pub started: bool,
+    /// Dernier message d'erreur (code ou texte) de la synchronisation.
+    pub error: Option<String>,
+    /// Dernier en-tête distant observé.
+    pub remote: Option<iteach_core::sync::SyncHeader>,
+    pub ticks: u64,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Toast {
     pub message: String,
@@ -108,6 +134,8 @@ pub struct AppState {
     pub tour: Signal<Option<usize>>,
     /// Instantané des données avant la dernière suppression (annulation).
     pub undo: Signal<Option<Data>>,
+    /// Sauvegardes automatiques et synchronisation.
+    pub sync: Signal<SyncRuntime>,
 }
 
 impl AppState {
@@ -153,8 +181,9 @@ impl AppState {
             return;
         }
         let result = self.store.read().save(&self.data.read());
-        if let Err(e) = result {
-            self.error(format!("{} ({e})", self.t("toast.save_error")));
+        match result {
+            Ok(()) => crate::pages::sync::after_save(self),
+            Err(e) => self.error(format!("{} ({e})", self.t("toast.save_error"))),
         }
     }
 
@@ -209,6 +238,11 @@ impl AppState {
 
     pub fn notify(&self, message: impl Into<String>) {
         self.show(message.into(), false);
+    }
+
+    /// Notification avec bouton « Annuler » (restaure `undo`).
+    pub fn notify_undoable(&self, message: impl Into<String>) {
+        self.show_with(message.into(), false, true);
     }
 
     pub fn error(&self, message: impl Into<String>) {

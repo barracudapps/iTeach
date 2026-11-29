@@ -33,6 +33,7 @@
 //! | `progression`| Planification annuelle sur les cours disponibles           |
 //! | `pia`        | Plan individuel d'apprentissage, aménagements raisonnables  |
 //! | `messages`   | Modèles de messages aux familles                            |
+//! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod adapt;
@@ -66,6 +67,7 @@ pub mod seating;
 pub mod share;
 pub mod stats;
 pub mod storage;
+pub mod sync;
 pub mod timetable;
 pub mod tools;
 

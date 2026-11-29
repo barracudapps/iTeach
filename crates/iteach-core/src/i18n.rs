@@ -116,11 +116,12 @@ macro_rules! locale_files {
             include_str!(concat!("../locales/progression/", $l, ".toml")),
             include_str!(concat!("../locales/pia/", $l, ".toml")),
             include_str!(concat!("../locales/messages/", $l, ".toml")),
+            include_str!(concat!("../locales/sync/", $l, ".toml")),
         ]
     };
 }
 
-fn sources(lang: Lang) -> [&'static str; 17] {
+fn sources(lang: Lang) -> [&'static str; 18] {
     match lang {
         Lang::Fr => locale_files!("fr"),
         Lang::Nl => locale_files!("nl"),

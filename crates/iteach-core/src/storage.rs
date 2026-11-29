@@ -144,6 +144,17 @@ impl Store {
         }
     }
 
+    /// Ouvre une sauvegarde ou un contenu synchronisé : la clé de la session
+    /// est essayée d'abord (même sel), sinon le mot de passe fourni.
+    pub fn open_bytes(&self, bytes: &[u8], password: Option<&str>) -> Result<Data, String> {
+        if let (true, Some(k)) = (crypto::is_encrypted(bytes), &self.key) {
+            if let Ok(plain) = k.decrypt(bytes) {
+                return restore_json(&String::from_utf8_lossy(&plain));
+            }
+        }
+        restore_bytes(bytes, password)
+    }
+
     pub fn documents_dir(&self) -> PathBuf {
         self.dir.join("documents")
     }
@@ -230,6 +241,15 @@ fn write_private(path: &Path, bytes: &[u8]) -> io::Result<()> {
     fs::write(path, bytes)?;
     restrict_file(path);
     Ok(())
+}
+
+/// Écriture privée (0600) pour les modules voisins (sauvegardes, synchro).
+pub(crate) fn write_private_file(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    write_private(path, bytes)
+}
+
+pub(crate) fn restrict_dir_path(path: &Path) {
+    restrict_dir(path);
 }
 
 fn restrict_file(path: &Path) {
