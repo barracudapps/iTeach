@@ -150,6 +150,18 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 - Devoirs à venir sur le tableau de bord, alerte quand une classe a trois devoirs ou interros le même jour, rappel des cours non notés.
 - Export du **cahier de matières** imprimable (inspection, remplacement) et copie des devoirs en texte, sans donnée d'élève.
 
+### Plan individuel d'apprentissage (PIA)
+
+- Sur la fiche de l'élève : forces, difficultés, objectifs (échéance, statut, observations), aménagements raisonnables, partenaires (CPMS, logopède…) et date de réunion.
+- À la création, des aménagements concrets sont proposés d'après les besoins déclarés (dyslexie, dyscalculie, TDA/H…).
+- Rappel avant la réunion PIA et document imprimable avec cases de signature (titulaire, parents, CPMS, direction).
+
+### Messages aux familles
+
+- Modèles prêts (convocation, absence, devoir non remis, félicitations, sortie, comportement, matériel, bulletin) et modèles personnels (Paramètres).
+- Champs remplis automatiquement (élève, classe, absences, devoirs, prochaine sortie) ; message rédigé **dans la langue de la famille** (FR, NL, DE, EN), quelle que soit la langue de l'app.
+- Ouverture dans votre messagerie ou copie ; trace résumée dans le journal des contacts. iTeach n'envoie rien lui-même.
+
 ### Fiche d'élève, conseils et suivi
 
 ![Fiche d'élève](docs/screenshots/student.png)
@@ -235,6 +247,16 @@ Des quiz interactifs auxquels les élèves répondent depuis leur propre apparei
 - **Partage d'horaire** par lien, SMS ou QR code ; l'import demande toujours une confirmation.
 
 Limites : les temps de trajet sont des **estimations** (ils ne tiennent pas compte des incidents ni des travaux). Le géocodage et le calcul d'itinéraire passent par des services en ligne facultatifs ; sans connexion, le reste de l'application fonctionne normalement.
+
+### Progression (planification annuelle)
+
+![Progression](docs/screenshots/progression.png)
+
+- Séquences par classe et matière : titre, nombre de périodes, attendus du référentiel, date de début éventuelle.
+- Répartition automatique sur les **cours réellement disponibles** : votre horaire, les congés officiels de votre Communauté et vos jours sans cours.
+- Ligne du temps de l'année, périodes de trop ou encore libres en fin d'année.
+- D'après le journal de classe, iTeach indique si vous êtes **en avance ou en retard** (en périodes).
+- Import d'une liste collée (« Fractions ; 6 »), copie vers une classe parallèle, export imprimable.
 
 ### Agenda et calendrier
 

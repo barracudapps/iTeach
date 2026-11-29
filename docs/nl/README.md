@@ -87,6 +87,18 @@ Met de Belgische methode van het totaal aantal punten, en de vermeldingen **Afw.
 - Per les: leerstof, taak en deadline, vervolg en gebruikte documenten; "waar waren we gebleven?".
 - Komende taken op het dashboard, waarschuwing bij overvolle dagen, export voor de inspectie en takenlijst als tekst.
 
+### Jaarplanning
+
+- Lessenreeksen per klas en vak, automatisch verdeeld over de lestijden die echt beschikbaar zijn (lesrooster, officiële vakanties, lesvrije dagen); tijdlijn en "voor/achter" op basis van de klasagenda.
+
+### Handelingsplan (PIA)
+
+- Sterktes, moeilijkheden, doelen met deadline en status, redelijke aanpassingen (voorgesteld op basis van de noden), partners (CLB…), herinnering voor de bespreking en afdrukbaar document.
+
+### Berichten aan ouders
+
+- Kant-en-klare en eigen sjablonen, automatisch ingevuld, in de taal van het gezin (NL, FR, DE, EN); openen in je mailprogramma of kopiëren. iTeach verstuurt zelf niets.
+
 ### Leerlingenfiche, advies en opvolging
 
 ![Leerling](../screenshots/student.png)

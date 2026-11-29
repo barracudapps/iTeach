@@ -87,6 +87,18 @@ Belgian "total points" method, with **Abs.** (absent) and **Disp.** (exempt) mar
 - For each lesson: content covered, homework and due date, next steps and documents used; "where did we leave off?".
 - Upcoming homework on the dashboard, overload warning, printable log for inspection and homework as plain text.
 
+### Year plan
+
+- Units per class and subject, automatically spread over the lessons actually available (timetable, official holidays, days off); timeline and ahead/behind status from the class log.
+
+### Individual learning plan (PIA)
+
+- Strengths, difficulties, goals with due dates and status, reasonable accommodations (suggested from declared needs), partners (CPMS/CLB…), meeting reminder and printable document.
+
+### Messages to families
+
+- Ready-made and custom templates, filled in automatically, in the family's language (EN, FR, NL, DE); open in your mail app or copy. iTeach never sends anything itself.
+
 ### Pupil page, advice and follow-up
 
 ![Pupil](../screenshots/student.png)

@@ -87,6 +87,18 @@ Mit der belgischen Methode der Gesamtpunktzahl; die Vermerke **Abw.** (abwesend)
 - Pro Stunde: behandelter Stoff, Hausaufgabe mit Termin, nächste Schritte und verwendete Dokumente; „Wo waren wir stehen geblieben?".
 - Anstehende Hausaufgaben im Dashboard, Warnung bei überladenen Tagen, Export für die Inspektion und Hausaufgaben als Text.
 
+### Jahresplanung
+
+- Sequenzen pro Klasse und Fach, automatisch auf die tatsächlich verfügbaren Stunden verteilt (Stundenplan, offizielle Ferien, unterrichtsfreie Tage); Zeitleiste und Vorsprung/Rückstand laut Klassenbuch.
+
+### Förderplan (PIA)
+
+- Stärken, Schwierigkeiten, Ziele mit Termin und Status, angemessene Vorkehrungen (anhand der Bedürfnisse vorgeschlagen), Partner (Kaleido…), Erinnerung vor der Besprechung und druckbares Dokument.
+
+### Nachrichten an Eltern
+
+- Fertige und eigene Vorlagen, automatisch ausgefüllt, in der Sprache der Familie (DE, FR, NL, EN); im Mailprogramm öffnen oder kopieren. iTeach versendet selbst nichts.
+
 ### Schülerseite, Empfehlungen und Begleitung
 
 ![Schüler](../screenshots/student.png)

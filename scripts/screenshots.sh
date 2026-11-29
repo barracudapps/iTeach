@@ -29,7 +29,7 @@ shot() { # shot <lang> <page> <fichier> [thème]
   echo "✓ $OUT/$file"
 }
 
-for page in dashboard classes class student encode live attendance journal agenda documents generator planning direction settings; do
+for page in dashboard classes class student encode live attendance journal progression agenda documents generator planning direction settings; do
   shot fr "$page" "$page.png"
 done
 for lang in nl de en; do
