@@ -618,6 +618,8 @@ pub fn demo_data(lang: Lang) -> Data {
         Widget::new(WidgetKind::Upcoming),
     ];
 
+    data.profile.direction_mode = true;
+    data.direction = crate::timetable::demo_direction();
     data.schools = vec![tilleuls, coteaux];
     data.classes = vec![p5, s3];
     data

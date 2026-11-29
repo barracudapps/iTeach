@@ -110,6 +110,9 @@ pub struct Profile {
     /// Vérifier les mises à jour au démarrage.
     #[serde(default = "yes")]
     pub check_updates: bool,
+    /// Affiche le mode Direction (horaires des équipes, encadrement).
+    #[serde(default)]
+    pub direction_mode: bool,
 }
 
 fn default_threshold() -> f64 {
@@ -132,6 +135,7 @@ impl Default for Profile {
             home: None,
             onboarded: false,
             check_updates: true,
+            direction_mode: false,
         }
     }
 }
@@ -543,7 +547,10 @@ impl ContactChannel {
         }
     }
     pub fn from_id(id: &str) -> ContactChannel {
-        ContactChannel::ALL.into_iter().find(|k| k.id() == id).unwrap_or_default()
+        ContactChannel::ALL
+            .into_iter()
+            .find(|k| k.id() == id)
+            .unwrap_or_default()
     }
     pub fn key(self) -> String {
         format!("contact_channel.{}", self.id())
@@ -846,7 +853,11 @@ impl Data {
 
     /// Contacts avec les parents d'un élève, du plus récent au plus ancien.
     pub fn contacts_of(&self, student_id: &str) -> Vec<&ParentContact> {
-        let mut v: Vec<&ParentContact> = self.contacts.iter().filter(|c| c.student_id == student_id).collect();
+        let mut v: Vec<&ParentContact> = self
+            .contacts
+            .iter()
+            .filter(|c| c.student_id == student_id)
+            .collect();
         v.sort_by_key(|c| std::cmp::Reverse(c.at));
         v
     }

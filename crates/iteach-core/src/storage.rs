@@ -37,7 +37,10 @@ pub const LOCKED: &str = "iteach:locked";
 
 impl Store {
     pub fn new(dir: impl Into<PathBuf>) -> Store {
-        Store { dir: dir.into(), key: None }
+        Store {
+            dir: dir.into(),
+            key: None,
+        }
     }
 
     pub fn default_location() -> Store {
@@ -65,6 +68,23 @@ impl Store {
         self.key.is_some()
     }
 
+    /// Oublie la clé en mémoire (verrouillage manuel).
+    pub fn lock(&mut self) {
+        self.key = None;
+    }
+
+    /// Vérifie un mot de passe sans changer l'état (avant désactivation…).
+    pub fn verify_password(&self, password: &str) -> bool {
+        fs::read(self.encrypted_file())
+            .ok()
+            .and_then(|b| {
+                DerivedKey::for_file(password, &b)
+                    .ok()
+                    .map(|k| k.decrypt(&b).is_ok())
+            })
+            .unwrap_or(false)
+    }
+
     /// Déverrouille les données chiffrées avec le mot de passe.
     pub fn unlock(&mut self, password: &str) -> Result<Data, crypto::CryptoError> {
         let path = self.encrypted_file();
@@ -78,7 +98,8 @@ impl Store {
                 DerivedKey::for_file(password, &bak)?.decrypt(&bak)?
             }
         };
-        let data: Data = serde_json::from_slice(&plain).map_err(|_| crypto::CryptoError::WrongPasswordOrCorrupted)?;
+        let data: Data = serde_json::from_slice(&plain)
+            .map_err(|_| crypto::CryptoError::WrongPasswordOrCorrupted)?;
         self.key = Some(key);
         Ok(migrate(data))
     }
@@ -87,7 +108,10 @@ impl Store {
     pub fn enable_encryption(&mut self, password: &str, data: &Data) -> Result<(), String> {
         self.key = Some(DerivedKey::new(password).map_err(|e| e.to_string())?);
         self.save(data).map_err(|e| e.to_string())?;
-        for p in [self.data_file(), self.data_file().with_extension("json.bak")] {
+        for p in [
+            self.data_file(),
+            self.data_file().with_extension("json.bak"),
+        ] {
             wipe(&p);
         }
         Ok(())
@@ -97,7 +121,10 @@ impl Store {
     pub fn disable_encryption(&mut self, data: &Data) -> io::Result<()> {
         self.key = None;
         self.save(data)?;
-        for p in [self.encrypted_file(), self.encrypted_file().with_extension("enc.bak")] {
+        for p in [
+            self.encrypted_file(),
+            self.encrypted_file().with_extension("enc.bak"),
+        ] {
             let _ = fs::remove_file(p);
         }
         Ok(())
@@ -154,10 +181,19 @@ impl Store {
         restrict_dir(&self.dir);
         let (path, bytes, bak_ext) = match &self.key {
             Some(k) => {
-                let json = zeroize::Zeroizing::new(serde_json::to_vec(data).map_err(io::Error::other)?);
-                (self.encrypted_file(), k.encrypt(&json).map_err(io::Error::other)?, "enc.bak")
+                let json =
+                    zeroize::Zeroizing::new(serde_json::to_vec(data).map_err(io::Error::other)?);
+                (
+                    self.encrypted_file(),
+                    k.encrypt(&json).map_err(io::Error::other)?,
+                    "enc.bak",
+                )
             }
-            None => (self.data_file(), serde_json::to_vec_pretty(data).map_err(io::Error::other)?, "json.bak"),
+            None => (
+                self.data_file(),
+                serde_json::to_vec_pretty(data).map_err(io::Error::other)?,
+                "json.bak",
+            ),
         };
         let tmp = path.with_extension("tmp");
         write_private(&tmp, &bytes)?;
@@ -335,7 +371,14 @@ mod tests {
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            assert_eq!(fs::metadata(store.encrypted_file()).unwrap().permissions().mode() & 0o777, 0o600);
+            assert_eq!(
+                fs::metadata(store.encrypted_file())
+                    .unwrap()
+                    .permissions()
+                    .mode()
+                    & 0o777,
+                0o600
+            );
         }
         let locked = Store::new(dir.path());
         assert_eq!(locked.load().unwrap_err().to_string(), LOCKED);

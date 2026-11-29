@@ -69,7 +69,13 @@ pub fn traffic_factor(mode: TravelMode, weekday: u8, time: NaiveTime) -> f64 {
 }
 
 /// Temps de trajet en tenant compte de la circulation habituelle à l'heure de départ.
-pub fn estimate_minutes_at(a: GeoPoint, b: GeoPoint, mode: TravelMode, weekday: u8, depart: NaiveTime) -> u32 {
+pub fn estimate_minutes_at(
+    a: GeoPoint,
+    b: GeoPoint,
+    mode: TravelMode,
+    weekday: u8,
+    depart: NaiveTime,
+) -> u32 {
     let base = estimate_minutes(a, b, mode);
     (base as f64 * traffic_factor(mode, weekday, depart)).ceil() as u32
 }
@@ -316,7 +322,13 @@ pub fn departure_time(
 ) -> Option<(NaiveDateTime, u32)> {
     let base = travel(from, to, mode)?;
     let weekday = arrival.date().weekday().number_from_monday() as u8;
-    let m = (base as f64 * traffic_factor(mode, weekday, (arrival - Duration::minutes(base as i64)).time())).ceil() as u32;
+    let m = (base as f64
+        * traffic_factor(
+            mode,
+            weekday,
+            (arrival - Duration::minutes(base as i64)).time(),
+        ))
+    .ceil() as u32;
     Some((arrival - Duration::minutes((m + margin) as i64), m))
 }
 
@@ -467,7 +479,10 @@ mod tests {
         let calm = estimate_minutes_at(NAMUR, LIEGE, TravelMode::Car, monday, t(10, 30));
         let sunday = estimate_minutes_at(NAMUR, LIEGE, TravelMode::Car, 7, t(8, 0));
         assert!(rush > calm && calm == sunday, "{rush} {calm} {sunday}");
-        assert_eq!(estimate_minutes_at(NAMUR, LIEGE, TravelMode::Walk, monday, t(8, 0)), estimate_minutes(NAMUR, LIEGE, TravelMode::Walk));
+        assert_eq!(
+            estimate_minutes_at(NAMUR, LIEGE, TravelMode::Walk, monday, t(8, 0)),
+            estimate_minutes(NAMUR, LIEGE, TravelMode::Walk)
+        );
     }
 
     #[test]

@@ -30,8 +30,14 @@ pub enum LiveKind {
 }
 
 impl LiveKind {
-    pub const ALL: [LiveKind; 6] =
-        [LiveKind::Mcq, LiveKind::TrueFalse, LiveKind::Short, LiveKind::Numeric, LiveKind::Poll, LiveKind::WordCloud];
+    pub const ALL: [LiveKind; 6] = [
+        LiveKind::Mcq,
+        LiveKind::TrueFalse,
+        LiveKind::Short,
+        LiveKind::Numeric,
+        LiveKind::Poll,
+        LiveKind::WordCloud,
+    ];
     pub fn id(self) -> &'static str {
         match self {
             LiveKind::Mcq => "mcq",
@@ -43,7 +49,10 @@ impl LiveKind {
         }
     }
     pub fn from_id(id: &str) -> LiveKind {
-        LiveKind::ALL.into_iter().find(|k| k.id() == id).unwrap_or(LiveKind::Mcq)
+        LiveKind::ALL
+            .into_iter()
+            .find(|k| k.id() == id)
+            .unwrap_or(LiveKind::Mcq)
     }
     pub fn key(self) -> String {
         format!("live_kind.{}", self.id())
@@ -83,16 +92,33 @@ impl LiveQuestion {
                 }
                 (LiveKind::Mcq, c)
             }
-            QuestionKind::TrueFalse => (LiveKind::TrueFalse, vec![tr(lang, "gen.true"), tr(lang, "gen.false")]),
+            QuestionKind::TrueFalse => (
+                LiveKind::TrueFalse,
+                vec![tr(lang, "gen.true"), tr(lang, "gen.false")],
+            ),
             QuestionKind::FillBlank | QuestionKind::Open => {
                 let numeric = parse_number(&q.answer).is_some();
-                (if numeric { LiveKind::Numeric } else { LiveKind::Short }, vec![])
+                (
+                    if numeric {
+                        LiveKind::Numeric
+                    } else {
+                        LiveKind::Short
+                    },
+                    vec![],
+                )
             }
         };
         if kind == LiveKind::Mcq {
             rng.shuffle(&mut choices);
         }
-        LiveQuestion { prompt: q.prompt.clone(), kind, choices, answer: q.answer.clone(), points: q.points, time_limit: None }
+        LiveQuestion {
+            prompt: q.prompt.clone(),
+            kind,
+            choices,
+            answer: q.answer.clone(),
+            points: q.points,
+            time_limit: None,
+        }
     }
 
     /// Convertit les items d'une fiche générée (calcul, vocabulaire…).
@@ -110,7 +136,14 @@ impl LiveQuestion {
                     } else {
                         LiveKind::Short
                     };
-                    LiveQuestion { prompt, kind, choices: it.choices.clone(), answer: it.answer.clone(), points: it.points, time_limit: None }
+                    LiveQuestion {
+                        prompt,
+                        kind,
+                        choices: it.choices.clone(),
+                        answer: it.answer.clone(),
+                        points: it.points,
+                        time_limit: None,
+                    }
                 })
             })
             .collect()
@@ -135,7 +168,11 @@ impl LiveQuestion {
 pub fn normalize(s: &str) -> String {
     let lower = s.trim().to_lowercase().replace(['’', '`'], "'");
     let words: Vec<&str> = lower.split_whitespace().collect();
-    words.join(" ").trim_end_matches(['.', '!', '?', ';']).trim().to_string()
+    words
+        .join(" ")
+        .trim_end_matches(['.', '!', '?', ';'])
+        .trim()
+        .to_string()
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -274,7 +311,9 @@ impl LiveError {
 /// Clé d'accès lisible (sans caractères ambigus : 0/O, 1/I/L).
 pub fn access_key(rng: &mut Rng) -> String {
     const ALPHABET: &[u8] = b"ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-    (0..6).map(|_| ALPHABET[rng.range(0, ALPHABET.len() as i64 - 1) as usize] as char).collect()
+    (0..6)
+        .map(|_| ALPHABET[rng.range(0, ALPHABET.len() as i64 - 1) as usize] as char)
+        .collect()
 }
 
 /// Jeton personnel d'un élève : aléa du système (UUID v4, 122 bits).
@@ -283,7 +322,12 @@ fn token(_rng: &mut Rng) -> String {
 }
 
 fn clean(text: &str, max: usize) -> String {
-    text.chars().filter(|c| !c.is_control()).take(max).collect::<String>().trim().to_string()
+    text.chars()
+        .filter(|c| !c.is_control())
+        .take(max)
+        .collect::<String>()
+        .trim()
+        .to_string()
 }
 
 impl Session {
@@ -291,7 +335,17 @@ impl Session {
         let rng = Rng::new(seed ^ 0x51ED_CAFE);
         // La clé d'accès utilise l'aléa du système, pas la graine (non prévisible).
         let key = access_key(&mut Rng::new(uuid::Uuid::new_v4().as_u64_pair().0));
-        Session { settings, key, questions, phase: Phase::Lobby, participants: vec![], feedback: vec![], files: vec![], locked: false, rng }
+        Session {
+            settings,
+            key,
+            questions,
+            phase: Phase::Lobby,
+            participants: vec![],
+            feedback: vec![],
+            files: vec![],
+            locked: false,
+            rng,
+        }
     }
 
     pub fn check_key(&self, key: &str) -> Result<(), LiveError> {
@@ -303,7 +357,10 @@ impl Session {
     }
 
     fn participant_mut(&mut self, token: &str) -> Result<&mut Participant, LiveError> {
-        self.participants.iter_mut().find(|p| p.token == token).ok_or(LiveError::BadToken)
+        self.participants
+            .iter_mut()
+            .find(|p| p.token == token)
+            .ok_or(LiveError::BadToken)
     }
 
     pub fn participant(&self, token: &str) -> Option<&Participant> {
@@ -322,12 +379,25 @@ impl Session {
         let (display, student_id) = match self.settings.identity {
             Identity::Anonymous => {
                 let n = self.participants.len() + 1;
-                (format!("{} {n}", tr(self.settings.lang, "live.anonymous_name")), None)
+                (
+                    format!("{} {n}", tr(self.settings.lang, "live.anonymous_name")),
+                    None,
+                )
             }
             Identity::Roster => {
-                let (id, label) = self.settings.roster.iter().find(|(id, _)| id == name).cloned().ok_or(LiveError::InvalidName)?;
+                let (id, label) = self
+                    .settings
+                    .roster
+                    .iter()
+                    .find(|(id, _)| id == name)
+                    .cloned()
+                    .ok_or(LiveError::InvalidName)?;
                 // Reconnexion : même élève → même participant (nouveau jeton).
-                if let Some(p) = self.participants.iter_mut().find(|p| p.student_id.as_deref() == Some(&id)) {
+                if let Some(p) = self
+                    .participants
+                    .iter_mut()
+                    .find(|p| p.student_id.as_deref() == Some(&id))
+                {
                     let t = token(&mut self.rng);
                     p.token = t.clone();
                     return Ok((p.id, t));
@@ -339,7 +409,11 @@ impl Session {
                 if n.chars().count() < 2 {
                     return Err(LiveError::InvalidName);
                 }
-                if self.participants.iter().any(|p| p.name.eq_ignore_ascii_case(&n)) {
+                if self
+                    .participants
+                    .iter()
+                    .any(|p| p.name.eq_ignore_ascii_case(&n))
+                {
                     return Err(LiveError::NameTaken);
                 }
                 (n, None)
@@ -347,7 +421,14 @@ impl Session {
         };
         let id = self.participants.len() + 1;
         let t = token(&mut self.rng);
-        self.participants.push(Participant { id, token: t.clone(), name: display, student_id, answers: BTreeMap::new(), cursor: 0 });
+        self.participants.push(Participant {
+            id,
+            token: t.clone(),
+            name: display,
+            student_id,
+            answers: BTreeMap::new(),
+            cursor: 0,
+        });
         Ok((id, t))
     }
 
@@ -355,7 +436,9 @@ impl Session {
     fn open_question(&self, p: &Participant) -> Option<usize> {
         match (self.settings.pace, self.phase) {
             (Pace::TeacherLed, Phase::Question { index, .. }) => Some(index),
-            (Pace::SelfPaced, Phase::Question { .. }) if p.cursor < self.questions.len() => Some(p.cursor),
+            (Pace::SelfPaced, Phase::Question { .. }) if p.cursor < self.questions.len() => {
+                Some(p.cursor)
+            }
             _ => None,
         }
     }
@@ -366,7 +449,9 @@ impl Session {
 
     /// Temps restant pour un participant (temps majoré éventuel).
     pub fn time_left_for(&self, p: Option<&Participant>, now_ms: u64) -> Option<u32> {
-        let extended = p.and_then(|p| p.student_id.as_ref()).is_some_and(|id| self.settings.extended_time.contains(id));
+        let extended = p
+            .and_then(|p| p.student_id.as_ref())
+            .is_some_and(|id| self.settings.extended_time.contains(id));
         match (self.settings.pace, self.phase) {
             (Pace::TeacherLed, Phase::Question { index, started_ms }) => {
                 let base = self.questions.get(index)?.time_limit? as u64 * 1000;
@@ -377,8 +462,18 @@ impl Session {
         }
     }
 
-    pub fn answer(&mut self, token: &str, index: usize, value: &str, now_ms: u64) -> Result<Option<bool>, LiveError> {
-        let p = self.participants.iter().find(|p| p.token == token).ok_or(LiveError::BadToken)?;
+    pub fn answer(
+        &mut self,
+        token: &str,
+        index: usize,
+        value: &str,
+        now_ms: u64,
+    ) -> Result<Option<bool>, LiveError> {
+        let p = self
+            .participants
+            .iter()
+            .find(|p| p.token == token)
+            .ok_or(LiveError::BadToken)?;
         let time_left = self.time_left_for(Some(p), now_ms);
         if self.open_question(p) != Some(index) {
             return Err(LiveError::NotOpen);
@@ -394,22 +489,44 @@ impl Session {
         let correct = q.check(&value);
         let pace = self.settings.pace;
         let p = self.participant_mut(token)?;
-        p.answers.insert(index, Answer { value, at_ms: now_ms, correct, points: if correct == Some(true) { q.points } else { 0.0 } });
+        p.answers.insert(
+            index,
+            Answer {
+                value,
+                at_ms: now_ms,
+                correct,
+                points: if correct == Some(true) { q.points } else { 0.0 },
+            },
+        );
         if pace == Pace::SelfPaced {
             p.cursor += 1;
         }
         Ok(correct)
     }
 
-    pub fn send_feedback(&mut self, token: &str, text: &str, anonymous: bool, now_ms: u64) -> Result<(), LiveError> {
+    pub fn send_feedback(
+        &mut self,
+        token: &str,
+        text: &str,
+        anonymous: bool,
+        now_ms: u64,
+    ) -> Result<(), LiveError> {
         let text = clean(text, MAX_TEXT);
         if text.is_empty() {
             return Ok(());
         }
-        let name = self.participant(token).ok_or(LiveError::BadToken)?.name.clone();
+        let name = self
+            .participant(token)
+            .ok_or(LiveError::BadToken)?
+            .name
+            .clone();
         let name = if anonymous { String::new() } else { name };
         if self.feedback.len() < 2000 {
-            self.feedback.push(Feedback { at_ms: now_ms, name, text });
+            self.feedback.push(Feedback {
+                at_ms: now_ms,
+                name,
+                text,
+            });
         }
         Ok(())
     }
@@ -418,13 +535,20 @@ impl Session {
 
     pub fn start(&mut self, now_ms: u64) {
         if !self.questions.is_empty() {
-            self.phase = Phase::Question { index: 0, started_ms: now_ms };
+            self.phase = Phase::Question {
+                index: 0,
+                started_ms: now_ms,
+            };
         }
     }
 
     pub fn reveal(&mut self) {
         if let Phase::Question { index, .. } = self.phase {
-            self.phase = if self.settings.pace == Pace::TeacherLed { Phase::Reveal { index } } else { Phase::Finished };
+            self.phase = if self.settings.pace == Pace::TeacherLed {
+                Phase::Reveal { index }
+            } else {
+                Phase::Finished
+            };
         }
     }
 
@@ -439,7 +563,10 @@ impl Session {
             Phase::Finished => return,
         };
         self.phase = if current + 1 < self.questions.len() {
-            Phase::Question { index: current + 1, started_ms: now_ms }
+            Phase::Question {
+                index: current + 1,
+                started_ms: now_ms,
+            }
         } else {
             Phase::Finished
         };
@@ -450,28 +577,43 @@ impl Session {
     }
 
     pub fn total_points(&self) -> f64 {
-        self.questions.iter().filter(|q| q.kind.graded()).map(|q| q.points).sum()
+        self.questions
+            .iter()
+            .filter(|q| q.kind.graded())
+            .map(|q| q.points)
+            .sum()
     }
 
     /// Statistiques d'une question.
     pub fn question_stats(&self, index: usize) -> QuestionStats {
-        let Some(q) = self.questions.get(index) else { return QuestionStats::default() };
-        let answers: Vec<&Answer> = self.participants.iter().filter_map(|p| p.answers.get(&index)).collect();
+        let Some(q) = self.questions.get(index) else {
+            return QuestionStats::default();
+        };
+        let answers: Vec<&Answer> = self
+            .participants
+            .iter()
+            .filter_map(|p| p.answers.get(&index))
+            .collect();
         let mut counts: Vec<(String, usize)> = q.choices.iter().map(|c| (c.clone(), 0)).collect();
         let mut words: BTreeMap<String, usize> = BTreeMap::new();
         for a in &answers {
-            if let Some(c) = counts.iter_mut().find(|(c, _)| normalize(c) == normalize(&a.value)) {
+            if let Some(c) = counts
+                .iter_mut()
+                .find(|(c, _)| normalize(c) == normalize(&a.value))
+            {
                 c.1 += 1;
             } else if !q.kind.has_choices() {
                 *words.entry(normalize(&a.value)).or_default() += 1;
             }
         }
-        let mut words: Vec<(String, usize)> = words.into_iter().filter(|(w, _)| !w.is_empty()).collect();
+        let mut words: Vec<(String, usize)> =
+            words.into_iter().filter(|(w, _)| !w.is_empty()).collect();
         words.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
         let correct = answers.iter().filter(|a| a.correct == Some(true)).count();
         QuestionStats {
             answered: answers.len(),
-            correct_rate: (q.kind.graded() && !answers.is_empty()).then(|| correct as f64 / answers.len() as f64),
+            correct_rate: (q.kind.graded() && !answers.is_empty())
+                .then(|| correct as f64 / answers.len() as f64),
             counts,
             words,
         }
@@ -482,7 +624,13 @@ impl Session {
         let mut v: Vec<(&Participant, f64, u64)> = self
             .participants
             .iter()
-            .map(|p| (p, p.score(), p.answers.values().map(|a| a.at_ms).sum::<u64>()))
+            .map(|p| {
+                (
+                    p,
+                    p.score(),
+                    p.answers.values().map(|a| a.at_ms).sum::<u64>(),
+                )
+            })
             .collect();
         v.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.2.cmp(&b.2)));
         v.into_iter().map(|(p, s, _)| (p.name.clone(), s)).collect()
@@ -509,11 +657,18 @@ impl Session {
         for p in &self.participants {
             out.push_str(&p.name.replace(';', ","));
             for i in 0..self.questions.len() {
-                let cell = p.answers.get(&i).map(|a| a.value.replace([';', '\n', '\r'], " ")).unwrap_or_default();
+                let cell = p
+                    .answers
+                    .get(&i)
+                    .map(|a| a.value.replace([';', '\n', '\r'], " "))
+                    .unwrap_or_default();
                 out.push(';');
                 out.push_str(&cell);
             }
-            out.push_str(&format!(";{}\r\n", crate::i18n::fmt_number(lang, p.score(), 2)));
+            out.push_str(&format!(
+                ";{}\r\n",
+                crate::i18n::fmt_number(lang, p.score(), 2)
+            ));
         }
         out
     }
@@ -540,12 +695,19 @@ impl Session {
             Phase::Reveal { index } => {
                 let q = &self.questions[index];
                 let st = self.question_stats(index);
-                Some(serde_json::json!({ "answer": q.answer, "counts": st.counts, "words": st.words.iter().take(30).collect::<Vec<_>>(), "rate": st.correct_rate }))
+                Some(
+                    serde_json::json!({ "answer": q.answer, "counts": st.counts, "words": st.words.iter().take(30).collect::<Vec<_>>(), "rate": st.correct_rate }),
+                )
             }
             _ => None,
         };
-        let done_self_paced = self.settings.pace == Pace::SelfPaced && p.cursor >= self.questions.len();
-        let rank = self.leaderboard().iter().position(|(n, _)| n == &p.name).map(|r| r + 1);
+        let done_self_paced =
+            self.settings.pace == Pace::SelfPaced && p.cursor >= self.questions.len();
+        let rank = self
+            .leaderboard()
+            .iter()
+            .position(|(n, _)| n == &p.name)
+            .map(|r| r + 1);
         Ok(serde_json::json!({
             "title": self.settings.title,
             "phase": if done_self_paced && phase == "question" { "done" } else { phase },
@@ -589,13 +751,23 @@ pub struct QuestionStats {
 }
 
 /// Construit une session à partir d'une fiche du générateur.
-pub fn questions_from_generator(spec: &generator::SheetSpec, bank: &[Question], lang: Lang) -> Vec<LiveQuestion> {
+pub fn questions_from_generator(
+    spec: &generator::SheetSpec,
+    bank: &[Question],
+    lang: Lang,
+) -> Vec<LiveQuestion> {
     LiveQuestion::from_sheet(&generator::generate(spec, bank, lang))
 }
 
 /// Contenu d'un QR code « rejoindre le Wi-Fi » (format standard lu par iOS/Android).
 pub fn wifi_qr_payload(ssid: &str, password: &str) -> String {
-    let esc = |s: &str| s.replace('\\', "\\\\").replace(';', "\\;").replace(',', "\\,").replace(':', "\\:").replace('"', "\\\"");
+    let esc = |s: &str| {
+        s.replace('\\', "\\\\")
+            .replace(';', "\\;")
+            .replace(',', "\\,")
+            .replace(':', "\\:")
+            .replace('"', "\\\"")
+    };
     if password.is_empty() {
         format!("WIFI:T:nopass;S:{};;", esc(ssid))
     } else {
@@ -608,7 +780,11 @@ pub fn wifi_qr_payload(ssid: &str, password: &str) -> String {
 pub fn qr_svg(text: &str) -> String {
     use qrcode::render::svg;
     match qrcode::QrCode::with_error_correction_level(text.as_bytes(), qrcode::EcLevel::M) {
-        Ok(code) => code.render::<svg::Color>().min_dimensions(240, 240).quiet_zone(true).build(),
+        Ok(code) => code
+            .render::<svg::Color>()
+            .min_dimensions(240, 240)
+            .quiet_zone(true)
+            .build(),
         Err(_) => String::new(),
     }
 }
@@ -619,9 +795,30 @@ mod tests {
 
     fn session(pace: Pace, identity: Identity) -> Session {
         let q = vec![
-            LiveQuestion { prompt: "2+2".into(), kind: LiveKind::Numeric, choices: vec![], answer: "4".into(), points: 1.0, time_limit: Some(20) },
-            LiveQuestion { prompt: "Capitale ?".into(), kind: LiveKind::Mcq, choices: vec!["Bruxelles".into(), "Namur".into()], answer: "Bruxelles".into(), points: 2.0, time_limit: None },
-            LiveQuestion { prompt: "Un mot ?".into(), kind: LiveKind::WordCloud, choices: vec![], answer: String::new(), points: 0.0, time_limit: None },
+            LiveQuestion {
+                prompt: "2+2".into(),
+                kind: LiveKind::Numeric,
+                choices: vec![],
+                answer: "4".into(),
+                points: 1.0,
+                time_limit: Some(20),
+            },
+            LiveQuestion {
+                prompt: "Capitale ?".into(),
+                kind: LiveKind::Mcq,
+                choices: vec!["Bruxelles".into(), "Namur".into()],
+                answer: "Bruxelles".into(),
+                points: 2.0,
+                time_limit: None,
+            },
+            LiveQuestion {
+                prompt: "Un mot ?".into(),
+                kind: LiveKind::WordCloud,
+                choices: vec![],
+                answer: String::new(),
+                points: 0.0,
+                time_limit: None,
+            },
         ];
         let settings = Settings {
             title: "Test".into(),
@@ -629,7 +826,10 @@ mod tests {
             identity,
             show_leaderboard: true,
             lang: Lang::Fr,
-            roster: vec![("s1".into(), "Lucas DUBOIS".into()), ("s2".into(), "Emma PEETERS".into())],
+            roster: vec![
+                ("s1".into(), "Lucas DUBOIS".into()),
+                ("s2".into(), "Emma PEETERS".into()),
+            ],
             extended_time: vec!["s2".into()],
         };
         Session::new(settings, q, 7)
@@ -646,7 +846,10 @@ mod tests {
         assert_eq!(s.answer(&t1, 0, "4", 0), Err(LiveError::NotOpen));
         s.start(1_000);
         assert_eq!(s.answer(&t1, 0, "4,0", 2_000), Ok(Some(true)));
-        assert_eq!(s.answer(&t1, 0, "5", 2_500), Err(LiveError::AlreadyAnswered));
+        assert_eq!(
+            s.answer(&t1, 0, "5", 2_500),
+            Err(LiveError::AlreadyAnswered)
+        );
         assert_eq!(s.answer(&t2, 0, "5", 30_000), Err(LiveError::TimeUp));
         // La bonne réponse n'est jamais envoyée avant la correction.
         assert!(s.student_view(&t1, 3_000).unwrap()["reveal"].is_null());
@@ -689,7 +892,10 @@ mod tests {
         let qs = questions_from_generator(&spec, &[], Lang::Fr);
         assert_eq!(qs.len(), 5);
         assert!(qs.iter().all(|q| q.kind == LiveKind::Numeric));
-        assert_eq!(wifi_qr_payload("Classe;5A", "p:ss"), "WIFI:T:WPA;S:Classe\\;5A;P:p\\:ss;;");
+        assert_eq!(
+            wifi_qr_payload("Classe;5A", "p:ss"),
+            "WIFI:T:WPA;S:Classe\\;5A;P:p\\:ss;;"
+        );
         let key = access_key(&mut Rng::new(1));
         assert_eq!(key.len(), 6);
         assert!(!key.contains('O') && !key.contains('0'));

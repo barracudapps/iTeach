@@ -66,8 +66,14 @@ fn random<const N: usize>() -> Result<[u8; N], CryptoError> {
     Ok(b)
 }
 
-fn derive(password: &str, salt: &[u8; 16], m_cost: u32, t_cost: u32) -> Result<Zeroizing<[u8; 32]>, CryptoError> {
-    let params = Params::new(m_cost, t_cost, 1, Some(32)).map_err(|_| CryptoError::WrongPasswordOrCorrupted)?;
+fn derive(
+    password: &str,
+    salt: &[u8; 16],
+    m_cost: u32,
+    t_cost: u32,
+) -> Result<Zeroizing<[u8; 32]>, CryptoError> {
+    let params = Params::new(m_cost, t_cost, 1, Some(32))
+        .map_err(|_| CryptoError::WrongPasswordOrCorrupted)?;
     let mut key = Zeroizing::new([0u8; 32]);
     Argon2::new(Algorithm::Argon2id, Version::V0x13, params)
         .hash_password_into(password.as_bytes(), salt, key.as_mut())
@@ -78,7 +84,8 @@ fn derive(password: &str, salt: &[u8; 16], m_cost: u32, t_cost: u32) -> Result<Z
 /// Vérifie la robustesse minimale d'un mot de passe.
 pub fn check_password(password: &str) -> Result<(), CryptoError> {
     let long = password.chars().count() >= MIN_PASSWORD_LEN;
-    let varied = password.chars().any(|c| c.is_alphabetic()) && password.chars().any(|c| !c.is_alphabetic());
+    let varied =
+        password.chars().any(|c| c.is_alphabetic()) && password.chars().any(|c| !c.is_alphabetic());
     if long && varied {
         Ok(())
     } else {
@@ -91,13 +98,23 @@ impl DerivedKey {
     pub fn new(password: &str) -> Result<DerivedKey, CryptoError> {
         check_password(password)?;
         let salt = random::<16>()?;
-        Ok(DerivedKey { key: derive(password, &salt, M_COST, T_COST)?, salt, m_cost: M_COST, t_cost: T_COST })
+        Ok(DerivedKey {
+            key: derive(password, &salt, M_COST, T_COST)?,
+            salt,
+            m_cost: M_COST,
+            t_cost: T_COST,
+        })
     }
 
     /// Retrouve la clé d'un fichier chiffré existant.
     pub fn for_file(password: &str, data: &[u8]) -> Result<DerivedKey, CryptoError> {
         let (m_cost, t_cost, salt) = parse_header(data)?;
-        Ok(DerivedKey { key: derive(password, &salt, m_cost, t_cost)?, salt, m_cost, t_cost })
+        Ok(DerivedKey {
+            key: derive(password, &salt, m_cost, t_cost)?,
+            salt,
+            m_cost,
+            t_cost,
+        })
     }
 
     pub fn encrypt(&self, plaintext: &[u8]) -> Result<Vec<u8>, CryptoError> {
@@ -110,7 +127,13 @@ impl DerivedKey {
         out.extend_from_slice(&nonce);
         let cipher = XChaCha20Poly1305::new(Key::from_slice(self.key.as_ref()));
         let ct = cipher
-            .encrypt(XNonce::from_slice(&nonce), Payload { msg: plaintext, aad: &out[..HEADER] })
+            .encrypt(
+                XNonce::from_slice(&nonce),
+                Payload {
+                    msg: plaintext,
+                    aad: &out[..HEADER],
+                },
+            )
             .map_err(|_| CryptoError::Random)?;
         out.extend_from_slice(&ct);
         Ok(out)
@@ -123,7 +146,13 @@ impl DerivedKey {
         }
         let cipher = XChaCha20Poly1305::new(Key::from_slice(self.key.as_ref()));
         cipher
-            .decrypt(XNonce::from_slice(&data[HEADER - 24..HEADER]), Payload { msg: &data[HEADER..], aad: &data[..HEADER] })
+            .decrypt(
+                XNonce::from_slice(&data[HEADER - 24..HEADER]),
+                Payload {
+                    msg: &data[HEADER..],
+                    aad: &data[..HEADER],
+                },
+            )
             .map(Zeroizing::new)
             .map_err(|_| CryptoError::WrongPasswordOrCorrupted)
     }
@@ -164,9 +193,18 @@ mod tests {
     fn roundtrip_and_tamper() {
         let sealed = seal("Correct-Horse-9", b"Lucas DUBOIS: 12/20").unwrap();
         assert!(is_encrypted(&sealed));
-        assert!(!sealed.windows(5).any(|w| w == b"Lucas"), "texte clair absent");
-        assert_eq!(&*open("Correct-Horse-9", &sealed).unwrap(), b"Lucas DUBOIS: 12/20");
-        assert_eq!(open("mauvais-mot-2", &sealed).unwrap_err(), CryptoError::WrongPasswordOrCorrupted);
+        assert!(
+            !sealed.windows(5).any(|w| w == b"Lucas"),
+            "texte clair absent"
+        );
+        assert_eq!(
+            &*open("Correct-Horse-9", &sealed).unwrap(),
+            b"Lucas DUBOIS: 12/20"
+        );
+        assert_eq!(
+            open("mauvais-mot-2", &sealed).unwrap_err(),
+            CryptoError::WrongPasswordOrCorrupted
+        );
         let mut tampered = sealed.clone();
         let last = tampered.len() - 1;
         tampered[last] ^= 1;
@@ -175,13 +213,19 @@ mod tests {
         header[20] ^= 1; // sel modifié → authentification échoue
         assert!(open("Correct-Horse-9", &header).is_err());
         // Deux chiffrements du même contenu diffèrent (nonce aléatoire).
-        assert_ne!(seal("Correct-Horse-9", b"x").unwrap(), seal("Correct-Horse-9", b"x").unwrap());
+        assert_ne!(
+            seal("Correct-Horse-9", b"x").unwrap(),
+            seal("Correct-Horse-9", b"x").unwrap()
+        );
     }
 
     #[test]
     fn password_policy() {
         assert_eq!(check_password("court1"), Err(CryptoError::WeakPassword));
-        assert_eq!(check_password("seulementdeslettres"), Err(CryptoError::WeakPassword));
+        assert_eq!(
+            check_password("seulementdeslettres"),
+            Err(CryptoError::WeakPassword)
+        );
         assert!(check_password("classe5A-2026").is_ok());
     }
 }

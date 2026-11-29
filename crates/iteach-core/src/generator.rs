@@ -181,6 +181,10 @@ pub struct SheetSpec {
     pub vocabulary: String,
     /// Filtre de matière pour la banque de questions.
     pub bank_subject: Option<String>,
+    /// Version adaptée (aménagements raisonnables : police agrandie,
+    /// interlignage, une colonne, consignes en gras, zones de réponse larges).
+    #[serde(default)]
+    pub adapted: bool,
 }
 
 impl Default for SheetSpec {
@@ -196,6 +200,7 @@ impl Default for SheetSpec {
             sections: vec![SectionSpec::new(ExerciseKind::Addition)],
             vocabulary: String::new(),
             bank_subject: None,
+            adapted: false,
         }
     }
 }
@@ -594,6 +599,12 @@ li .ans { color: #b91c1c; font-weight: 700; }
 .signature div { border-top: 1px solid #555; padding-top: 4px; }
 .key { break-before: page; }
 footer { margin-top: 24px; font-size: 11px; color: #777; text-align: right; }
+body.adapted { font-family: "Atkinson Hyperlegible", Verdana, Arial, sans-serif; font-size: 19px; line-height: 1.9; letter-spacing: .02em; word-spacing: .08em; }
+body.adapted ol { columns: 1; }
+body.adapted li { font-size: 20px; margin-bottom: 18px; }
+body.adapted h2 { font-size: 20px; }
+body.adapted h2 span { font-weight: 800; }
+body.adapted .choices { gap: 10px 28px; font-size: 19px; }
 "#;
 
 /// Rendu HTML autonome et imprimable (A4). `answers` ajoute le corrigé.
@@ -611,6 +622,9 @@ pub fn render_html(sheet: &Sheet, lang: Lang, answers: bool) -> String {
         lang.code(),
         esc(&title)
     ));
+    if spec.adapted {
+        h = h.replacen("<body>", "<body class=\"adapted\">", 1);
+    }
     let body = |h: &mut String, with_answers: bool| {
         h.push_str("<header><h1>");
         h.push_str(&esc(&title));
@@ -830,6 +844,9 @@ mod tests {
             }
             let html = render_html(&sheet, lang, true);
             assert!(html.contains("<html") && html.contains("Bruxelles"));
+            let mut adapted = sheet.clone();
+            adapted.spec.adapted = true;
+            assert!(render_html(&adapted, lang, false).contains("<body class=\"adapted\">"));
             assert!(!render_text(&sheet, lang, true).is_empty());
         }
     }

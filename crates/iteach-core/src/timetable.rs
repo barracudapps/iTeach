@@ -35,10 +35,22 @@ fn t(h: u32, m: u32) -> NaiveTime {
 
 /// Grille habituelle d'une école secondaire belge (périodes de 50 minutes).
 pub fn belgian_default_periods() -> Vec<Period> {
-    [((8, 25), (9, 15)), ((9, 15), (10, 5)), ((10, 20), (11, 10)), ((11, 10), (12, 0)), ((12, 50), (13, 40)), ((13, 40), (14, 30)), ((14, 40), (15, 30)), ((15, 30), (16, 20))]
-        .into_iter()
-        .map(|((a, b), (c, d))| Period { start: t(a, b), end: t(c, d) })
-        .collect()
+    [
+        ((8, 25), (9, 15)),
+        ((9, 15), (10, 5)),
+        ((10, 20), (11, 10)),
+        ((11, 10), (12, 0)),
+        ((12, 50), (13, 40)),
+        ((13, 40), (14, 30)),
+        ((14, 40), (15, 30)),
+        ((15, 30), (16, 20)),
+    ]
+    .into_iter()
+    .map(|((a, b), (c, d))| Period {
+        start: t(a, b),
+        end: t(c, d),
+    })
+    .collect()
 }
 
 /// Local spécial en nombre limité (salle de sport, labo, salle informatique…).
@@ -74,10 +86,22 @@ fn yes() -> bool {
 
 impl DSchool {
     pub fn new(name: &str) -> DSchool {
-        DSchool { id: new_id(), name: name.into(), place: Place { label: name.into(), ..Place::default() }, periods: belgian_default_periods(), days: school_days(), wednesday_afternoon_off: true, rooms: vec![] }
+        DSchool {
+            id: new_id(),
+            name: name.into(),
+            place: Place {
+                label: name.into(),
+                ..Place::default()
+            },
+            periods: belgian_default_periods(),
+            days: school_days(),
+            wednesday_afternoon_off: true,
+            rooms: vec![],
+        }
     }
     fn open(&self, day: u8, p: usize) -> bool {
-        self.days.contains(&day) && !(self.wednesday_afternoon_off && day == 3 && self.periods[p].start >= t(12, 0))
+        self.days.contains(&day)
+            && !(self.wednesday_afternoon_off && day == 3 && self.periods[p].start >= t(12, 0))
     }
 }
 
@@ -142,8 +166,12 @@ pub enum Qualification {
 }
 
 impl Qualification {
-    pub const ALL: [Qualification; 4] =
-        [Qualification::FirstAid, Qualification::Lifeguard, Qualification::MinibusDriver, Qualification::SpecialNeeds];
+    pub const ALL: [Qualification; 4] = [
+        Qualification::FirstAid,
+        Qualification::Lifeguard,
+        Qualification::MinibusDriver,
+        Qualification::SpecialNeeds,
+    ];
     pub fn id(self) -> &'static str {
         match self {
             Qualification::FirstAid => "first_aid",
@@ -166,7 +194,20 @@ fn default_max() -> u32 {
 
 impl Staff {
     pub fn new(name: &str) -> Staff {
-        Staff { id: new_id(), name: name.into(), phone: String::new(), email: String::new(), home: None, travel_mode: TravelMode::Car, school_ids: vec![], subjects: vec![], max_periods: default_max(), unavailable: vec![], preferred_off: vec![], qualifications: vec![] }
+        Staff {
+            id: new_id(),
+            name: name.into(),
+            phone: String::new(),
+            email: String::new(),
+            home: None,
+            travel_mode: TravelMode::Car,
+            school_ids: vec![],
+            subjects: vec![],
+            max_periods: default_max(),
+            unavailable: vec![],
+            preferred_off: vec![],
+            qualifications: vec![],
+        }
     }
 }
 
@@ -301,7 +342,11 @@ impl DirectionData {
     }
     /// Charge demandée par enseignant imposé (périodes).
     pub fn assigned_load(&self, staff_id: &str) -> u32 {
-        self.requirements.iter().filter(|r| r.teacher_id.as_deref() == Some(staff_id)).map(|r| r.periods).sum()
+        self.requirements
+            .iter()
+            .filter(|r| r.teacher_id.as_deref() == Some(staff_id))
+            .map(|r| r.periods)
+            .sum()
     }
 }
 
@@ -314,7 +359,11 @@ pub struct SolveOptions {
 
 impl Default for SolveOptions {
     fn default() -> Self {
-        SolveOptions { seed: 1, iterations: 400_000, max_millis: 6_000 }
+        SolveOptions {
+            seed: 1,
+            iterations: 400_000,
+            max_millis: 6_000,
+        }
     }
 }
 
@@ -386,14 +435,28 @@ impl<'a> Engine<'a> {
             };
             let school = &d.schools[si];
             req_school.push(si);
-            req_room.push(r.room.as_ref().and_then(|name| school.rooms.iter().position(|x| &x.name == name).map(|i| (i, school.rooms[i].count))));
+            req_room.push(r.room.as_ref().and_then(|name| {
+                school
+                    .rooms
+                    .iter()
+                    .position(|x| &x.name == name)
+                    .map(|i| (i, school.rooms[i].count))
+            }));
             let cands: Vec<usize> = match &r.teacher_id {
-                Some(id) => d.staff.iter().position(|s| &s.id == id).into_iter().collect(),
+                Some(id) => d
+                    .staff
+                    .iter()
+                    .position(|s| &s.id == id)
+                    .into_iter()
+                    .collect(),
                 None => d
                     .staff
                     .iter()
                     .enumerate()
-                    .filter(|(_, s)| s.subjects.contains(&r.subject) && (s.school_ids.is_empty() || s.school_ids.contains(&school.id)))
+                    .filter(|(_, s)| {
+                        s.subjects.contains(&r.subject)
+                            && (s.school_ids.is_empty() || s.school_ids.contains(&school.id))
+                    })
                     .map(|(i, _)| i)
                     .collect(),
             };
@@ -413,7 +476,13 @@ impl<'a> Engine<'a> {
                             && (1..len).all(|k| mins(school.periods[p + k].start) <= mins(school.periods[p + k - 1].end) + 15)
                     })
                     .collect();
-                lessons.push(Lesson { req: ri, len, class: ci, school: si, slots });
+                lessons.push(Lesson {
+                    req: ri,
+                    len,
+                    class: ci,
+                    school: si,
+                    slots,
+                });
             }
         }
         let mut days: Vec<u8> = d.schools.iter().flat_map(|s| s.days.clone()).collect();
@@ -429,7 +498,12 @@ impl<'a> Engine<'a> {
             req_co: d
                 .requirements
                 .iter()
-                .map(|r| r.co_teacher_ids.iter().filter_map(|id| d.staff.iter().position(|s| &s.id == id)).collect())
+                .map(|r| {
+                    r.co_teacher_ids
+                        .iter()
+                        .filter_map(|id| d.staff.iter().position(|s| &s.id == id))
+                        .collect()
+                })
                 .collect(),
             req_candidates,
             school_points: d.schools.iter().map(|s| s.place.point).collect(),
@@ -441,7 +515,11 @@ impl<'a> Engine<'a> {
         let les = &self.lessons[l];
         let (_, p) = self.place[l];
         let periods = &self.d.schools[les.school].periods;
-        Iv { start: mins(periods[p].start), end: mins(periods[p + les.len - 1].end), school: les.school }
+        Iv {
+            start: mins(periods[p].start),
+            end: mins(periods[p + les.len - 1].end),
+            school: les.school,
+        }
     }
 
     fn travel(&self, a: usize, b: usize, mode: TravelMode, day: u8, at: u32) -> u32 {
@@ -465,7 +543,8 @@ impl<'a> Engine<'a> {
             return 0.0;
         }
         ivs.sort_by_key(|i| i.start);
-        let (mut cost, mut hard, mut gaps, mut switches, mut travel, mut pref) = (0.0, 0u32, 0u32, 0u32, 0u32, 0u32);
+        let (mut cost, mut hard, mut gaps, mut switches, mut travel, mut pref) =
+            (0.0, 0u32, 0u32, 0u32, 0u32, 0u32);
         for w in ivs.windows(2) {
             let (a, b) = (w[0], w[1]);
             let tr = self.travel(a.school, b.school, staff.travel_mode, day, a.end);
@@ -480,10 +559,18 @@ impl<'a> Engine<'a> {
             }
         }
         for iv in &ivs {
-            if staff.unavailable.iter().any(|u| u.weekday == day && mins(u.start) < iv.end && iv.start < mins(u.end)) {
+            if staff
+                .unavailable
+                .iter()
+                .any(|u| u.weekday == day && mins(u.start) < iv.end && iv.start < mins(u.end))
+            {
                 hard += 1;
             }
-            let half = if iv.start < 12 * 60 { HalfDay::Morning } else { HalfDay::Afternoon };
+            let half = if iv.start < 12 * 60 {
+                HalfDay::Morning
+            } else {
+                HalfDay::Afternoon
+            };
             if staff.preferred_off.contains(&(day, half)) {
                 pref += 1;
             }
@@ -495,13 +582,24 @@ impl<'a> Engine<'a> {
             let first = ivs[0];
             let last = ivs[ivs.len() - 1];
             if let Some(p) = self.school_points[first.school] {
-                home += estimate_minutes_at(h, p, staff.travel_mode, day, from_mins(first.start.saturating_sub(30)));
+                home += estimate_minutes_at(
+                    h,
+                    p,
+                    staff.travel_mode,
+                    day,
+                    from_mins(first.start.saturating_sub(30)),
+                );
             }
             if let Some(p) = self.school_points[last.school] {
                 home += estimate_minutes_at(p, h, staff.travel_mode, day, from_mins(last.end));
             }
         }
-        cost += hard as f64 * HARD + gaps as f64 * W_GAP_PER_MIN + switches as f64 * W_SWITCH + travel as f64 * W_TRAVEL_PER_MIN + home as f64 * W_HOME_PER_MIN + pref as f64 * W_PREF;
+        cost += hard as f64 * HARD
+            + gaps as f64 * W_GAP_PER_MIN
+            + switches as f64 * W_SWITCH
+            + travel as f64 * W_TRAVEL_PER_MIN
+            + home as f64 * W_HOME_PER_MIN
+            + pref as f64 * W_PREF;
         if let Some(q) = q {
             q.hard_violations += hard;
             q.gap_minutes += gaps;
@@ -513,12 +611,17 @@ impl<'a> Engine<'a> {
     }
 
     fn teacher_load_cost(&self, t: usize) -> f64 {
-        let load: u32 = (0..self.d.requirements.len()).filter(|&r| self.req_teacher[r] == Some(t) || self.req_co[r].contains(&t)).map(|r| self.d.requirements[r].periods).sum();
+        let load: u32 = (0..self.d.requirements.len())
+            .filter(|&r| self.req_teacher[r] == Some(t) || self.req_co[r].contains(&t))
+            .map(|r| self.d.requirements[r].periods)
+            .sum();
         load.saturating_sub(self.d.staff[t].max_periods) as f64 * HARD
     }
 
     fn class_day_cost(&self, c: usize, day: u8, q: Option<&mut Quality>) -> f64 {
-        let ls: Vec<usize> = (0..self.lessons.len()).filter(|&l| self.lessons[l].class == c && self.place[l].0 == day).collect();
+        let ls: Vec<usize> = (0..self.lessons.len())
+            .filter(|&l| self.lessons[l].class == c && self.place[l].0 == day)
+            .collect();
         if ls.is_empty() {
             return 0.0;
         }
@@ -532,12 +635,16 @@ impl<'a> Engine<'a> {
                     *o += 1;
                 }
             }
-            *per_subject.entry(self.d.requirements[self.lessons[l].req].subject.as_str()).or_default() += self.lessons[l].len as u32;
+            *per_subject
+                .entry(self.d.requirements[self.lessons[l].req].subject.as_str())
+                .or_default() += self.lessons[l].len as u32;
         }
         let hard: u32 = occ.iter().map(|o| o.saturating_sub(1)).sum();
         let first = occ.iter().position(|o| *o > 0).unwrap_or(0);
         let last = occ.iter().rposition(|o| *o > 0).unwrap_or(0);
-        let holes = (first..=last).filter(|&p| occ[p] == 0 && !(school.wednesday_afternoon_off && day == 3)).count();
+        let holes = (first..=last)
+            .filter(|&p| occ[p] == 0 && !(school.wednesday_afternoon_off && day == 3))
+            .count();
         let over: u32 = per_subject.values().map(|v| v.saturating_sub(2)).sum();
         if let Some(q) = q {
             q.hard_violations += hard;
@@ -556,7 +663,10 @@ impl<'a> Engine<'a> {
                 let n = (0..self.lessons.len())
                     .filter(|&l| {
                         let les = &self.lessons[l];
-                        les.school == school && self.place[l].0 == day && self.req_room[les.req].map(|r| r.0) == Some(ri) && (self.place[l].1..self.place[l].1 + les.len).contains(&p)
+                        les.school == school
+                            && self.place[l].0 == day
+                            && self.req_room[les.req].map(|r| r.0) == Some(ri)
+                            && (self.place[l].1..self.place[l].1 + les.len).contains(&p)
                     })
                     .count() as u32;
                 hard += n.saturating_sub(room.count);
@@ -595,7 +705,14 @@ impl<'a> Engine<'a> {
     }
 
     /// Coût des seaux touchés par un changement (enseignants, classes, établissements, jours).
-    fn local(&self, teachers: &[usize], classes: &[usize], schools: &[usize], days: &[u8], loads: bool) -> f64 {
+    fn local(
+        &self,
+        teachers: &[usize],
+        classes: &[usize],
+        schools: &[usize],
+        days: &[u8],
+        loads: bool,
+    ) -> f64 {
         let mut c = 0.0;
         for &day in days {
             for &t in teachers {
@@ -624,7 +741,12 @@ impl<'a> Engine<'a> {
     fn lesson_scope(&self, l: usize) -> (Vec<usize>, usize, usize) {
         let les = &self.lessons[l];
         let mut ts: Vec<usize> = self.req_teacher[les.req].into_iter().collect();
-        ts.extend(self.req_co[les.req].iter().copied().filter(|t| Some(*t) != self.req_teacher[les.req]));
+        ts.extend(
+            self.req_co[les.req]
+                .iter()
+                .copied()
+                .filter(|t| Some(*t) != self.req_teacher[les.req]),
+        );
         (ts, les.class, les.school)
     }
 
@@ -632,7 +754,11 @@ impl<'a> Engine<'a> {
     fn delta_move(&mut self, l: usize, to: (u8, usize)) -> f64 {
         let from = self.place[l];
         let (ts, c, s) = self.lesson_scope(l);
-        let days: Vec<u8> = if from.0 == to.0 { vec![from.0] } else { vec![from.0, to.0] };
+        let days: Vec<u8> = if from.0 == to.0 {
+            vec![from.0]
+        } else {
+            vec![from.0, to.0]
+        };
         let before = self.local(&ts, &[c], &[s], &days, false);
         self.place[l] = to;
         let after = self.local(&ts, &[c], &[s], &days, false);
@@ -666,7 +792,12 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
     // Enseignants : imposé, sinon la personne qualifiée la moins chargée.
     let mut load = vec![0u32; d.staff.len()];
     let mut order: Vec<usize> = (0..d.requirements.len()).collect();
-    order.sort_by_key(|&r| (e.req_candidates[r].len(), std::cmp::Reverse(d.requirements[r].periods)));
+    order.sort_by_key(|&r| {
+        (
+            e.req_candidates[r].len(),
+            std::cmp::Reverse(d.requirements[r].periods),
+        )
+    });
     for r in order {
         let cands = &e.req_candidates[r];
         let pick = cands.iter().copied().min_by_key(|&t| {
@@ -676,19 +807,34 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
         if let Some(t) = pick {
             load[t] += d.requirements[r].periods;
         } else {
-            conflicts.push(Conflict { kind: ConflictKind::NoTeacher, requirement_id: Some(d.requirements[r].id.clone()), staff_id: None, weekday: None });
+            conflicts.push(Conflict {
+                kind: ConflictKind::NoTeacher,
+                requirement_id: Some(d.requirements[r].id.clone()),
+                staff_id: None,
+                weekday: None,
+            });
         }
         e.req_teacher[r] = pick;
     }
 
     // Construction gloutonne : leçons les plus contraintes d'abord.
     let mut order: Vec<usize> = (0..e.lessons.len()).collect();
-    order.sort_by_key(|&l| (e.lessons[l].slots.len(), e.req_candidates[e.lessons[l].req].len()));
+    order.sort_by_key(|&l| {
+        (
+            e.lessons[l].slots.len(),
+            e.req_candidates[e.lessons[l].req].len(),
+        )
+    });
     let mut placed = vec![false; e.lessons.len()];
     // Les leçons non encore placées sont « parquées » au jour 0 (aucun coût).
     for &l in &order {
         if e.lessons[l].slots.is_empty() {
-            conflicts.push(Conflict { kind: ConflictKind::NoSlot, requirement_id: Some(d.requirements[e.lessons[l].req].id.clone()), staff_id: None, weekday: None });
+            conflicts.push(Conflict {
+                kind: ConflictKind::NoSlot,
+                requirement_id: Some(d.requirements[e.lessons[l].req].id.clone()),
+                staff_id: None,
+                weekday: None,
+            });
             continue;
         }
         let slots = e.lessons[l].slots.clone();
@@ -705,8 +851,12 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
     progress(0.1);
 
     // Recuit simulé.
-    let movable: Vec<usize> = (0..e.lessons.len()).filter(|&l| placed[l] && e.lessons[l].slots.len() > 1).collect();
-    let multi_teacher: Vec<usize> = (0..d.requirements.len()).filter(|&r| e.req_candidates[r].len() > 1 && d.requirements[r].teacher_id.is_none()).collect();
+    let movable: Vec<usize> = (0..e.lessons.len())
+        .filter(|&l| placed[l] && e.lessons[l].slots.len() > 1)
+        .collect();
+    let multi_teacher: Vec<usize> = (0..d.requirements.len())
+        .filter(|&r| e.req_candidates[r].len() > 1 && d.requirements[r].teacher_id.is_none())
+        .collect();
     let mut cost = e.total(None);
     let mut best_cost = cost;
     let mut best_place = e.place.clone();
@@ -719,7 +869,12 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
                 if elapsed > opts.max_millis {
                     break;
                 }
-                progress(0.1 + 0.9 * (it as f32 / opts.iterations as f32).max(elapsed as f32 / opts.max_millis as f32).min(1.0));
+                progress(
+                    0.1 + 0.9
+                        * (it as f32 / opts.iterations as f32)
+                            .max(elapsed as f32 / opts.max_millis as f32)
+                            .min(1.0),
+                );
             }
             let frac = it as f64 / opts.iterations as f64;
             let temp = t0 * (t1 / t0).powf(frac);
@@ -769,32 +924,62 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
                 let any_unavail = (0..e.lessons.len()).any(|l| {
                     e.place[l].0 == day && e.teaches(l, t) && {
                         let iv = e.interval(l);
-                        staff.unavailable.iter().any(|u| u.weekday == day && mins(u.start) < iv.end && iv.start < mins(u.end))
+                        staff.unavailable.iter().any(|u| {
+                            u.weekday == day && mins(u.start) < iv.end && iv.start < mins(u.end)
+                        })
                     }
                 });
-                let kind = if any_unavail { ConflictKind::Unavailable } else { ConflictKind::TeacherClash };
-                conflicts.push(Conflict { kind, requirement_id: None, staff_id: Some(staff.id.clone()), weekday: Some(day) });
+                let kind = if any_unavail {
+                    ConflictKind::Unavailable
+                } else {
+                    ConflictKind::TeacherClash
+                };
+                conflicts.push(Conflict {
+                    kind,
+                    requirement_id: None,
+                    staff_id: Some(staff.id.clone()),
+                    weekday: Some(day),
+                });
             }
         }
         for c in 0..d.classes.len() {
             let mut q = Quality::default();
             e.class_day_cost(c, day, Some(&mut q));
             if q.hard_violations > 0 {
-                let req = d.requirements.iter().find(|r| r.class_id == d.classes[c].id).map(|r| r.id.clone());
-                conflicts.push(Conflict { kind: ConflictKind::ClassClash, requirement_id: req, staff_id: None, weekday: Some(day) });
+                let req = d
+                    .requirements
+                    .iter()
+                    .find(|r| r.class_id == d.classes[c].id)
+                    .map(|r| r.id.clone());
+                conflicts.push(Conflict {
+                    kind: ConflictKind::ClassClash,
+                    requirement_id: req,
+                    staff_id: None,
+                    weekday: Some(day),
+                });
             }
         }
         for s in 0..d.schools.len() {
             let mut q = Quality::default();
             e.room_cost(s, day, Some(&mut q));
             if q.hard_violations > 0 {
-                conflicts.push(Conflict { kind: ConflictKind::Room, requirement_id: None, staff_id: None, weekday: Some(day) });
+                conflicts.push(Conflict {
+                    kind: ConflictKind::Room,
+                    requirement_id: None,
+                    staff_id: None,
+                    weekday: Some(day),
+                });
             }
         }
     }
     for t in 0..d.staff.len() {
         if e.teacher_load_cost(t) > 0.0 {
-            conflicts.push(Conflict { kind: ConflictKind::Overload, requirement_id: None, staff_id: Some(d.staff[t].id.clone()), weekday: None });
+            conflicts.push(Conflict {
+                kind: ConflictKind::Overload,
+                requirement_id: None,
+                staff_id: Some(d.staff[t].id.clone()),
+                weekday: None,
+            });
         }
     }
 
@@ -818,8 +1003,16 @@ pub fn solve(d: &DirectionData, opts: SolveOptions, progress: &dyn Fn(f32)) -> T
             }
         })
         .collect();
-    let _ = (e.req_school.len(), haversine_km as fn(GeoPoint, GeoPoint) -> f64);
-    Timetable { entries, conflicts, quality, seed: opts.seed }
+    let _ = (
+        e.req_school.len(),
+        haversine_km as fn(GeoPoint, GeoPoint) -> f64,
+    );
+    Timetable {
+        entries,
+        conflicts,
+        quality,
+        seed: opts.seed,
+    }
 }
 
 impl Timetable {
@@ -828,13 +1021,20 @@ impl Timetable {
         let mut v: Vec<&Entry> = self
             .entries
             .iter()
-            .filter(|e| e.teacher_id.as_deref() == Some(staff_id) || e.co_teacher_ids.iter().any(|c| c == staff_id))
+            .filter(|e| {
+                e.teacher_id.as_deref() == Some(staff_id)
+                    || e.co_teacher_ids.iter().any(|c| c == staff_id)
+            })
             .collect();
         v.sort_by_key(|e| (e.weekday, e.start));
         v
     }
     pub fn for_class(&self, class_id: &str) -> Vec<&Entry> {
-        let mut v: Vec<&Entry> = self.entries.iter().filter(|e| e.class_id == class_id).collect();
+        let mut v: Vec<&Entry> = self
+            .entries
+            .iter()
+            .filter(|e| e.class_id == class_id)
+            .collect();
         v.sort_by_key(|e| (e.weekday, e.start));
         v
     }
@@ -843,15 +1043,35 @@ impl Timetable {
 /// Jeu de démonstration : deux implantations (Namur, Gembloux) sous une même direction.
 pub fn demo_direction() -> DirectionData {
     let mut a = DSchool::new("Implantation Namur");
-    a.place.point = Some(GeoPoint { lat: 50.4669, lon: 4.8675 });
-    a.rooms = vec![RoomType { name: "Salle de sport".into(), count: 1 }];
+    a.place.point = Some(GeoPoint {
+        lat: 50.4669,
+        lon: 4.8675,
+    });
+    a.rooms = vec![RoomType {
+        name: "Salle de sport".into(),
+        count: 1,
+    }];
     let mut b = DSchool::new("Implantation Gembloux");
-    b.place.point = Some(GeoPoint { lat: 50.5615, lon: 4.6986 });
-    b.rooms = vec![RoomType { name: "Salle de sport".into(), count: 1 }];
+    b.place.point = Some(GeoPoint {
+        lat: 50.5615,
+        lon: 4.6986,
+    });
+    b.rooms = vec![RoomType {
+        name: "Salle de sport".into(),
+        count: 1,
+    }];
     let classes: Vec<DClass> = ["1A", "1B", "2A"]
         .iter()
-        .map(|n| DClass { id: new_id(), name: n.to_string(), school_id: a.id.clone() })
-        .chain(["1C", "2B"].iter().map(|n| DClass { id: new_id(), name: n.to_string(), school_id: b.id.clone() }))
+        .map(|n| DClass {
+            id: new_id(),
+            name: n.to_string(),
+            school_id: a.id.clone(),
+        })
+        .chain(["1C", "2B"].iter().map(|n| DClass {
+            id: new_id(),
+            name: n.to_string(),
+            school_id: b.id.clone(),
+        }))
         .collect();
     let mk = |name: &str, subjects: &[&str], schools: Vec<Id>, max: u32| Staff {
         subjects: subjects.iter().map(|s| s.to_string()).collect(),
@@ -860,18 +1080,59 @@ pub fn demo_direction() -> DirectionData {
         ..Staff::new(name)
     };
     let both = vec![a.id.clone(), b.id.clone()];
-    let mut sport = mk("M. Leroy (éducation physique)", &["education_physique"], both.clone(), 22);
-    sport.home = Some(Place { label: "Domicile".into(), address: String::new(), point: Some(GeoPoint { lat: 50.50, lon: 4.80 }) });
+    let mut sport = mk(
+        "M. Leroy (éducation physique)",
+        &["education_physique"],
+        both.clone(),
+        22,
+    );
+    sport.home = Some(Place {
+        label: "Domicile".into(),
+        address: String::new(),
+        point: Some(GeoPoint {
+            lat: 50.50,
+            lon: 4.80,
+        }),
+    });
     sport.preferred_off = vec![(1, HalfDay::Morning)];
-    let mut nl = mk("Mme Peeters (néerlandais)", &["neerlandais", "anglais"], both.clone(), 22);
-    nl.unavailable = vec![Unavailability { weekday: 5, start: t(12, 0), end: t(17, 0) }];
+    let mut nl = mk(
+        "Mme Peeters (néerlandais)",
+        &["neerlandais", "anglais"],
+        both.clone(),
+        22,
+    );
+    nl.unavailable = vec![Unavailability {
+        weekday: 5,
+        start: t(12, 0),
+        end: t(17, 0),
+    }];
     let staff = vec![
         sport,
         nl,
-        mk("Mme Dubois (français)", &["francais", "fhg"], vec![a.id.clone()], 22),
-        mk("M. Martin (mathématiques)", &["mathematiques"], both.clone(), 24),
-        mk("Mme Lambert (sciences)", &["sciences", "mathematiques"], vec![b.id.clone()], 22),
-        mk("M. Simon (français)", &["francais", "fhg"], vec![b.id.clone()], 22),
+        mk(
+            "Mme Dubois (français)",
+            &["francais", "fhg"],
+            vec![a.id.clone()],
+            22,
+        ),
+        mk(
+            "M. Martin (mathématiques)",
+            &["mathematiques"],
+            both.clone(),
+            24,
+        ),
+        mk(
+            "Mme Lambert (sciences)",
+            &["sciences", "mathematiques"],
+            vec![b.id.clone()],
+            22,
+        ),
+        mk(
+            "M. Simon (français)",
+            &["francais", "fhg"],
+            vec![b.id.clone()],
+            22,
+        ),
     ];
     let grid: [(&str, u32, bool, bool); 6] = [
         ("francais", 5, false, false),
@@ -908,14 +1169,28 @@ pub fn demo_direction() -> DirectionData {
         date: chrono::NaiveDate::from_ymd_opt(2026, 12, 3).expect("date"),
         start: t(9, 15),
         end: t(11, 10),
-        place: Place { label: "Piscine de Jambes".into(), address: "Namur".into(), point: Some(GeoPoint { lat: 50.4560, lon: 4.8790 }) },
+        place: Place {
+            label: "Piscine de Jambes".into(),
+            address: "Namur".into(),
+            point: Some(GeoPoint {
+                lat: 50.4560,
+                lon: 4.8790,
+            }),
+        },
         class_ids: vec![classes[0].id.clone(), classes[1].id.clone()],
         students: 44,
         staff_ids: vec![staff[0].id.clone(), staff[2].id.clone()],
         rule: SupervisionRule::default_for(ActivityKind::Swimming, "secondaire"),
         travel_mode: TravelMode::PublicTransport,
     }];
-    DirectionData { schools: vec![a, b], staff, classes, requirements, timetable: None, activities }
+    DirectionData {
+        schools: vec![a, b],
+        staff,
+        classes,
+        requirements,
+        timetable: None,
+        activities,
+    }
 }
 
 // ─────────────────────── Encadrement des activités ───────────────────────
@@ -952,7 +1227,10 @@ impl ActivityKind {
         }
     }
     pub fn from_id(id: &str) -> ActivityKind {
-        ActivityKind::ALL.into_iter().find(|k| k.id() == id).unwrap_or(ActivityKind::Outing)
+        ActivityKind::ALL
+            .into_iter()
+            .find(|k| k.id() == id)
+            .unwrap_or(ActivityKind::Outing)
     }
     pub fn key(self) -> String {
         format!("activity_kind.{}", self.id())
@@ -979,16 +1257,27 @@ impl SupervisionRule {
             _ => 20,
         };
         let (ratio, required) = match kind {
-            ActivityKind::Swimming => (ratio.min(12), vec![Qualification::Lifeguard, Qualification::FirstAid]),
-            ActivityKind::Outing | ActivityKind::SportEvent => (ratio, vec![Qualification::FirstAid]),
+            ActivityKind::Swimming => (
+                ratio.min(12),
+                vec![Qualification::Lifeguard, Qualification::FirstAid],
+            ),
+            ActivityKind::Outing | ActivityKind::SportEvent => {
+                (ratio, vec![Qualification::FirstAid])
+            }
             ActivityKind::MedicalVisit => (ratio + 5, vec![]),
             ActivityKind::CoTeaching | ActivityKind::Other => (ratio + 10, vec![]),
         };
-        SupervisionRule { students_per_adult: ratio, min_adults: 2, required }
+        SupervisionRule {
+            students_per_adult: ratio,
+            min_adults: 2,
+            required,
+        }
     }
 
     pub fn required_adults(&self, students: u32) -> u32 {
-        students.div_ceil(self.students_per_adult.max(1)).max(self.min_adults)
+        students
+            .div_ceil(self.students_per_adult.max(1))
+            .max(self.min_adults)
     }
 }
 
@@ -1042,30 +1331,55 @@ impl Activity {
         let weekday = chrono::Datelike::weekday(&self.date).number_from_monday() as u8;
         let from = d.school(&self.school_id).and_then(|s| s.place.point);
         let travel = match (from, self.place.point) {
-            (Some(a), Some(b)) => Some(estimate_minutes_at(a, b, self.travel_mode, weekday, self.start)),
+            (Some(a), Some(b)) => Some(estimate_minutes_at(
+                a,
+                b,
+                self.travel_mode,
+                weekday,
+                self.start,
+            )),
             _ => None,
         };
         let m = travel.unwrap_or(0) as i64;
-        (self.start - chrono::Duration::minutes(m), self.end + chrono::Duration::minutes(m), travel)
+        (
+            self.start - chrono::Duration::minutes(m),
+            self.end + chrono::Duration::minutes(m),
+            travel,
+        )
     }
 }
 
 fn staff_busy(d: &DirectionData, a: &Activity, staff: &Staff) -> Option<Busy> {
     let weekday = chrono::Datelike::weekday(&a.date).number_from_monday() as u8;
     let (from, to, _) = a.window(d);
-    if staff.unavailable.iter().any(|u| u.weekday == weekday && u.start < to && from < u.end) {
+    if staff
+        .unavailable
+        .iter()
+        .any(|u| u.weekday == weekday && u.start < to && from < u.end)
+    {
         return Some(Busy::Unavailable);
     }
     if let Some(tt) = &d.timetable {
         for e in tt.for_staff(&staff.id) {
             // Les cours des classes participantes sont libérés par l'activité.
-            if e.weekday == weekday && e.start < to && from < e.end && !a.class_ids.contains(&e.class_id) {
-                let class = d.class(&e.class_id).map(|c| c.name.clone()).unwrap_or_default();
+            if e.weekday == weekday
+                && e.start < to
+                && from < e.end
+                && !a.class_ids.contains(&e.class_id)
+            {
+                let class = d
+                    .class(&e.class_id)
+                    .map(|c| c.name.clone())
+                    .unwrap_or_default();
                 return Some(Busy::Lesson(class, e.start));
             }
         }
     }
-    for other in d.activities.iter().filter(|o| o.id != a.id && o.date == a.date && o.staff_ids.contains(&staff.id)) {
+    for other in d
+        .activities
+        .iter()
+        .filter(|o| o.id != a.id && o.date == a.date && o.staff_ids.contains(&staff.id))
+    {
         let (of, ot, _) = other.window(d);
         if of < to && from < ot {
             return Some(Busy::OtherActivity(other.title.clone()));
@@ -1078,11 +1392,22 @@ fn staff_busy(d: &DirectionData, a: &Activity, staff: &Staff) -> Option<Busy> {
 pub fn check_supervision(d: &DirectionData, a: &Activity) -> SupervisionCheck {
     let required_adults = a.rule.required_adults(a.students);
     let staff: Vec<&Staff> = a.staff_ids.iter().filter_map(|id| d.staff(id)).collect();
-    let busy: Vec<(Id, Busy)> = staff.iter().filter_map(|s| staff_busy(d, a, s).map(|b| (s.id.clone(), b))).collect();
-    let available: Vec<&&Staff> = staff.iter().filter(|s| !busy.iter().any(|(id, _)| id == &s.id)).collect();
+    let busy: Vec<(Id, Busy)> = staff
+        .iter()
+        .filter_map(|s| staff_busy(d, a, s).map(|b| (s.id.clone(), b)))
+        .collect();
+    let available: Vec<&&Staff> = staff
+        .iter()
+        .filter(|s| !busy.iter().any(|(id, _)| id == &s.id))
+        .collect();
     let assigned = available.len() as u32;
-    let missing_qualifications: Vec<Qualification> =
-        a.rule.required.iter().copied().filter(|q| !available.iter().any(|s| s.qualifications.contains(q))).collect();
+    let missing_qualifications: Vec<Qualification> = a
+        .rule
+        .required
+        .iter()
+        .copied()
+        .filter(|q| !available.iter().any(|s| s.qualifications.contains(q)))
+        .collect();
     let missing_adults = required_adults.saturating_sub(assigned);
     let (_, _, travel) = a.window(d);
     let departure = travel.map(|m| (a.start - chrono::Duration::minutes(m as i64 + 10), m));
@@ -1102,20 +1427,39 @@ pub fn check_supervision(d: &DirectionData, a: &Activity) -> SupervisionCheck {
 /// même établissement, charge plus faible.
 pub fn suggest_supervisors(d: &DirectionData, a: &Activity) -> Vec<(Id, Vec<Qualification>)> {
     let check = check_supervision(d, a);
-    let teaches_classes = |s: &Staff| d.timetable.as_ref().is_some_and(|tt| tt.for_staff(&s.id).iter().any(|e| a.class_ids.contains(&e.class_id)));
+    let teaches_classes = |s: &Staff| {
+        d.timetable.as_ref().is_some_and(|tt| {
+            tt.for_staff(&s.id)
+                .iter()
+                .any(|e| a.class_ids.contains(&e.class_id))
+        })
+    };
     let mut v: Vec<(i64, &Staff)> = d
         .staff
         .iter()
         .filter(|s| !a.staff_ids.contains(&s.id) && staff_busy(d, a, s).is_none())
         .filter(|s| s.school_ids.is_empty() || s.school_ids.contains(&a.school_id))
         .map(|s| {
-            let qual = check.missing_qualifications.iter().filter(|q| s.qualifications.contains(q)).count() as i64;
-            let load = d.timetable.as_ref().map(|tt| tt.for_staff(&s.id).len()).unwrap_or(0) as i64;
-            (qual * 100 + if teaches_classes(s) { 50 } else { 0 } - load, s)
+            let qual = check
+                .missing_qualifications
+                .iter()
+                .filter(|q| s.qualifications.contains(q))
+                .count() as i64;
+            let load = d
+                .timetable
+                .as_ref()
+                .map(|tt| tt.for_staff(&s.id).len())
+                .unwrap_or(0) as i64;
+            (
+                qual * 100 + if teaches_classes(s) { 50 } else { 0 } - load,
+                s,
+            )
         })
         .collect();
     v.sort_by_key(|(score, s)| (std::cmp::Reverse(*score), s.name.clone()));
-    v.into_iter().map(|(_, s)| (s.id.clone(), s.qualifications.clone())).collect()
+    v.into_iter()
+        .map(|(_, s)| (s.id.clone(), s.qualifications.clone()))
+        .collect()
 }
 
 #[cfg(test)]
@@ -1125,11 +1469,27 @@ mod tests {
     #[test]
     fn demo_has_no_hard_violation() {
         let d = demo_direction();
-        let tt = solve(&d, SolveOptions { seed: 3, iterations: 120_000, max_millis: 20_000 }, &|_| {});
+        let tt = solve(
+            &d,
+            SolveOptions {
+                seed: 3,
+                iterations: 120_000,
+                max_millis: 20_000,
+            },
+            &|_| {},
+        );
         let expected: u32 = d.requirements.iter().map(|r| r.periods).sum();
-        let placed: u32 = tt.entries.iter().map(|e| ((mins(e.end) - mins(e.start)) / 45).max(1)).sum();
+        let placed: u32 = tt
+            .entries
+            .iter()
+            .map(|e| ((mins(e.end) - mins(e.start)) / 45).max(1))
+            .sum();
         assert_eq!(placed, expected, "toutes les périodes sont placées");
-        assert_eq!(tt.quality.hard_violations, 0, "conflits : {:?}", tt.conflicts);
+        assert_eq!(
+            tt.quality.hard_violations, 0,
+            "conflits : {:?}",
+            tt.conflicts
+        );
 
         // Vérification indépendante : aucun enseignant à deux endroits sans temps de trajet.
         for s in &d.staff {
@@ -1145,14 +1505,29 @@ mod tests {
             }
             // Indisponibilité respectée (Mme Peeters, vendredi après-midi).
             for u in &s.unavailable {
-                assert!(mine.iter().all(|e| e.weekday != u.weekday || e.end <= u.start || e.start >= u.end));
+                assert!(mine
+                    .iter()
+                    .all(|e| e.weekday != u.weekday || e.end <= u.start || e.start >= u.end));
             }
         }
         // Mercredi après-midi libre.
-        assert!(tt.entries.iter().all(|e| e.weekday != 3 || e.start < t(12, 0)));
+        assert!(tt
+            .entries
+            .iter()
+            .all(|e| e.weekday != 3 || e.start < t(12, 0)));
         // Une seule salle de sport par implantation.
         for e in tt.entries.iter().filter(|e| e.room.is_some()) {
-            let same = tt.entries.iter().filter(|x| x.room.is_some() && x.school_id == e.school_id && x.weekday == e.weekday && x.start < e.end && e.start < x.end).count();
+            let same = tt
+                .entries
+                .iter()
+                .filter(|x| {
+                    x.room.is_some()
+                        && x.school_id == e.school_id
+                        && x.weekday == e.weekday
+                        && x.start < e.end
+                        && e.start < x.end
+                })
+                .count();
             assert_eq!(same, 1);
         }
     }
@@ -1165,25 +1540,41 @@ mod tests {
         let c = check_supervision(&d, &a);
         assert_eq!(c.required_adults, 4);
         assert_eq!(c.missing_adults, 2);
-        assert!(c.missing_qualifications.is_empty(), "M. Leroy a les deux brevets");
+        assert!(
+            c.missing_qualifications.is_empty(),
+            "M. Leroy a les deux brevets"
+        );
         assert!(!c.ok);
         assert!(c.departure.is_some());
         // Avec un horaire généré : les suggestions sont réellement libres, et chaque
         // accompagnateur ajouté réduit le manque d'adultes.
-        d.timetable = Some(solve(&d, SolveOptions { seed: 2, iterations: 20_000, max_millis: 10_000 }, &|_| {}));
+        d.timetable = Some(solve(
+            &d,
+            SolveOptions {
+                seed: 2,
+                iterations: 20_000,
+                max_millis: 10_000,
+            },
+            &|_| {},
+        ));
         let before = check_supervision(&d, &a);
         let sugg = suggest_supervisors(&d, &a);
         assert!(sugg.iter().all(|(id, _)| !a.staff_ids.contains(id)));
-        assert!(sugg.iter().all(|(id, _)| staff_busy(&d, &a, d.staff(id).unwrap()).is_none()));
+        assert!(sugg
+            .iter()
+            .all(|(id, _)| staff_busy(&d, &a, d.staff(id).unwrap()).is_none()));
         let mut more = a.clone();
         let added = sugg.len().min(before.missing_adults as usize);
-        more.staff_ids.extend(sugg.iter().take(added).map(|(id, _)| id.clone()));
+        more.staff_ids
+            .extend(sugg.iter().take(added).map(|(id, _)| id.clone()));
         let after = check_supervision(&d, &more);
         assert_eq!(after.missing_adults, before.missing_adults - added as u32);
         // Personne de prévu : toutes les qualifications manquent.
         let mut nobody = a.clone();
         nobody.staff_ids.clear();
-        assert!(check_supervision(&d, &nobody).missing_qualifications.contains(&Qualification::Lifeguard));
+        assert!(check_supervision(&d, &nobody)
+            .missing_qualifications
+            .contains(&Qualification::Lifeguard));
     }
 
     #[test]
@@ -1192,9 +1583,19 @@ mod tests {
         let co = d.staff[2].id.clone();
         d.requirements[0].teacher_id = Some(d.staff[3].id.clone());
         d.requirements[0].co_teacher_ids = vec![co.clone()];
-        let tt = solve(&d, SolveOptions { seed: 5, iterations: 60_000, max_millis: 15_000 }, &|_| {});
+        let tt = solve(
+            &d,
+            SolveOptions {
+                seed: 5,
+                iterations: 60_000,
+                max_millis: 15_000,
+            },
+            &|_| {},
+        );
         let mine = tt.for_staff(&co);
-        assert!(mine.iter().any(|e| e.requirement_id == d.requirements[0].id));
+        assert!(mine
+            .iter()
+            .any(|e| e.requirement_id == d.requirements[0].id));
         for w in mine.windows(2) {
             if w[0].weekday == w[1].weekday {
                 assert!(w[1].start >= w[0].end, "co-enseignant en double");
@@ -1205,8 +1606,30 @@ mod tests {
     #[test]
     fn impossible_requirement_is_reported() {
         let mut d = demo_direction();
-        d.requirements.push(Requirement { id: "x".into(), class_id: d.classes[0].id.clone(), subject: "latin".into(), periods: 2, teacher_id: None, room: None, double: false, co_teacher_ids: vec![] });
-        let tt = solve(&d, SolveOptions { seed: 1, iterations: 5_000, max_millis: 5_000 }, &|_| {});
-        assert!(tt.conflicts.iter().any(|c| c.kind == ConflictKind::NoTeacher && c.requirement_id.as_deref() == Some("x")));
+        d.requirements.push(Requirement {
+            id: "x".into(),
+            class_id: d.classes[0].id.clone(),
+            subject: "latin".into(),
+            periods: 2,
+            teacher_id: None,
+            room: None,
+            double: false,
+            co_teacher_ids: vec![],
+        });
+        let tt = solve(
+            &d,
+            SolveOptions {
+                seed: 1,
+                iterations: 5_000,
+                max_millis: 5_000,
+            },
+            &|_| {},
+        );
+        assert!(
+            tt.conflicts
+                .iter()
+                .any(|c| c.kind == ConflictKind::NoTeacher
+                    && c.requirement_id.as_deref() == Some("x"))
+        );
     }
 }
