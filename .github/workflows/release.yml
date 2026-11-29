@@ -99,16 +99,17 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: cargo-bins/cargo-binstall@main
-      - name: APK
-        working-directory: crates/iteach-app
+      - name: APK et AAB signés (clé d'upload Play Store)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           export ANDROID_HOME="$ANDROID_SDK_ROOT" NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           cargo binstall -y --force dioxus-cli@$DX_VERSION
-          dx bundle --release --platform android
-          mkdir -p ../../dist
-          # APK : installation directe ; AAB : publication sur le Google Play Store.
-          find ../../target/dx -type f -name '*.apk' -exec cp {} "../../dist/iTeach-${GITHUB_REF_NAME}-android.apk" \; -quit
-          find ../../target/dx -type f -name '*.aab' -exec cp {} "../../dist/iTeach-${GITHUB_REF_NAME}-android.aab" \; -quit
+          (cd crates/iteach-app && dx bundle --release --platform android)
+          scripts/android-release.sh "${GITHUB_REF_NAME#v}" dist
       - uses: actions/upload-artifact@v4
         with:
           name: android

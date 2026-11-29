@@ -1,0 +1,50 @@
+# Vérification manuelle de la chaîne de signature Android, avec une clé
+# JETABLE générée pour l'occasion (aucun secret requis) :
+#   gh workflow run android-check.yml
+name: Android signing check
+
+on:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  DX_VERSION: 0.7.10
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: cargo-bins/cargo-binstall@main
+      - name: Clé jetable
+        run: |
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/test.jks" -alias upload \
+            -keyalg RSA -keysize 2048 -validity 2 -storepass test-password -keypass test-password -dname "CN=test"
+          echo "ANDROID_KEYSTORE_BASE64=$(base64 -w0 "$RUNNER_TEMP/test.jks")" >> "$GITHUB_ENV"
+      - name: Build et signature
+        env:
+          ANDROID_KEYSTORE_PASSWORD: test-password
+          ANDROID_KEY_ALIAS: upload
+          ANDROID_KEY_PASSWORD: test-password
+        run: |
+          export ANDROID_HOME="$ANDROID_SDK_ROOT" NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo binstall -y --force dioxus-cli@$DX_VERSION
+          (cd crates/iteach-app && dx bundle --release --platform android)
+          VERSION=$(grep -m1 -A1 '^\[workspace.package\]' Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p')
+          scripts/android-release.sh "$VERSION" dist
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-signed-test
+          path: dist/*
+          retention-days: 3
