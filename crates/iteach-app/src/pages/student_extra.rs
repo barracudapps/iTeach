@@ -39,6 +39,7 @@ pub fn StudentExtras(id: String) -> Element {
 
     rsx! {
         crate::pages::learning::StudentLearning { id: id.clone() }
+        crate::pages::risk::StudentSignals { student_id: id.clone() }
         AttendanceSummary { id: id.clone() }
         div { class: "two-cols",
             Card { title: app.t("extra.comment_title"),

@@ -444,6 +444,7 @@ pub fn ClassDetail(id: String) -> Element {
             }
         }
         crate::pages::seating::SeatingPlan { class_id: id.clone() }
+        Card { title: app.t("risk.title"), crate::pages::risk::RiskList { class_id: Some(id.clone()), limit: 8 } }
         crate::pages::bulletin::BulletinCard { class_id: id.clone() }
 
         Card { title: app.t("advice.title"), class: "advice-card",

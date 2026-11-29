@@ -32,6 +32,7 @@
 //! | `rubric`     | Grilles d'évaluation critériées                             |
 //! | `progression`| Planification annuelle sur les cours disponibles           |
 //! | `pia`        | Plan individuel d'apprentissage, aménagements raisonnables  |
+//! | `risk`       | Élèves à suivre : détection précoce du décrochage           |
 //! | `messages`   | Modèles de messages aux familles                            |
 //! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
@@ -63,6 +64,7 @@ pub mod planning;
 pub mod progression;
 pub mod reminders;
 pub mod reports;
+pub mod risk;
 pub mod rng;
 pub mod rubric;
 pub mod seating;

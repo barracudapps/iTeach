@@ -118,6 +118,11 @@ pub fn Dashboard() -> Element {
                 }
             }
         }
+        if !app.data.read().students.is_empty() {
+            Card { title: app.t("risk.title"),
+                crate::pages::risk::RiskList { class_id: None, limit: 5 }
+            }
+        }
         if widgets.is_empty() {
             Empty { text: app.t("dashboard.empty") }
         }

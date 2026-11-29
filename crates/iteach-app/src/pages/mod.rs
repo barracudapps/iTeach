@@ -23,6 +23,7 @@ pub mod pia;
 pub mod planning;
 pub mod planning_extra;
 pub mod progression;
+pub mod risk;
 pub mod rubric;
 pub mod seating;
 pub mod security;
