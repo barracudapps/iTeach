@@ -157,6 +157,7 @@ pub fn Documents() -> Element {
         }
 
         crate::pages::collab::CollabCard {}
+        crate::pages::exchange::ExchangeCard {}
         div { class: "toolbar card",
             input { class: "search", placeholder: app.t("common.search"), value: "{search}", oninput: move |e| search.set(e.value()) }
             Select { value: kind_filter(), options: kinds.clone(), placeholder: app.t("documents.all_kinds"), onchange: move |v| kind_filter.set(v) }

@@ -121,7 +121,7 @@ pub fn StudentExtras(id: String) -> Element {
                     class: "btn primary",
                     disabled: iteach_core::crypto::check_password(&pkg_pw()).is_err(),
                     onclick: move |_| {
-                        let content = PackageContent { questions: vec![], documents: vec![], schedule: false, students: vec![id3.clone()], note: String::new() };
+                        let content = PackageContent { gradebook: None, questions: vec![], documents: vec![], schedule: false, students: vec![id3.clone()], note: String::new() };
                         let pkg = share::build_package(&app.data.read(), &content, &|_| None);
                         match share::export_package(&pkg, Some(&pkg_pw())) {
                             Ok(bytes) => {

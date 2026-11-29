@@ -127,6 +127,10 @@ Fortschrittsdiagramm, angemessene Vorkehrungen, regelbasierte Empfehlungen (kein
 
 Dokumente zentral verwalten und teilen; Kooperationspakete (`.iteach`) werden verschlüsselt, sobald sie Schülerdaten enthalten.
 
+### Notenaustausch (Schulleitung und Kollegen)
+
+Auf Anfrage und jeweils mit Zustimmung der Lehrkraft: Ein Anfragelink (ohne Schülerdaten) wird per SMS/E-Mail gesendet; die Lehrkraft wählt Klasse und Zeitraum und teilt eine reduzierte Übersicht (Namen, Bewertungen, Noten) entweder über das Schulnetz mit einem verschlüsselten lokalen Einmal-Server (Schlüssel nur im Angebotslink, endet nach einem Download oder 10 Minuten) oder als `.iteach`-Datei, die immer ein Passwort erfordert. Der Empfänger erhält eine schreibgeschützte Schulleitungsansicht mit Durchschnitten oder übernimmt sie in eine eigene Klasse (Schüler am Namen erkannt, keine Duplikate bei erneutem Import, Konflikte werden angezeigt). Senden Sie diese Links nur an berechtigte Personen.
+
 ### Generator für Arbeitsblätter, Tests und Hausaufgaben
 
 ![Generator](../screenshots/generator.png)

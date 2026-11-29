@@ -290,6 +290,7 @@ pub fn Direction() -> Element {
                 _ => rsx! { ActivitiesTab {} },
             }
         }
+        crate::pages::exchange::ExchangeCard {}
     }
 }
 

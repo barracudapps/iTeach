@@ -71,6 +71,9 @@ pub fn Root() -> Element {
     let update = use_signal(|| None);
     let locked = use_signal(|| loaded.2);
     let pending_import = use_signal(|| None);
+    let pending_link = use_signal(|| None);
+    let incoming_gradebook = use_signal(|| None);
+    let exchange = use_signal(crate::state::ExchangeRuntime::default);
     let tick = use_signal(|| 0u64);
     let undo = use_signal(|| None);
     let sync = use_signal(|| crate::state::SyncRuntime {
@@ -91,6 +94,9 @@ pub fn Root() -> Element {
         update,
         locked,
         pending_import,
+        pending_link,
+        incoming_gradebook,
+        exchange,
         tick,
         tour,
         undo,
@@ -186,6 +192,7 @@ pub fn Root() -> Element {
                     }
                 }
                 ImportDialog {}
+                pages::exchange::ExchangeDialogs {}
                 pages::sync::SyncPrompt {}
                 pages::palette::CommandPalette {}
                 pages::tutorial::Tour {}

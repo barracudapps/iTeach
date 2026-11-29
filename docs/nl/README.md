@@ -127,6 +127,10 @@ Voortgangsgrafiek, redelijke aanpassingen, advies op basis van regels (geen AI),
 
 Documenten centraliseren en delen; samenwerkingspakketten (`.iteach`) worden versleuteld zodra ze leerlinggegevens bevatten.
 
+### Punten uitwisselen (directie en collega's)
+
+Op verzoek en telkens met toestemming van de leerkracht: een aanvraaglink (zonder leerlingengegevens) wordt per sms of e-mail verstuurd; de leerkracht kiest klas en periode en deelt een beperkt overzicht (namen, evaluaties, punten) via het schoolnetwerk met een versleutelde lokale server voor eenmalig gebruik (sleutel enkel in de aanbiedingslink, stopt na één download of 10 minuten) of in een `.iteach`-bestand dat altijd een wachtwoord vereist. De ontvanger krijgt een directieweergave (enkel lezen, met gemiddelden) of voegt het samen met een eigen klas (leerlingen herkend op naam, geen dubbels bij nieuwe import, conflicten getoond). Stuur deze links enkel naar bevoegde personen.
+
 ### Generator voor oefenbladen, toetsen en huiswerk
 
 ![Generator](../screenshots/generator.png)

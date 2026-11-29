@@ -127,6 +127,10 @@ Progress chart, accommodations, rule-based advice (not AI), suggested report-car
 
 Centralise and share documents; collaboration packages (`.iteach`) are encrypted whenever they contain pupil data.
 
+### Grade exchange (management and colleagues)
+
+On demand and with the teacher's consent each time: a request link (no pupil data) is sent by SMS/email; the teacher picks the class and period, then shares a minimised gradebook (names, evaluations, grades) either over the school network through a one-shot encrypted local server (key only in the offer link, stops after one download or 10 minutes) or in a `.iteach` file that always requires a password. The receiver gets a read-only management view with averages, or merges it into one of their classes (pupils matched by name, no duplicates on re-import, conflicts shown). Only send these links to authorised people.
+
 ### Worksheet, test and homework generator
 
 ![Generator](../screenshots/generator.png)

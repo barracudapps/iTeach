@@ -36,6 +36,18 @@ pub fn CollabCard() -> Element {
         let pw = import_pw();
         match share::read_package(&bytes, Some(pw.as_str()).filter(|p| !p.is_empty())) {
             Ok(pkg) => {
+                // Relevé de points : l'enseignant choisit le mode d'import (fenêtre racine).
+                if let Some(gb) = pkg.gradebook.clone() {
+                    match gb.validated() {
+                        Ok(gb) => {
+                            let mut g = app.incoming_gradebook;
+                            g.set(Some(gb));
+                        }
+                        Err(_) => app.error(app.t("exchange.err_invalid")),
+                    }
+                    import_pw.set(String::new());
+                    return;
+                }
                 let store = app.store.peek().clone();
                 let mut summary = None;
                 app.mutate(|d| {
@@ -93,6 +105,7 @@ pub fn CollabCard() -> Element {
                     onclick: move |_| {
                         let d = app.data.read();
                         let content = PackageContent {
+                            gradebook: None,
                             questions: if with_questions() { d.questions.iter().map(|q| q.id.clone()).collect() } else { vec![] },
                             documents: selected_docs(),
                             schedule: with_schedule(),

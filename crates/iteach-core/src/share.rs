@@ -472,10 +472,14 @@ pub struct Package {
     pub schedule: Option<SharedSchedule>,
     #[serde(default)]
     pub students: Vec<StudentLiaison>,
+    /// Relevé de points demandé par la direction ou un collègue (toujours chiffré).
+    #[serde(default)]
+    pub gradebook: Option<crate::exchange::Gradebook>,
 }
 
 #[derive(Clone, Debug, Default)]
 pub struct PackageContent {
+    pub gradebook: Option<crate::exchange::Gradebook>,
     pub questions: Vec<String>,
     pub documents: Vec<String>,
     pub schedule: bool,
@@ -574,11 +578,12 @@ pub fn build_package(
             .schedule
             .then(|| schedule_from_data(data, &data.profile.display_name)),
         students,
+        gradebook: content.gradebook.clone(),
     }
 }
 
 pub fn package_contains_personal_data(p: &Package) -> bool {
-    !p.students.is_empty()
+    !p.students.is_empty() || p.gradebook.is_some()
 }
 
 /// Sérialise le paquet. Mot de passe obligatoire s'il contient des données personnelles.
@@ -959,6 +964,7 @@ mod tests {
 
     fn pkg_content(data: &Data) -> PackageContent {
         PackageContent {
+            gradebook: None,
             questions: data
                 .questions
                 .iter()

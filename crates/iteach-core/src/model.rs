@@ -830,6 +830,9 @@ pub struct Data {
     /// Dossiers des sorties scolaires.
     #[serde(default)]
     pub outings: Vec<crate::outing::OutingFile>,
+    /// Relevés de points reçus d'enseignants (vue Direction).
+    #[serde(default)]
+    pub received_gradebooks: Vec<crate::exchange::ReceivedGradebook>,
 }
 
 impl Default for Data {
@@ -863,6 +866,7 @@ impl Default for Data {
             pias: vec![],
             message_templates: vec![],
             outings: vec![],
+            received_gradebooks: vec![],
         }
     }
 }

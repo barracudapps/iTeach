@@ -118,6 +118,27 @@ pub struct SyncRuntime {
     pub ticks: u64,
 }
 
+/// Offre de points en cours : serveur local à usage unique (arrêté à la suppression).
+#[derive(Clone)]
+pub struct ActiveOffer {
+    pub id: String,
+    pub class: String,
+    pub link: String,
+    pub server: std::sync::Arc<std::sync::Mutex<iteach_core::exchange_server::OneShotServer>>,
+}
+
+impl PartialEq for ActiveOffer {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id
+    }
+}
+
+/// Échange de points : offres en cours (non persistées, elles s'éteignent avec l'application).
+#[derive(Clone, Default)]
+pub struct ExchangeRuntime {
+    pub offers: Vec<ActiveOffer>,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Toast {
     pub message: String,
@@ -139,6 +160,12 @@ pub struct AppState {
     pub locked: Signal<bool>,
     /// Horaire reçu par lien (iteach://…), en attente de confirmation.
     pub pending_import: Signal<Option<iteach_core::share::SharedSchedule>>,
+    /// Demande ou offre de points reçue par lien, en attente de décision.
+    pub pending_link: Signal<Option<iteach_core::exchange::Link>>,
+    /// Relevé reçu (offre ou fichier), en attente du choix du mode d'import.
+    pub incoming_gradebook: Signal<Option<iteach_core::exchange::Gradebook>>,
+    /// Offres de points en cours.
+    pub exchange: Signal<ExchangeRuntime>,
     /// Horloge de l'application (incrémentée toutes les 30 s : rappels).
     pub tick: Signal<u64>,
     /// Étape de la visite guidée en cours (None = pas de visite).
@@ -178,10 +205,15 @@ impl AppState {
 
     /// Traite un lien iteach:// (ou un SMS qui en contient un) : demande confirmation.
     pub fn open_link(&self, text: &str) {
-        match iteach_core::share::decode_link(text) {
-            Ok(s) => {
+        use iteach_core::exchange::Link;
+        match iteach_core::exchange::decode_link(text) {
+            Ok(Link::Schedule(s)) => {
                 let mut p = self.pending_import;
                 p.set(Some(s));
+            }
+            Ok(link) => {
+                let mut p = self.pending_link;
+                p.set(Some(link));
             }
             Err(e) => self.error(format!("{} ({e})", self.t("import.invalid_link"))),
         }

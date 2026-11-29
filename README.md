@@ -199,6 +199,14 @@ Les conseils et les commentaires sont des aides à la décision : ils ne remplac
 - **Partage** et **paquets de collaboration** au format `.iteach`. Un paquet contenant des données d'élèves (une fiche de liaison, par exemple) exige un mot de passe et est **chiffré** ; communiquez ce mot de passe par un autre canal que le fichier.
 - **Dossier de remplacement** pour un collègue qui vous remplace : sans note individuelle.
 
+### Échange de points (direction et collègues)
+
+- **Demander les points** : créez un lien de demande (classe, période, votre nom) sans aucune donnée d'élève, à envoyer par SMS, e-mail ou copie.
+- **L'enseignant approuve** à chaque demande : il choisit la classe et la période, voit le résumé (élèves, évaluations, points) et refuse, partage sur le réseau de l'école ou crée un fichier chiffré.
+- **Transfert** : serveur local à usage unique (chiffré, clé uniquement dans le lien d'offre, arrêt après un téléchargement ou 10 minutes) ou fichier `.iteach` chiffré par mot de passe obligatoire. Le relevé est minimisé : pas de remarques, aménagements ni contacts.
+- **Réception** : *vue Direction* (tableau élèves × évaluations avec moyennes en %, relevé plus ancien remplacé) ou *fusion dans l'une de vos classes* (co-titulaire, remplaçant : élèves reconnus par nom, évaluations mises à jour sans doublon, conflits signalés avec « garder les miennes / prendre les leurs »).
+- À retrouver dans **Documents** (sous la collaboration) et dans le **mode Direction**. N'envoyez ces liens qu'à des personnes autorisées.
+
 ### Générateur de fiches, interros et devoirs
 
 ![Générateur de fiches](docs/screenshots/generator.png)

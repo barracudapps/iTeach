@@ -10,6 +10,7 @@ pub mod dashboard;
 pub mod daysoff;
 pub mod direction;
 pub mod documents;
+pub mod exchange;
 pub mod generator;
 pub mod grades;
 pub mod journal;

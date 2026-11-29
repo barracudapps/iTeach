@@ -60,6 +60,11 @@ impl PartialEq for DerivedKey {
     }
 }
 
+/// Octets aléatoires du système.
+pub fn random_bytes<const N: usize>() -> Result<[u8; N], CryptoError> {
+    random::<N>()
+}
+
 fn random<const N: usize>() -> Result<[u8; N], CryptoError> {
     let mut b = [0u8; N];
     getrandom::getrandom(&mut b).map_err(|_| CryptoError::Random)?;
@@ -183,6 +188,55 @@ pub fn seal(password: &str, plaintext: &[u8]) -> Result<Vec<u8>, CryptoError> {
 /// Déchiffre en une fois.
 pub fn open(password: &str, data: &[u8]) -> Result<Zeroizing<Vec<u8>>, CryptoError> {
     DerivedKey::for_file(password, data)?.decrypt(data)
+}
+
+const RAW_MAGIC: &[u8; 10] = b"ITEACHRAW1";
+
+/// Chiffre avec une clé aléatoire de 256 bits (pas de mot de passe) : transferts à usage
+/// unique dont la clé voyage dans un lien. `aad` lie le texte chiffré à un contexte.
+pub fn seal_with_key(key: &[u8; 32], aad: &[u8], plaintext: &[u8]) -> Result<Vec<u8>, CryptoError> {
+    let nonce = random::<24>()?;
+    let cipher = XChaCha20Poly1305::new(Key::from_slice(key));
+    let mut full_aad = RAW_MAGIC.to_vec();
+    full_aad.extend_from_slice(aad);
+    let ct = cipher
+        .encrypt(
+            XNonce::from_slice(&nonce),
+            Payload {
+                msg: plaintext,
+                aad: &full_aad,
+            },
+        )
+        .map_err(|_| CryptoError::Random)?;
+    let mut out = Vec::with_capacity(10 + 24 + ct.len());
+    out.extend_from_slice(RAW_MAGIC);
+    out.extend_from_slice(&nonce);
+    out.extend_from_slice(&ct);
+    Ok(out)
+}
+
+/// Déchiffre un texte produit par [`seal_with_key`].
+pub fn open_with_key(
+    key: &[u8; 32],
+    aad: &[u8],
+    data: &[u8],
+) -> Result<Zeroizing<Vec<u8>>, CryptoError> {
+    if data.len() < 10 + 24 + 16 || !data.starts_with(RAW_MAGIC) {
+        return Err(CryptoError::NotEncrypted);
+    }
+    let cipher = XChaCha20Poly1305::new(Key::from_slice(key));
+    let mut full_aad = RAW_MAGIC.to_vec();
+    full_aad.extend_from_slice(aad);
+    cipher
+        .decrypt(
+            XNonce::from_slice(&data[10..34]),
+            Payload {
+                msg: &data[34..],
+                aad: &full_aad,
+            },
+        )
+        .map(Zeroizing::new)
+        .map_err(|_| CryptoError::WrongPasswordOrCorrupted)
 }
 
 #[cfg(test)]

@@ -18,21 +18,21 @@ use tiny_http::{Header, Method, Request, Response, Server};
 pub const DEFAULT_PORT: u16 = 8737;
 const MAX_BODY: u64 = 8 * 1024;
 /// Anti force brute : au-delà de 10 clés erronées par minute, l'adresse est bloquée.
-const MAX_BAD_KEYS_PER_MIN: u32 = 10;
+pub(crate) const MAX_BAD_KEYS_PER_MIN: u32 = 10;
 
 /// Compteur d'échecs par adresse IP (fenêtre glissante d'une minute).
 #[derive(Default)]
-struct Throttle {
+pub(crate) struct Throttle {
     failures: HashMap<IpAddr, (u64, u32)>,
 }
 
 impl Throttle {
-    fn blocked(&self, ip: IpAddr, now: u64) -> bool {
+    pub(crate) fn blocked(&self, ip: IpAddr, now: u64) -> bool {
         self.failures.get(&ip).is_some_and(|(since, n)| {
             now.saturating_sub(*since) < 60_000 && *n >= MAX_BAD_KEYS_PER_MIN
         })
     }
-    fn fail(&mut self, ip: IpAddr, now: u64) {
+    pub(crate) fn fail(&mut self, ip: IpAddr, now: u64) {
         let e = self.failures.entry(ip).or_insert((now, 0));
         if now.saturating_sub(e.0) >= 60_000 {
             *e = (now, 0);
@@ -184,11 +184,11 @@ fn student_strings() -> String {
     serde_json::Value::Object(all).to_string()
 }
 
-fn header(name: &str, value: &str) -> Header {
+pub(crate) fn header(name: &str, value: &str) -> Header {
     Header::from_bytes(name.as_bytes(), value.as_bytes()).expect("en-tête valide")
 }
 
-fn security_headers<R: Read>(r: Response<R>) -> Response<R> {
+pub(crate) fn security_headers<R: Read>(r: Response<R>) -> Response<R> {
     r.with_header(header("Cache-Control", "no-store"))
         .with_header(header("X-Content-Type-Options", "nosniff"))
         .with_header(header("Referrer-Policy", "no-referrer"))

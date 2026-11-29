@@ -20,6 +20,7 @@
 //! | `crypto`     | Chiffrement des données (Argon2id + XChaCha20-Poly1305)     |
 //! | `reports`    | Commentaires de bulletin, conseil de classe, remplacement   |
 //! | `share`      | Horaires par lien/SMS, paquets de collaboration             |
+//! | `exchange`   | Échange de points direction / enseignants (liens, relevé, fusion) |
 //! | `tools`      | Tirage au sort, groupes (hétérogènes, homogènes, aléatoires)|
 //! | `calendar`   | Export / import iCalendar (.ics)                            |
 //! | `holidays`   | Congés scolaires officiels des 3 Communautés                |
@@ -47,6 +48,9 @@ pub mod calendar;
 pub mod catalog;
 pub mod crypto;
 pub mod demo;
+pub mod exchange;
+#[cfg(feature = "live")]
+pub mod exchange_server;
 pub mod export;
 pub mod generator;
 pub mod holidays;
