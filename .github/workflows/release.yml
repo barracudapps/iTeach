@@ -106,7 +106,9 @@ jobs:
           cargo binstall -y --force dioxus-cli@$DX_VERSION
           dx bundle --release --platform android
           mkdir -p ../../dist
+          # APK : installation directe ; AAB : publication sur le Google Play Store.
           find ../../target/dx -type f -name '*.apk' -exec cp {} "../../dist/iTeach-${GITHUB_REF_NAME}-android.apk" \; -quit
+          find ../../target/dx -type f -name '*.aab' -exec cp {} "../../dist/iTeach-${GITHUB_REF_NAME}-android.aab" \; -quit
       - uses: actions/upload-artifact@v4
         with:
           name: android
