@@ -6,6 +6,7 @@
 //! optionnel sur une page séparée) ou en texte brut.
 
 use crate::i18n::{fmt_number, tr, tr_args, Lang};
+use crate::learning::{Adaptation, LearningNeed};
 use crate::model::{Question, QuestionKind};
 use crate::rng::Rng;
 use serde::{Deserialize, Serialize};
@@ -607,82 +608,231 @@ body.adapted h2 span { font-weight: 800; }
 body.adapted .choices { gap: 10px 28px; font-size: 19px; }
 "#;
 
-/// Rendu HTML autonome et imprimable (A4). `answers` ajoute le corrigé.
-pub fn render_html(sheet: &Sheet, lang: Lang, answers: bool) -> String {
-    let spec = &sheet.spec;
-    let title = if spec.title.trim().is_empty() {
-        tr(lang, &spec.kind.key())
-    } else {
-        spec.title.clone()
-    };
-    let total = sheet.total_points();
-    let mut h = String::new();
-    h.push_str(&format!(
-        "<!doctype html><html lang=\"{}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>{}</title><style>{SHEET_CSS}</style></head><body>",
-        lang.code(),
-        esc(&title)
-    ));
-    if spec.adapted {
-        h = h.replacen("<body>", "<body class=\"adapted\">", 1);
+/// Une version d'une fiche : une mise en forme et, éventuellement, les noms
+/// des élèves à qui elle est destinée (une copie nominative par élève).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Version {
+    pub adaptation: Adaptation,
+    pub names: Vec<String>,
+}
+
+const ADAPT_CSS: &str = r#"
+.version { break-before: page; }
+.version:first-of-type { break-before: auto; }
+.vbadge { display: inline-block; font-size: 12px; color: #334; background: #eef1f8; border-radius: 99px; padding: 2px 10px; margin: 0 0 10px; }
+.v-dys { font-family: "OpenDyslexic", "Atkinson Hyperlegible", Verdana, Arial, sans-serif; letter-spacing: .04em; word-spacing: .12em; line-height: 1.9; }
+.v-dys h2 span { font-weight: 800; }
+.v-onecol ol { columns: 1; }
+.v-guide li:nth-child(even) { background: #eef3ff; }
+.v-guide li { padding: 4px 6px; border-radius: 4px; }
+.v-space li { margin-bottom: 26px; }
+.v-page section { break-after: page; }
+.v-cb .ans { color: #0b57d0; text-decoration: underline; }
+.v-cb .score, .v-contrast .score { border-width: 3px; }
+.v-contrast { color: #000; }
+.v-contrast h2 { border-bottom: 2px solid #000; }
+.chunk { margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px dashed #bbb; }
+.steps { border: 2px solid #111; border-radius: 8px; padding: 8px 12px; margin-bottom: 16px; font-size: .95em; }
+.steps ol { columns: 1; margin: 4px 0 0; }
+.aids { border: 1px solid #999; border-radius: 8px; padding: 8px 12px; margin-bottom: 16px; font-size: 12px; }
+.aids table { border-collapse: collapse; margin-top: 6px; }
+.aids td { border: 1px solid #ccc; width: 22px; height: 18px; text-align: center; }
+.aids td.h { background: #eef1f8; font-weight: 700; }
+.numline { display: flex; gap: 0; margin-top: 8px; }
+.numline span { flex: 1; border-left: 1px solid #555; font-size: 10px; padding-left: 2px; }
+.challenge { border: 2px dashed #b7791f; border-radius: 10px; padding: 8px 12px; }
+.pic { margin-right: 6px; }
+"#;
+
+fn pictogram(kind: ExerciseKind) -> &'static str {
+    match kind {
+        ExerciseKind::Vocabulary => "🔤",
+        ExerciseKind::QuestionBank => "❓",
+        ExerciseKind::Units => "📏",
+        ExerciseKind::Percentages => "％",
+        _ => "✏️",
     }
-    let body = |h: &mut String, with_answers: bool| {
-        h.push_str("<header><h1>");
-        h.push_str(&esc(&title));
-        if with_answers {
-            h.push_str(&format!(" — {}", esc(&tr(lang, "gen.answer_key"))));
-        }
-        h.push_str("</h1><div class=\"meta\">");
-        let meta: Vec<String> = [
-            &spec.school,
-            &spec.class_label,
-            &spec.subject,
-            &spec.teacher,
-        ]
+}
+
+/// Section « défi » : quelques items plus difficiles des exercices calculatoires.
+fn challenge_sections(sheet: &Sheet, lang: Lang) -> Vec<Section> {
+    let mut spec = sheet.spec.clone();
+    spec.seed = spec.seed.wrapping_add(7);
+    spec.sections = spec
+        .sections
         .iter()
-        .filter(|s| !s.trim().is_empty())
-        .map(|s| esc(s))
+        .filter(|s| {
+            !matches!(
+                s.exercise,
+                ExerciseKind::Vocabulary | ExerciseKind::QuestionBank
+            )
+        })
+        .map(|s| SectionSpec {
+            exercise: s.exercise,
+            count: 3,
+            difficulty: Difficulty::Hard,
+            points_each: 0.0,
+        })
         .collect();
-        h.push_str(&meta.join(" · "));
-        h.push_str("</div>");
-        if spec.kind == SheetKind::Test {
+    if spec.sections.is_empty() {
+        return vec![];
+    }
+    generate(&spec, &[], lang).sections
+}
+
+fn math_aids(lang: Lang) -> String {
+    let mut h = format!(
+        "<div class=\"aids\"><strong>{}</strong><table>",
+        esc(&tr(lang, "adapt.aids_title"))
+    );
+    for r in 0..=10 {
+        h.push_str("<tr>");
+        for c in 0..=10 {
+            match (r, c) {
+                (0, 0) => h.push_str("<td class=\"h\">×</td>"),
+                (0, c) => h.push_str(&format!("<td class=\"h\">{c}</td>")),
+                (r, 0) => h.push_str(&format!("<td class=\"h\">{r}</td>")),
+                (r, c) => h.push_str(&format!("<td>{}</td>", r * c)),
+            }
+        }
+        h.push_str("</tr>");
+    }
+    h.push_str("</table><div class=\"numline\">");
+    for i in 0..=20 {
+        h.push_str(&format!("<span>{i}</span>"));
+    }
+    h.push_str("</div></div>");
+    h
+}
+
+#[allow(clippy::too_many_arguments)]
+fn sheet_body(
+    h: &mut String,
+    sheet: &Sheet,
+    lang: Lang,
+    with_answers: bool,
+    a: &Adaptation,
+    name: Option<&str>,
+    challenge: &[Section],
+    title: &str,
+) {
+    let spec = &sheet.spec;
+    let total = sheet.total_points();
+    let blank = if a.large_answer_space {
+        "……………………"
+    } else {
+        BLANK
+    };
+    h.push_str("<header><h1>");
+    h.push_str(&esc(title));
+    if with_answers {
+        h.push_str(&format!(" — {}", esc(&tr(lang, "gen.answer_key"))));
+    }
+    h.push_str("</h1><div class=\"meta\">");
+    let meta: Vec<String> = [
+        &spec.school,
+        &spec.class_label,
+        &spec.subject,
+        &spec.teacher,
+    ]
+    .iter()
+    .filter(|s| !s.trim().is_empty())
+    .map(|s| esc(s))
+    .collect();
+    h.push_str(&meta.join(" · "));
+    h.push_str("</div>");
+    if spec.kind == SheetKind::Test {
+        h.push_str(&format!(
+            "<div class=\"score\">{BLANK} / {}</div>",
+            fmt_number(lang, total, 2)
+        ));
+    }
+    h.push_str("</header>");
+    if !a.is_standard() {
+        h.push_str(&format!(
+            "<div class=\"vbadge\">{}</div>",
+            esc(&a.labels(lang).join(" · "))
+        ));
+    }
+    if !with_answers {
+        h.push_str(&format!(
+            "<div class=\"fields\"><span>{} : {}</span><span>{} :</span><span>{} :</span></div>",
+            esc(&tr(lang, "gen.name")),
+            name.map(esc).unwrap_or_default(),
+            esc(&tr(lang, "gen.class")),
+            esc(&tr(lang, "gen.date"))
+        ));
+        if a.explicit_structure {
             h.push_str(&format!(
-                "<div class=\"score\">{BLANK} / {}</div>",
-                fmt_number(lang, total, 2)
+                "<div class=\"steps\"><strong>{}</strong><ol><li>{}</li><li>{}</li><li>{}</li></ol></div>",
+                esc(&tr(lang, "adapt.steps_title")),
+                esc(&tr_args(lang, "adapt.step_1", &[("n", sheet.sections.len().to_string())])),
+                esc(&tr(lang, "adapt.step_2")),
+                esc(&tr(lang, "adapt.step_3"))
             ));
         }
-        h.push_str("</header>");
-        if !with_answers {
-            h.push_str(&format!(
-                "<div class=\"fields\"><span>{} :</span><span>{} :</span><span>{} :</span></div>",
-                esc(&tr(lang, "gen.name")),
-                esc(&tr(lang, "gen.class")),
-                esc(&tr(lang, "gen.date"))
-            ));
+        if a.math_aids {
+            h.push_str(&math_aids(lang));
         }
-        for (i, s) in sheet.sections.iter().enumerate() {
-            let wide = s
-                .items
+    }
+    let all: Vec<(&Section, bool)> = sheet
+        .sections
+        .iter()
+        .map(|s| (s, false))
+        .chain(challenge.iter().map(|s| (s, true)))
+        .collect();
+    for (i, (s, is_challenge)) in all.iter().enumerate() {
+        let wide = a.single_column
+            || s.items
                 .iter()
                 .any(|it| !it.choices.is_empty() || it.prompt.chars().count() > 38);
+        let pic = if a.pictograms {
+            format!("<span class=\"pic\">{}</span>", pictogram(s.exercise))
+        } else {
+            String::new()
+        };
+        let label = if *is_challenge {
+            format!(
+                "⭐ {} — {}",
+                tr(lang, "adapt.challenge_title"),
+                s.instruction
+            )
+        } else {
+            s.instruction.clone()
+        };
+        h.push_str(&format!(
+            "<section{}><h2><span>{pic}{}. {}</span>",
+            if *is_challenge {
+                " class=\"challenge\""
+            } else {
+                ""
+            },
+            i + 1,
+            esc(&label)
+        ));
+        if spec.kind == SheetKind::Test && !is_challenge {
             h.push_str(&format!(
-                "<section><h2><span>{}. {}</span>",
-                i + 1,
-                esc(&s.instruction)
+                "<small>{BLANK} / {}</small>",
+                fmt_number(lang, s.points(), 2)
             ));
-            if spec.kind == SheetKind::Test {
-                h.push_str(&format!(
-                    "<small>{BLANK} / {}</small>",
-                    fmt_number(lang, s.points(), 2)
-                ));
-            }
+        }
+        h.push_str("</h2>");
+        let chunk = if a.chunk == 0 { usize::MAX } else { a.chunk };
+        for (ci, items) in s.items.chunks(chunk.min(s.items.len().max(1))).enumerate() {
+            let start = ci * chunk.min(s.items.len().max(1)) + 1;
             h.push_str(&format!(
-                "</h2><ol class=\"{}\">",
-                if wide { "wide" } else { "" }
+                "<ol start=\"{start}\" class=\"{} {}\">",
+                if wide { "wide" } else { "" },
+                if a.chunk > 0 && s.items.len() > a.chunk {
+                    "chunk"
+                } else {
+                    ""
+                }
             ));
-            for it in &s.items {
+            for it in items {
                 h.push_str("<li>");
-                h.push_str(&esc(&it.prompt));
-                if spec.kind == SheetKind::Test && it.points != 1.0 {
+                h.push_str(&esc(&it.prompt.replace(BLANK, blank)));
+                if spec.kind == SheetKind::Test && it.points != 1.0 && !is_challenge {
                     h.push_str(&format!(
                         " <span class=\"pts\">({} pt)</span>",
                         fmt_number(lang, it.points, 2)
@@ -703,21 +853,99 @@ pub fn render_html(sheet: &Sheet, lang: Lang, answers: bool) -> String {
                 }
                 h.push_str("</li>");
             }
-            h.push_str("</ol></section>");
+            h.push_str("</ol>");
         }
-        if spec.kind != SheetKind::Exercises && !with_answers {
-            h.push_str(&format!(
-                "<div class=\"signature\"><div>{}</div><div>{}</div></div>",
-                esc(&tr(lang, "gen.teacher_signature")),
-                esc(&tr(lang, "gen.parent_signature"))
-            ));
-        }
+        h.push_str("</section>");
+    }
+    if spec.kind != SheetKind::Exercises && !with_answers {
+        h.push_str(&format!(
+            "<div class=\"signature\"><div>{}</div><div>{}</div></div>",
+            esc(&tr(lang, "gen.teacher_signature")),
+            esc(&tr(lang, "gen.parent_signature"))
+        ));
+    }
+}
+
+fn version_classes(a: &Adaptation) -> String {
+    let mut c = vec!["version"];
+    if a.dyslexia_friendly {
+        c.push("v-dys");
+    }
+    if a.single_column {
+        c.push("v-onecol");
+    }
+    if a.reading_guide {
+        c.push("v-guide");
+    }
+    if a.large_answer_space {
+        c.push("v-space");
+    }
+    if a.one_section_per_page {
+        c.push("v-page");
+    }
+    if a.color_safe {
+        c.push("v-cb");
+    }
+    if a.high_contrast {
+        c.push("v-contrast");
+    }
+    c.join(" ")
+}
+
+/// Rendu HTML de plusieurs versions d'une même fiche (mêmes exercices,
+/// présentation adaptée), chacune sur des pages séparées, suivies d'un
+/// corrigé par version si `answers`.
+pub fn render_versions(sheet: &Sheet, lang: Lang, answers: bool, versions: &[Version]) -> String {
+    let spec = &sheet.spec;
+    let title = if spec.title.trim().is_empty() {
+        tr(lang, &spec.kind.key())
+    } else {
+        spec.title.clone()
     };
-    body(&mut h, false);
-    if answers {
-        h.push_str("<div class=\"key\">");
-        body(&mut h, true);
-        h.push_str("</div>");
+    let mut h = format!(
+        "<!doctype html><html lang=\"{}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>{}</title><style>{SHEET_CSS}{ADAPT_CSS}</style></head><body>",
+        lang.code(),
+        esc(&title)
+    );
+    let standard = [Version {
+        adaptation: Adaptation::standard(),
+        names: vec![],
+    }];
+    let versions = if versions.is_empty() {
+        &standard[..]
+    } else {
+        versions
+    };
+    for v in versions {
+        let a = &v.adaptation;
+        let challenge = if a.challenge {
+            challenge_sections(sheet, lang)
+        } else {
+            vec![]
+        };
+        let names: Vec<Option<&str>> = if v.names.is_empty() {
+            vec![None]
+        } else {
+            v.names.iter().map(|n| Some(n.as_str())).collect()
+        };
+        for name in &names {
+            h.push_str(&format!(
+                "<div class=\"{}\" style=\"font-size: {}%\">",
+                version_classes(a),
+                a.font_pct.max(100)
+            ));
+            sheet_body(&mut h, sheet, lang, false, a, *name, &challenge, &title);
+            h.push_str("</div>");
+        }
+        if answers {
+            h.push_str(&format!(
+                "<div class=\"{} key\" style=\"font-size: {}%\">",
+                version_classes(a),
+                a.font_pct.max(100)
+            ));
+            sheet_body(&mut h, sheet, lang, true, a, None, &challenge, &title);
+            h.push_str("</div>");
+        }
     }
     h.push_str(&format!(
         "<footer>{}</footer></body></html>",
@@ -728,6 +956,25 @@ pub fn render_html(sheet: &Sheet, lang: Lang, answers: bool) -> String {
         ))
     ));
     h
+}
+
+/// Rendu HTML autonome et imprimable (A4). `answers` ajoute le corrigé.
+/// `spec.adapted` produit la version adaptée « dys » (police, interlignage…).
+pub fn render_html(sheet: &Sheet, lang: Lang, answers: bool) -> String {
+    let adaptation = if sheet.spec.adapted {
+        Adaptation::for_needs(&[LearningNeed::Dyslexia])
+    } else {
+        Adaptation::standard()
+    };
+    render_versions(
+        sheet,
+        lang,
+        answers,
+        &[Version {
+            adaptation,
+            names: vec![],
+        }],
+    )
 }
 
 /// Rendu texte brut (copier-coller dans un traitement de texte, un mail…).
@@ -846,9 +1093,37 @@ mod tests {
             assert!(html.contains("<html") && html.contains("Bruxelles"));
             let mut adapted = sheet.clone();
             adapted.spec.adapted = true;
-            assert!(render_html(&adapted, lang, false).contains("<body class=\"adapted\">"));
+            assert!(render_html(&adapted, lang, false).contains("v-dys"));
             assert!(!render_text(&sheet, lang, true).is_empty());
         }
+    }
+
+    #[test]
+    fn versions_keep_the_same_items() {
+        let mut spec = SheetSpec::default();
+        spec.sections[0].count = 12;
+        let sheet = generate(&spec, &[], Lang::Fr);
+        let all = Adaptation::for_needs(&LearningNeed::ALL);
+        let html = render_versions(
+            &sheet,
+            Lang::Fr,
+            true,
+            &[
+                Version {
+                    adaptation: Adaptation::standard(),
+                    names: vec!["Emma PEETERS".into(), "Noah JANSSENS".into()],
+                },
+                Version {
+                    adaptation: all,
+                    names: vec!["Louise LAMBERT".into()],
+                },
+            ],
+        );
+        // Chaque item apparaît dans chaque copie (3 copies + 2 corrigés).
+        let first = sheet.sections[0].items[0].prompt.replace(BLANK, "");
+        assert!(html.matches(first.trim()).count() >= 5, "{first}");
+        assert!(html.contains("Louise LAMBERT") && html.contains("v-dys") && html.contains("⭐"));
+        assert!(!html.contains("adapt."), "clés non traduites");
     }
 
     #[test]

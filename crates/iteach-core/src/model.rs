@@ -76,6 +76,37 @@ impl TravelMode {
     }
 }
 
+/// Thème de l'interface.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Theme {
+    /// Suit le réglage du système.
+    #[default]
+    Auto,
+    Light,
+    Dark,
+}
+
+impl Theme {
+    pub const ALL: [Theme; 3] = [Theme::Auto, Theme::Light, Theme::Dark];
+    pub fn id(self) -> &'static str {
+        match self {
+            Theme::Auto => "auto",
+            Theme::Light => "light",
+            Theme::Dark => "dark",
+        }
+    }
+    pub fn from_id(id: &str) -> Theme {
+        Theme::ALL
+            .into_iter()
+            .find(|t| t.id() == id)
+            .unwrap_or_default()
+    }
+    pub fn key(self) -> String {
+        format!("theme.{}", self.id())
+    }
+}
+
 /// Matière ajoutée librement par l'enseignant (hors catalogue).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CustomSubject {
@@ -113,6 +144,24 @@ pub struct Profile {
     /// Affiche le mode Direction (horaires des équipes, encadrement).
     #[serde(default)]
     pub direction_mode: bool,
+    #[serde(default)]
+    pub theme: Theme,
+    /// Communauté (calendrier scolaire et congés officiels).
+    #[serde(default)]
+    pub community: crate::holidays::Community,
+    /// Visite guidée terminée ou passée.
+    #[serde(default)]
+    pub tutorial_done: bool,
+    /// Notifications système (ordinateur) pour les rappels.
+    #[serde(default = "yes")]
+    pub notifications: bool,
+    /// Rappel avant l'heure de départ (minutes).
+    #[serde(default = "default_reminder")]
+    pub reminder_minutes: u32,
+}
+
+fn default_reminder() -> u32 {
+    15
 }
 
 fn default_threshold() -> f64 {
@@ -136,6 +185,11 @@ impl Default for Profile {
             onboarded: false,
             check_updates: true,
             direction_mode: false,
+            theme: Theme::Auto,
+            community: crate::holidays::Community::default(),
+            tutorial_done: false,
+            notifications: true,
+            reminder_minutes: 15,
         }
     }
 }
@@ -182,6 +236,9 @@ pub struct Student {
     /// Aménagements raisonnables (dyslexie, temps majoré…).
     #[serde(default)]
     pub accommodations: String,
+    /// Besoins spécifiques déclarés (profil d'apprentissage).
+    #[serde(default)]
+    pub needs: Vec<crate::learning::LearningNeed>,
 }
 
 impl Student {
@@ -359,6 +416,9 @@ pub struct Document {
     pub created: NaiveDateTime,
     #[serde(default)]
     pub shares: Vec<ShareRecord>,
+    /// Document conçu pour ces besoins (suggéré aux élèves concernés).
+    #[serde(default)]
+    pub adapted_for: Vec<crate::learning::LearningNeed>,
 }
 
 /// Plage horaire récurrente de l'horaire hebdomadaire.
@@ -708,6 +768,11 @@ pub struct Data {
     /// Mode Direction (horaires des équipes).
     #[serde(default)]
     pub direction: crate::timetable::DirectionData,
+    #[serde(default)]
+    pub tasks: Vec<crate::reminders::Task>,
+    /// Alertes masquées par l'enseignant.
+    #[serde(default)]
+    pub dismissed_alerts: Vec<String>,
 }
 
 impl Default for Data {
@@ -727,6 +792,8 @@ impl Default for Data {
             dashboard: default_dashboard(),
             contacts: vec![],
             direction: Default::default(),
+            tasks: vec![],
+            dismissed_alerts: vec![],
         }
     }
 }

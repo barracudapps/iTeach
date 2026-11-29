@@ -87,6 +87,28 @@ fn enum_keys_exist() {
         .map(|k| k.key()),
     );
     wanted.push("live.anonymous_name".into());
+    wanted.extend(
+        iteach_core::learning::LearningNeed::ALL
+            .iter()
+            .flat_map(|n| [n.key(), n.tip_key()]),
+    );
+    wanted.extend(iteach_core::model::Theme::ALL.iter().map(|t| t.key()));
+    for id in [
+        "welcome",
+        "dashboard",
+        "classes",
+        "grades",
+        "live",
+        "agenda",
+        "documents",
+        "generator",
+        "planning",
+        "settings",
+        "done",
+    ] {
+        wanted.push(format!("tour.{id}_title"));
+        wanted.push(format!("tour.{id}_body"));
+    }
     for nav in [
         "dashboard",
         "classes",

@@ -3,6 +3,7 @@
 name = "iTeach"
 
 [nav]
+agenda = "Calendar"
 live = "In class"
 direction = "Management"
 dashboard = "Dashboard"

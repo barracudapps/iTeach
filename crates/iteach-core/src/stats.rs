@@ -278,6 +278,7 @@ mod tests {
                 first_name: "X".into(),
                 notes: String::new(),
                 accommodations: String::new(),
+                needs: vec![],
             });
         }
         let date = NaiveDate::from_ymd_opt(2026, 10, 1).unwrap();

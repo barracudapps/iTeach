@@ -165,6 +165,14 @@ pub fn demo_data(lang: Lang) -> Data {
                 } else {
                     String::new()
                 },
+                // Profils d'apprentissage fictifs pour la démonstration.
+                needs: match i {
+                    1 => vec![crate::learning::LearningNeed::HighPotential],
+                    3 => vec![crate::learning::LearningNeed::Dyslexia],
+                    7 => vec![crate::learning::LearningNeed::ColorBlindness],
+                    9 => vec![crate::learning::LearningNeed::Adhd],
+                    _ => vec![],
+                },
             });
         }
         let _ = rng;
@@ -619,6 +627,7 @@ pub fn demo_data(lang: Lang) -> Data {
     ];
 
     data.profile.direction_mode = true;
+    data.profile.community = crate::holidays::for_lang(lang);
     data.direction = crate::timetable::demo_direction();
     data.schools = vec![tilleuls, coteaux];
     data.classes = vec![p5, s3];

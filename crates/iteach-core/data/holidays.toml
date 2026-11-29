@@ -1,0 +1,535 @@
+# Congés scolaires officiels — dates inclusives (début/fin), lundi à dimanche.
+# Les congés tombant dans une période de vacances ou un week-end ne sont pas répétés.
+
+# ===== FWB =====
+# Source : https://www.enseignement.be/index.php?page=23953 (Calendrier scolaire en FW-B) ; arrêté du Gouvernement du 05-12-2025 (M.B. 18-12-2025) pour les congés divers.
+
+[[year]]
+community = "fwb"
+school_year = "2026-2027"
+first_day = 2026-08-24
+last_day = 2027-07-02
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "autumn"
+start = 2026-10-19
+end = 2026-11-01
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "other"
+start = 2026-11-02
+end = 2026-11-02
+name_fr = "Fête des morts (lendemain de la Toussaint)"
+name_nl = "Dag na Allerheiligen"
+name_de = "Tag nach Allerheiligen"
+name_en = "Day after All Saints' Day"
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2026-11-11
+end = 2026-11-11
+name_fr = "Armistice (11 novembre)"
+name_nl = "Wapenstilstand"
+name_de = "Waffenstillstand (11. November)"
+name_en = "Armistice Day"
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "winter"
+start = 2026-12-21
+end = 2027-01-03
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "other"
+start = 2027-02-09
+end = 2027-02-09
+name_fr = "Mardi gras"
+name_nl = "Vastenavond"
+name_de = "Faschingsdienstag"
+name_en = "Shrove Tuesday"
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "carnival"
+start = 2027-02-22
+end = 2027-03-07
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2027-03-29
+end = 2027-03-29
+name_fr = "Lundi de Pâques"
+name_nl = "Paasmaandag"
+name_de = "Ostermontag"
+name_en = "Easter Monday"
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "spring"
+start = 2027-04-26
+end = 2027-05-09
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2027-05-17
+end = 2027-05-17
+name_fr = "Lundi de Pentecôte"
+name_nl = "Pinkstermaandag"
+name_de = "Pfingstmontag"
+name_en = "Whit Monday"
+
+[[period]]
+community = "fwb"
+school_year = "2026-2027"
+kind = "summer"
+start = 2027-07-03
+end = 2027-08-29
+
+[[year]]
+community = "fwb"
+school_year = "2027-2028"
+first_day = 2027-08-30
+last_day = 2028-07-07
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "community_day"
+start = 2027-09-27
+end = 2027-09-27
+name_fr = "Fête de la Communauté française"
+name_nl = "Feest van de Franse Gemeenschap"
+name_de = "Fest der Französischen Gemeinschaft"
+name_en = "French Community Day"
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "autumn"
+start = 2027-10-25
+end = 2027-11-07
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2027-11-11
+end = 2027-11-11
+name_fr = "Armistice (11 novembre)"
+name_nl = "Wapenstilstand"
+name_de = "Waffenstillstand (11. November)"
+name_en = "Armistice Day"
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "winter"
+start = 2027-12-27
+end = 2028-01-09
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "carnival"
+start = 2028-02-28
+end = 2028-03-12
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-04-17
+end = 2028-04-17
+name_fr = "Lundi de Pâques"
+name_nl = "Paasmaandag"
+name_de = "Ostermontag"
+name_en = "Easter Monday"
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "spring"
+start = 2028-05-01
+end = 2028-05-14
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-05-25
+end = 2028-05-25
+name_fr = "Ascension"
+name_nl = "O.L.H. Hemelvaart"
+name_de = "Christi Himmelfahrt"
+name_en = "Ascension Day"
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-06-05
+end = 2028-06-05
+name_fr = "Lundi de Pentecôte"
+name_nl = "Pinkstermaandag"
+name_de = "Pfingstmontag"
+name_en = "Whit Monday"
+
+[[period]]
+community = "fwb"
+school_year = "2027-2028"
+kind = "summer"
+start = 2028-07-08
+end = 2028-08-27
+
+# ===== VL =====
+# Source : https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties (Vlaamse overheid, schoolvakanties). Eerste schooldag 1 september, laatste 30 juni.
+# 11 juli (Feest van de Vlaamse Gemeenschap) valt in de zomervakantie : niet opgenomen.
+
+[[year]]
+community = "vl"
+school_year = "2026-2027"
+first_day = 2026-09-01
+last_day = 2027-06-30
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "autumn"
+start = 2026-11-02
+end = 2026-11-08
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2026-11-11
+end = 2026-11-11
+name_fr = "Armistice (11 novembre)"
+name_nl = "Wapenstilstand"
+name_de = "Waffenstillstand (11. November)"
+name_en = "Armistice Day"
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "winter"
+start = 2026-12-21
+end = 2027-01-03
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "carnival"
+start = 2027-02-08
+end = 2027-02-14
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "spring"
+start = 2027-03-29
+end = 2027-04-11
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2027-05-06
+end = 2027-05-07
+name_fr = "Ascension"
+name_nl = "O.L.H. Hemelvaart"
+name_de = "Christi Himmelfahrt"
+name_en = "Ascension Day"
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2027-05-17
+end = 2027-05-17
+name_fr = "Lundi de Pentecôte"
+name_nl = "Pinkstermaandag"
+name_de = "Pfingstmontag"
+name_en = "Whit Monday"
+
+[[period]]
+community = "vl"
+school_year = "2026-2027"
+kind = "summer"
+start = 2027-07-01
+end = 2027-08-31
+
+[[year]]
+community = "vl"
+school_year = "2027-2028"
+first_day = 2027-09-01
+last_day = 2028-06-30
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "autumn"
+start = 2027-11-01
+end = 2027-11-07
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2027-11-11
+end = 2027-11-11
+name_fr = "Armistice (11 novembre)"
+name_nl = "Wapenstilstand"
+name_de = "Waffenstillstand (11. November)"
+name_en = "Armistice Day"
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "winter"
+start = 2027-12-27
+end = 2028-01-09
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "carnival"
+start = 2028-02-28
+end = 2028-03-05
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "spring"
+start = 2028-04-03
+end = 2028-04-17
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-05-01
+end = 2028-05-01
+name_fr = "Fête du travail (1er mai)"
+name_nl = "Dag van de Arbeid"
+name_de = "Tag der Arbeit"
+name_en = "Labour Day"
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-05-25
+end = 2028-05-26
+name_fr = "Ascension"
+name_nl = "O.L.H. Hemelvaart"
+name_de = "Christi Himmelfahrt"
+name_en = "Ascension Day"
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-06-05
+end = 2028-06-05
+name_fr = "Lundi de Pentecôte"
+name_nl = "Pinkstermaandag"
+name_de = "Pfingstmontag"
+name_en = "Whit Monday"
+
+[[period]]
+community = "vl"
+school_year = "2027-2028"
+kind = "summer"
+start = 2028-07-01
+end = 2028-08-31
+
+# ===== DG =====
+# Source : https://ostbelgienbildung.be/desktopdefault.aspx/tabid-2212/4397_read-31727/ (Schulkalender und Ferienregelung, Erlass der Regierung vom 20.11.2025) ; 2026-27 recoupé avec https://www.bs-ti.be/home/bsti/schulkalender/ .
+# La DG n'a PAS repris la réforme FWB : calendrier proche de la Flandre. Le 15 novembre (Tag der DG) tombe un dimanche en 2026.
+# Brückentag 7.5.2027 : source bs-ti.be (école de la DG) ; pont de l'Ascension 2028 non vérifié, non inclus.
+
+[[year]]
+community = "dg"
+school_year = "2026-2027"
+first_day = 2026-09-01
+last_day = 2027-06-30
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "autumn"
+start = 2026-11-02
+end = 2026-11-07
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2026-11-11
+end = 2026-11-11
+name_fr = "Armistice (11 novembre)"
+name_nl = "Wapenstilstand"
+name_de = "Waffenstillstand (11. November)"
+name_en = "Armistice Day"
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "winter"
+start = 2026-12-21
+end = 2027-01-02
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "carnival"
+start = 2027-02-08
+end = 2027-02-13
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "spring"
+start = 2027-03-29
+end = 2027-04-10
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2027-05-06
+end = 2027-05-07
+name_fr = "Ascension"
+name_nl = "O.L.H. Hemelvaart"
+name_de = "Christi Himmelfahrt"
+name_en = "Ascension Day"
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "public_holiday"
+start = 2027-05-17
+end = 2027-05-17
+name_fr = "Lundi de Pentecôte"
+name_nl = "Pinkstermaandag"
+name_de = "Pfingstmontag"
+name_en = "Whit Monday"
+
+[[period]]
+community = "dg"
+school_year = "2026-2027"
+kind = "summer"
+start = 2027-07-01
+end = 2027-08-31
+
+[[year]]
+community = "dg"
+school_year = "2027-2028"
+first_day = 2027-09-01
+last_day = 2028-06-30
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "autumn"
+start = 2027-11-01
+end = 2027-11-06
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2027-11-11
+end = 2027-11-11
+name_fr = "Armistice (11 novembre)"
+name_nl = "Wapenstilstand"
+name_de = "Waffenstillstand (11. November)"
+name_en = "Armistice Day"
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "community_day"
+start = 2027-11-15
+end = 2027-11-15
+name_fr = "Fête de la Communauté germanophone"
+name_nl = "Feest van de Duitstalige Gemeenschap"
+name_de = "Tag der Deutschsprachigen Gemeinschaft"
+name_en = "German-speaking Community Day"
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "winter"
+start = 2027-12-27
+end = 2028-01-08
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "carnival"
+start = 2028-02-28
+end = 2028-03-04
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "spring"
+start = 2028-04-17
+end = 2028-04-29
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-05-01
+end = 2028-05-01
+name_fr = "Fête du travail (1er mai)"
+name_nl = "Dag van de Arbeid"
+name_de = "Tag der Arbeit"
+name_en = "Labour Day"
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-05-25
+end = 2028-05-25
+name_fr = "Ascension"
+name_nl = "O.L.H. Hemelvaart"
+name_de = "Christi Himmelfahrt"
+name_en = "Ascension Day"
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "public_holiday"
+start = 2028-06-05
+end = 2028-06-05
+name_fr = "Lundi de Pentecôte"
+name_nl = "Pinkstermaandag"
+name_de = "Pfingstmontag"
+name_en = "Whit Monday"
+
+[[period]]
+community = "dg"
+school_year = "2027-2028"
+kind = "summer"
+start = 2028-07-01
+end = 2028-08-31

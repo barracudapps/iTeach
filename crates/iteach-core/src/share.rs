@@ -667,6 +667,7 @@ pub fn import_package(
             tags,
             created: now(),
             shares: vec![],
+            adapted_for: vec![],
         });
         out.documents += 1;
     }
@@ -1025,6 +1026,7 @@ mod tests {
             tags: vec![],
             created: now(),
             shares: vec![],
+            adapted_for: vec![],
         });
         let c = PackageContent {
             documents: vec!["d1".into()],

@@ -1,0 +1,327 @@
+//! Rappels et alertes : tâches, départ imminent (trajets), événements
+//! proches (sorties, conseils de classe, réunions de parents, visites
+//! médicales), points à encoder, suites à donner aux contacts parents.
+//!
+//! Le calcul est pur (date/heure passée en paramètre) : l'application
+//! l'appelle régulièrement et affiche / notifie les alertes nouvelles.
+
+use crate::model::{Data, EventKind, Id, TravelMode};
+use crate::planning::{self, PlanItem};
+use chrono::{Duration, NaiveDateTime};
+use serde::{Deserialize, Serialize};
+
+/// Tâche de l'enseignant (préparer, corriger, téléphoner…).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Task {
+    pub id: Id,
+    pub title: String,
+    #[serde(default)]
+    pub due: Option<NaiveDateTime>,
+    #[serde(default)]
+    pub done: bool,
+    #[serde(default)]
+    pub class_id: Option<Id>,
+    pub created: NaiveDateTime,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AlertKind {
+    Departure,
+    TaskOverdue,
+    TaskDue,
+    EventSoon,
+    OutingTomorrow,
+    GradesMissing,
+    FollowUp,
+}
+
+impl AlertKind {
+    pub fn id(self) -> &'static str {
+        match self {
+            AlertKind::Departure => "departure",
+            AlertKind::TaskOverdue => "task_overdue",
+            AlertKind::TaskDue => "task_due",
+            AlertKind::EventSoon => "event_soon",
+            AlertKind::OutingTomorrow => "outing_tomorrow",
+            AlertKind::GradesMissing => "grades_missing",
+            AlertKind::FollowUp => "follow_up",
+        }
+    }
+    pub fn title_key(self) -> String {
+        format!("alert.{}_title", self.id())
+    }
+    pub fn body_key(self) -> String {
+        format!("alert.{}_body", self.id())
+    }
+    pub fn icon(self) -> &'static str {
+        match self {
+            AlertKind::Departure => "car",
+            AlertKind::TaskOverdue | AlertKind::TaskDue => "check",
+            AlertKind::EventSoon | AlertKind::OutingTomorrow => "calendar",
+            AlertKind::GradesMissing => "edit",
+            AlertKind::FollowUp => "message",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Alert {
+    /// Identifiant stable (pour ne notifier / masquer qu'une fois).
+    pub id: String,
+    pub kind: AlertKind,
+    pub at: NaiveDateTime,
+    pub params: Vec<(String, String)>,
+    /// Mérite une notification système maintenant.
+    pub urgent: bool,
+    /// Élément lié (évaluation, élève, événement, tâche) pour la navigation.
+    pub target: Option<String>,
+}
+
+impl Alert {
+    pub fn title(&self, lang: crate::i18n::Lang) -> String {
+        let p: Vec<(&str, String)> = self
+            .params
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.clone()))
+            .collect();
+        crate::i18n::tr_args(lang, &self.kind.title_key(), &p)
+    }
+    pub fn body(&self, lang: crate::i18n::Lang) -> String {
+        let p: Vec<(&str, String)> = self
+            .params
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.clone()))
+            .collect();
+        crate::i18n::tr_args(lang, &self.kind.body_key(), &p)
+    }
+}
+
+fn hm(t: chrono::NaiveTime) -> String {
+    t.format("%H:%M").to_string()
+}
+
+/// Calcule les alertes à l'instant `now`.
+pub fn compute(data: &Data, now: NaiveDateTime, mode: TravelMode) -> Vec<Alert> {
+    let mut out = vec![];
+    let today = now.date();
+    let lead = data.profile.reminder_minutes.max(1) as i64;
+
+    // Départs : trajets du jour à venir dans l'heure.
+    let plan = planning::day_plan(data, today, None, mode, &planning::offline_travel);
+    for item in &plan.items {
+        if let PlanItem::Travel {
+            to,
+            leave_at,
+            minutes: Some(m),
+            late_by,
+            ..
+        } = item
+        {
+            let leave = today.and_time(*leave_at);
+            let until = (leave - now).num_minutes();
+            if (-5..=60).contains(&until) {
+                out.push(Alert {
+                    id: format!("departure:{}:{}", today, hm(*leave_at)),
+                    kind: AlertKind::Departure,
+                    at: leave,
+                    params: vec![
+                        ("time".into(), hm(*leave_at)),
+                        ("to".into(), to.clone()),
+                        ("minutes".into(), m.to_string()),
+                        ("late".into(), late_by.to_string()),
+                    ],
+                    urgent: until <= lead,
+                    target: None,
+                });
+            }
+        }
+    }
+
+    // Tâches.
+    for t in data.tasks.iter().filter(|t| !t.done) {
+        if let Some(due) = t.due {
+            let kind = if due < now {
+                Some(AlertKind::TaskOverdue)
+            } else if due - now <= Duration::hours(24) {
+                Some(AlertKind::TaskDue)
+            } else {
+                None
+            };
+            if let Some(kind) = kind {
+                out.push(Alert {
+                    id: format!("task:{}:{}", t.id, kind.id()),
+                    kind,
+                    at: due,
+                    params: vec![
+                        ("title".into(), t.title.clone()),
+                        ("time".into(), due.format("%d/%m %H:%M").to_string()),
+                    ],
+                    urgent: kind == AlertKind::TaskDue && due - now <= Duration::minutes(lead),
+                    target: Some(t.id.clone()),
+                });
+            }
+        }
+    }
+
+    // Événements proches.
+    for e in &data.events {
+        let until = e.start - now;
+        if until > Duration::zero() && until <= Duration::hours(36) {
+            let outing =
+                matches!(e.kind, EventKind::Outing) && e.start.date() == today + Duration::days(1);
+            out.push(Alert {
+                id: format!("event:{}:{}", e.id, if outing { "eve" } else { "soon" }),
+                kind: if outing {
+                    AlertKind::OutingTomorrow
+                } else {
+                    AlertKind::EventSoon
+                },
+                at: e.start,
+                params: vec![
+                    ("title".into(), e.title.clone()),
+                    ("time".into(), e.start.format("%d/%m %H:%M").to_string()),
+                    (
+                        "place".into(),
+                        if e.place.label.is_empty() {
+                            e.place.address.clone()
+                        } else {
+                            e.place.label.clone()
+                        },
+                    ),
+                ],
+                urgent: until <= Duration::minutes(lead.max(30)),
+                target: Some(e.id.clone()),
+            });
+        }
+    }
+
+    // Points à encoder (évaluation passée depuis 2 jours, encodage incomplet).
+    for ev in &data.evaluations {
+        if ev.date + Duration::days(2) <= today && ev.date + Duration::days(30) >= today {
+            let total = data.students_of(&ev.class_id).len();
+            let done = data
+                .grades
+                .iter()
+                .filter(|g| g.evaluation_id == ev.id)
+                .count();
+            if total > 0 && done < total {
+                out.push(Alert {
+                    id: format!("grades:{}", ev.id),
+                    kind: AlertKind::GradesMissing,
+                    at: ev.date.and_hms_opt(8, 0, 0).expect("heure"),
+                    params: vec![
+                        ("title".into(), ev.title.clone()),
+                        (
+                            "class".into(),
+                            data.class(&ev.class_id)
+                                .map(|c| c.name.clone())
+                                .unwrap_or_default(),
+                        ),
+                        ("missing".into(), (total - done).to_string()),
+                    ],
+                    urgent: false,
+                    target: Some(ev.id.clone()),
+                });
+            }
+        }
+    }
+
+    // Suites à donner aux contacts parents (14 derniers jours).
+    for c in data
+        .contacts
+        .iter()
+        .filter(|c| !c.follow_up.trim().is_empty() && now - c.at <= Duration::days(14))
+    {
+        let name = data
+            .student(&c.student_id)
+            .map(|s| format!("{} {}", s.first_name, s.last_name))
+            .unwrap_or_default();
+        out.push(Alert {
+            id: format!("follow:{}", c.id),
+            kind: AlertKind::FollowUp,
+            at: c.at,
+            params: vec![
+                ("name".into(), name),
+                ("follow_up".into(), c.follow_up.clone()),
+            ],
+            urgent: false,
+            target: Some(c.student_id.clone()),
+        });
+    }
+
+    out.retain(|a| !data.dismissed_alerts.contains(&a.id));
+    out.sort_by_key(|a| (a.kind, a.at));
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::demo::demo_data;
+    use crate::i18n::Lang;
+    use chrono::NaiveDate;
+
+    fn at(y: i32, m: u32, d: u32, h: u32, min: u32) -> NaiveDateTime {
+        NaiveDate::from_ymd_opt(y, m, d)
+            .unwrap()
+            .and_hms_opt(h, min, 0)
+            .unwrap()
+    }
+
+    #[test]
+    fn demo_alerts() {
+        let mut d = demo_data(Lang::Fr);
+        // Jeudi 26/11 à 12h00 : départ vers Gembloux vers 12h25 (cours à 13h00).
+        let alerts = compute(&d, at(2026, 11, 26, 12, 0), TravelMode::Car);
+        let dep = alerts
+            .iter()
+            .find(|a| a.kind == AlertKind::Departure)
+            .expect("départ");
+        assert!(!dep.urgent);
+        let urgent = compute(&d, at(2026, 11, 26, 12, 15), TravelMode::Car);
+        assert!(urgent
+            .iter()
+            .any(|a| a.kind == AlertKind::Departure && a.urgent));
+        // La veille de la sortie à la Citadelle (4/12).
+        let eve = compute(&d, at(2026, 12, 3, 18, 0), TravelMode::Car);
+        assert!(eve.iter().any(|a| a.kind == AlertKind::OutingTomorrow));
+        // Tâche en retard, puis masquée.
+        d.tasks.push(Task {
+            id: "t".into(),
+            title: "Corriger les interros".into(),
+            due: Some(at(2026, 11, 25, 18, 0)),
+            done: false,
+            class_id: None,
+            created: at(2026, 11, 20, 8, 0),
+        });
+        let a = compute(&d, at(2026, 11, 26, 9, 0), TravelMode::Car);
+        let overdue = a.iter().find(|x| x.kind == AlertKind::TaskOverdue).unwrap();
+        for lang in Lang::ALL {
+            assert!(!overdue.title(lang).starts_with("alert."));
+            assert!(!overdue.body(lang).contains('{'));
+        }
+        d.dismissed_alerts.push(overdue.id.clone());
+        assert!(!compute(&d, at(2026, 11, 26, 9, 0), TravelMode::Car)
+            .iter()
+            .any(|x| x.kind == AlertKind::TaskOverdue));
+    }
+
+    #[test]
+    fn missing_grades() {
+        let mut d = demo_data(Lang::Fr);
+        let e = d.evaluations[0].clone();
+        let first = d.students_of(&e.class_id)[0].id.clone();
+        d.grades
+            .retain(|g| g.evaluation_id != e.id || g.student_id != first);
+        let a = compute(
+            &d,
+            e.date.and_hms_opt(10, 0, 0).unwrap() + Duration::days(3),
+            TravelMode::Car,
+        );
+        assert!(a
+            .iter()
+            .any(|x| x.kind == AlertKind::GradesMissing
+                && x.target.as_deref() == Some(e.id.as_str())));
+    }
+}

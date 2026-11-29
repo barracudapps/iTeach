@@ -260,6 +260,9 @@ pub struct Settings {
     pub roster: Vec<(String, String)>,
     /// Élèves bénéficiant d'un temps majoré (aménagements raisonnables) : ×1,5.
     pub extended_time: Vec<String>,
+    /// Profils d'apprentissage des élèves de la liste (présentation adaptée sur leur appareil).
+    #[allow(clippy::type_complexity)]
+    pub needs: Vec<(String, Vec<crate::learning::LearningNeed>)>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -725,6 +728,10 @@ impl Session {
             "rank": if self.settings.show_leaderboard { rank } else { None },
             "players": self.participants.len(),
             "files": self.files.iter().map(|f| serde_json::json!({ "id": f.id, "name": f.name })).collect::<Vec<_>>(),
+            "adapt": p.student_id.as_ref()
+                .and_then(|id| self.settings.needs.iter().find(|(s, _)| s == id))
+                .map(|(_, n)| crate::learning::Adaptation::for_needs(n).css_classes())
+                .unwrap_or_default(),
         }))
     }
 
@@ -831,6 +838,7 @@ mod tests {
                 ("s2".into(), "Emma PEETERS".into()),
             ],
             extended_time: vec!["s2".into()],
+            needs: vec![("s1".into(), vec![crate::learning::LearningNeed::Dyslexia])],
         };
         Session::new(settings, q, 7)
     }
@@ -880,6 +888,11 @@ mod tests {
         assert_eq!(s.answer(&t2, 0, "4", 10), Ok(Some(true)));
         assert_eq!(s.answer(&t2, 1, "Namur", 20), Ok(Some(false)));
         assert_eq!(s.student_view(&t2, 30).unwrap()["index"], 2);
+        assert!(s.student_view(&t2, 30).unwrap()["adapt"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|c| c == "a-dys"));
         assert_eq!(s.roster_results(), vec![("s1".into(), 1.0, 3.0)]);
         s.locked = true;
         assert_eq!(s.join(&key, "s2"), Err(LiveError::Locked));

@@ -21,15 +21,22 @@
 //! | `reports`    | Commentaires de bulletin, conseil de classe, remplacement   |
 //! | `share`      | Horaires par lien/SMS, paquets de collaboration             |
 //! | `tools`      | Tirage au sort, groupes (hétérogènes, homogènes, aléatoires)|
+//! | `calendar`   | Export / import iCalendar (.ics)                            |
+//! | `holidays`   | Congés scolaires officiels des 3 Communautés                |
+//! | `learning`   | Profils d'apprentissage et présentation adaptée            |
+//! | `reminders`  | Tâches, rappels et alertes (départs, événements, encodage)  |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod advice;
+pub mod calendar;
 pub mod catalog;
 pub mod crypto;
 pub mod demo;
 pub mod export;
 pub mod generator;
+pub mod holidays;
 pub mod i18n;
+pub mod learning;
 pub mod live;
 #[cfg(feature = "live")]
 pub mod live_server;
@@ -37,6 +44,7 @@ pub mod model;
 #[cfg(feature = "online")]
 pub mod online;
 pub mod planning;
+pub mod reminders;
 pub mod reports;
 pub mod rng;
 pub mod share;

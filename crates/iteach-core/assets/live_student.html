@@ -36,6 +36,15 @@ button:disabled { opacity:.6; }
 a.file { display:block; padding:10px 0; color:var(--accent); }
 label.inline { display:flex; gap:8px; align-items:center; margin-top:8px; font-size:14px; }
 label.inline input { width:auto; }
+/* Présentation adaptée au profil de l'élève (mêmes questions). */
+body.a-dys { font-family: "OpenDyslexic", "Atkinson Hyperlegible", Verdana, sans-serif; letter-spacing: .04em; word-spacing: .12em; line-height: 1.8; }
+body.a-lg { font-size: 20px; } body.a-xl { font-size: 24px; }
+body.a-lg .prompt { font-size: 24px; } body.a-xl .prompt { font-size: 30px; }
+body.a-contrast { --bg:#000; --card:#000; --text:#fff; --muted:#e5e5e5; --border:#fff; --accent:#ffd400; }
+body.a-contrast button { color:#000; }
+body.a-cb { --good:#0b57d0; --bad:#e8710a; }
+body.a-cb .ok::before { content:"✓ "; } body.a-cb .ko::before { content:"✗ "; }
+body.a-calm .stripe { display:none; } body.a-calm * { animation:none !important; transition:none !important; }
 </style>
 </head>
 <body>
@@ -143,7 +152,12 @@ function viewExtras() {
   return out;
 }
 
+function applyAdapt() {
+  const want = (state && state.adapt) || [];
+  ["a-dys","a-lg","a-xl","a-contrast","a-cb","a-calm"].forEach((c) => document.body.classList.toggle(c, want.includes(c)));
+}
 function render(force) {
+  applyAdapt();
   $("title").textContent = (state && state.title) || (lobby && lobby.title) || "iTeach Live";
   let html;
   if (!key) html = viewKey();
