@@ -830,6 +830,84 @@ pub fn demo_data(lang: Lang) -> Data {
         }
     }
 
+    // Grille critériée (démarche scientifique) sur l'évaluation de sciences
+    // de novembre en 3e, avec les niveaux choisis pour chaque élève.
+    if let Some(eval_id) = data
+        .evaluations
+        .iter()
+        .find(|e| e.class_id == s3.id && e.subject == "sciences" && e.date == d(2026, 11, 10))
+        .map(|e| e.id.clone())
+    {
+        if let Some(mut rubric) = crate::rubric::template("science", lang) {
+            let rid = rubric.id.clone();
+            let n = rubric.criteria.len();
+            rubric.evaluation_ids.push(eval_id.clone());
+            data.rubrics.push(rubric);
+            let pupils: Vec<String> = data
+                .students_of(&s3.id)
+                .iter()
+                .map(|s| s.id.clone())
+                .collect();
+            for (i, sid) in pupils.iter().enumerate() {
+                let choices = (0..n).map(|c| Some((i + c * 2 + 1) % 4)).collect();
+                crate::rubric::record(&mut data, &rid, &eval_id, sid, choices);
+            }
+        }
+    }
+
+    // PIA de l'élève dyslexique de P5 (préremplie d'après ses besoins).
+    if let Some(sid) = data
+        .students_of(&p5.id)
+        .iter()
+        .find(|s| s.needs.contains(&crate::learning::LearningNeed::Dyslexia))
+        .map(|s| s.id.clone())
+    {
+        if let Some(pid) = crate::pia::create_for(&mut data, &sid, d(2026, 9, 25), lang) {
+            if let Some(pia) = data.pias.iter_mut().find(|p| p.id == pid) {
+                pia.review = Some(d(2026, 12, 3));
+                pia.strengths = pick(
+                    lang,
+                    "Très bonne compréhension orale, participe volontiers.",
+                    "Zeer goed mondeling begrip, neemt graag deel.",
+                    "Sehr gutes Hörverständnis, beteiligt sich gern.",
+                    "Very good listening comprehension, keen to take part.",
+                );
+                crate::pia::add_goal(
+                    pia,
+                    &pick(
+                        lang,
+                        "Lire un texte de 150 mots en moins de 3 minutes",
+                        "Een tekst van 150 woorden in minder dan 3 minuten lezen",
+                        "Einen Text mit 150 Wörtern in unter 3 Minuten lesen",
+                        "Read a 150-word text in under 3 minutes",
+                    ),
+                    Some(d(2027, 1, 29)),
+                );
+                crate::pia::add_goal(
+                    pia,
+                    &pick(
+                        lang,
+                        "Utiliser seul·e la fiche-outil des homophones",
+                        "Zelfstandig de hulpkaart voor homofonen gebruiken",
+                        "Die Hilfskarte für Homophone selbstständig nutzen",
+                        "Use the homophones tool card independently",
+                    ),
+                    Some(d(2026, 12, 18)),
+                );
+                if let Some(g) = pia.goals.get_mut(1) {
+                    g.status = crate::pia::GoalStatus::InProgress;
+                }
+                pia.partners = pick(
+                    lang,
+                    "CPMS (Mme Leroy), logopède (mercredi)",
+                    "CLB (mevr. Leroy), logopedist (woensdag)",
+                    "Kaleido (Frau Leroy), Logopädin (Mittwoch)",
+                    "CPMS (Mrs Leroy), speech therapist (Wednesday)",
+                );
+            }
+        }
+    }
+
     data.profile.direction_mode = true;
     data.profile.community = crate::holidays::for_lang(lang);
     data.direction = crate::timetable::demo_direction();
