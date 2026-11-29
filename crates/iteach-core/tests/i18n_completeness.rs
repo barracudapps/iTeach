@@ -3,7 +3,12 @@
 
 use iteach_core::generator::{Difficulty, ExerciseKind, SheetKind};
 use iteach_core::i18n::{keys, Lang};
-use iteach_core::model::{DocKind, EvalKind, EventKind, QuestionKind, TravelMode, WidgetKind};
+use iteach_core::live::LiveKind;
+use iteach_core::model::{
+    ContactChannel, DocKind, EvalKind, EventKind, QuestionKind, TravelMode, WidgetKind,
+};
+use iteach_core::timetable::{ActivityKind, ConflictKind, Qualification};
+use iteach_core::tools::GroupMode;
 use std::collections::BTreeSet;
 use std::path::Path;
 
@@ -62,6 +67,26 @@ fn enum_keys_exist() {
     wanted.extend(ExerciseKind::ALL.iter().map(|k| k.key()));
     wanted.extend(ExerciseKind::ALL.iter().map(|k| k.instruction_key()));
     wanted.extend((1..=7).map(|d| format!("weekday.{d}")));
+    wanted.extend(ContactChannel::ALL.iter().map(|k| k.key()));
+    wanted.extend(LiveKind::ALL.iter().map(|k| k.key()));
+    wanted.extend(ActivityKind::ALL.iter().map(|k| k.key()));
+    wanted.extend(Qualification::ALL.iter().map(|k| k.key()));
+    wanted.extend(GroupMode::ALL.iter().map(|k| k.key()));
+    wanted.extend(
+        [
+            ConflictKind::NoTeacher,
+            ConflictKind::ClassClash,
+            ConflictKind::TeacherClash,
+            ConflictKind::Travel,
+            ConflictKind::Unavailable,
+            ConflictKind::Room,
+            ConflictKind::Overload,
+            ConflictKind::NoSlot,
+        ]
+        .iter()
+        .map(|k| k.key()),
+    );
+    wanted.push("live.anonymous_name".into());
     for nav in [
         "dashboard",
         "classes",

@@ -3,6 +3,8 @@
 name = "iTeach"
 
 [nav]
+live = "In class"
+direction = "Management"
 dashboard = "Dashboard"
 classes = "Classes"
 grades = "Marks"
