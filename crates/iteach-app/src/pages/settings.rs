@@ -121,6 +121,7 @@ pub fn Settings() -> Element {
                 onchange: move |(s, c): (Vec<String>, Vec<CustomSubject>)| app.mutate(|d| { d.profile.subjects = s; d.profile.custom_subjects = c; }),
             }
         }
+        crate::pages::security::PreferencesCard {}
         crate::pages::security::SecurityCard {}
         Card { title: app.t("settings.data"),
             p { class: "muted small", {app.ta("settings.data_location", &[("path", dir.display().to_string())])} }

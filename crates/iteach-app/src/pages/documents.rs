@@ -20,6 +20,7 @@ pub fn Documents() -> Element {
     let mut new_subject = use_signal(String::new);
     let mut new_class = use_signal(String::new);
     let mut new_tags = use_signal(String::new);
+    let mut new_needs = use_signal(Vec::<iteach_core::learning::LearningNeed>::new);
     let mut sharing = use_signal(|| None::<String>);
     let mut share_with = use_signal(String::new);
 
@@ -92,6 +93,7 @@ pub fn Documents() -> Element {
                             .collect(),
                         created: crate::platform::now(),
                         shares: vec![],
+                        adapted_for: new_needs(),
                     };
                     app.mutate(|d| d.documents.push(doc));
                     added += 1;
@@ -124,6 +126,10 @@ pub fn Documents() -> Element {
                     span { {app.t("documents.tags")} }
                     input { value: "{new_tags}", placeholder: app.t("documents.tags_placeholder"), oninput: move |e| new_tags.set(e.value()) }
                 }
+            }
+            div { class: "field",
+                span { {app.t("learning.adapted_for")} }
+                crate::pages::learning::NeedChips { selected: new_needs(), onchange: move |v| new_needs.set(v) }
             }
             label { class: "dropzone",
                 Icon { name: "upload" }
@@ -164,6 +170,9 @@ pub fn Documents() -> Element {
                                 {doc.created.format("%d/%m/%Y").to_string()}
                                 if let Some(s) = &doc.subject { " · " {data.subject_name(s, lang)} }
                                 if !classes_txt.is_empty() { " · " {classes_txt.join(", ")} }
+                            }
+                            if !doc.adapted_for.is_empty() {
+                                small { class: "muted", {format!("{} : {}", app.t("learning.adapted_for"), doc.adapted_for.iter().map(|n| app.t(&n.key())).collect::<Vec<_>>().join(", "))} }
                             }
                             if !doc.tags.is_empty() {
                                 div { class: "chips", for t in doc.tags.iter() { span { key: "{t}", class: "chip small", "#{t}" } } }

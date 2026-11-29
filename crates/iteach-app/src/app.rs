@@ -13,7 +13,8 @@ use iteach_core::storage::Store;
 const CSS: &str = concat!(
     include_str!("../assets/style.css"),
     include_str!("../assets/live.css"),
-    include_str!("../assets/direction.css")
+    include_str!("../assets/direction.css"),
+    include_str!("../assets/agenda.css")
 );
 
 fn initial_data(store: &Store) -> (Data, Option<String>, bool) {
@@ -32,6 +33,10 @@ fn initial_data(store: &Store) -> (Data, Option<String>, bool) {
             let _ = store.save(&data);
         }
     }
+    // `ITEACH_THEME=light|dark|auto` (captures d'écran).
+    if let Ok(t) = std::env::var("ITEACH_THEME") {
+        data.profile.theme = iteach_core::model::Theme::from_id(&t);
+    }
     (data, error, false)
 }
 
@@ -45,6 +50,13 @@ pub fn Root() -> Element {
     let update = use_signal(|| None);
     let locked = use_signal(|| loaded.2);
     let pending_import = use_signal(|| None);
+    let tick = use_signal(|| 0u64);
+    let tour = use_signal(|| {
+        (loaded.0.profile.onboarded
+            && !loaded.0.profile.tutorial_done
+            && std::env::var("ITEACH_DEMO").is_err())
+        .then_some(0)
+    });
     let app = use_context_provider(|| AppState {
         data,
         page,
@@ -53,7 +65,10 @@ pub fn Root() -> Element {
         update,
         locked,
         pending_import,
+        tick,
+        tour,
     });
+    pages::notifications::use_reminder_loop(app);
 
     use_hook(move || {
         if let Some(e) = loaded.1.clone() {
@@ -102,7 +117,7 @@ pub fn Root() -> Element {
 
     rsx! {
         style { {CSS} }
-        div { class: "app", lang: lang.code(),
+        div { class: "app", lang: lang.code(), "data-theme": app.data.read().profile.theme.id(),
             div { class: "flag-stripe" }
             if locked() {
                 LockScreen {}
@@ -112,6 +127,7 @@ pub fn Root() -> Element {
                 div { class: "shell",
                     Nav {}
                     main { class: "content",
+                        div { class: "topbar", pages::notifications::NotificationBell {} }
                         UpdateBanner {}
                         {
                             match page() {
@@ -124,6 +140,7 @@ pub fn Root() -> Element {
                                 Page::Generator => rsx! { pages::generator::Generator {} },
                                 Page::Planning => rsx! { pages::planning::Planning {} },
                                 Page::InClass => rsx! { pages::live::InClass {} },
+                                Page::Agenda => rsx! { pages::agenda::Agenda {} },
                                 Page::Direction => rsx! { pages::direction::Direction {} },
                                 Page::Settings => rsx! { pages::settings::Settings {} },
                             }
@@ -131,6 +148,7 @@ pub fn Root() -> Element {
                     }
                 }
                 ImportDialog {}
+                pages::tutorial::Tour {}
             }
             ToastView {}
         }
@@ -244,14 +262,16 @@ fn ImportDialog() -> Element {
 fn Nav() -> Element {
     let app = use_app_state();
     let current = (app.page)().nav_root();
+    let focus = pages::tutorial::focus_key(&app);
     let mut items: Vec<(&str, &str, Page)> = vec![
         ("dashboard", "home", Page::Dashboard),
         ("classes", "users", Page::Classes),
         ("grades", "edit", Page::Grades(None)),
         ("live", "zap", Page::InClass),
+        ("agenda", "calendar", Page::Agenda),
         ("documents", "folder", Page::Documents),
         ("generator", "sparkles", Page::Generator),
-        ("planning", "calendar", Page::Planning),
+        ("planning", "car", Page::Planning),
     ];
     if app.data.read().profile.direction_mode {
         items.push(("direction", "grid", Page::Direction));
@@ -266,11 +286,12 @@ fn Nav() -> Element {
                     strong { "iTeach" }
                     small { "{name}" }
                 }
+                button { class: "btn ghost small help-btn", title: app.t("tour.replay"), onclick: move |_| pages::tutorial::start(&app), Icon { name: "help" } }
             }
             for (key, icon, page) in items {
                 button {
                     key: "{key}",
-                    class: if current == key { "nav-item active" } else { "nav-item" },
+                    class: format!("nav-item{}{}", if current == key { " active" } else { "" }, if focus == Some(key) { " tour-focus" } else { "" }),
                     title: app.t(&format!("nav.{key}")),
                     onclick: move |_| app.go(page.clone()),
                     Icon { name: icon }

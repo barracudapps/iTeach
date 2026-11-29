@@ -38,6 +38,7 @@ pub fn StudentExtras(id: String) -> Element {
     let name2 = name.clone();
 
     rsx! {
+        crate::pages::learning::StudentLearning { id: id.clone() }
         div { class: "two-cols",
             Card { title: app.t("extra.comment_title"),
                 p { class: "muted small", {app.t("extra.comment_help")} }

@@ -94,6 +94,7 @@ pub fn Generator() -> Element {
                     tags: vec![app.t("generator.tag")],
                     created: crate::platform::now(),
                     shares: vec![],
+                    adapted_for: vec![],
                 };
                 app.mutate(|d| d.documents.push(doc));
                 app.notify(app.t("generator.saved"));
@@ -219,6 +220,7 @@ pub fn Generator() -> Element {
                         {app.t("generator.copy_text")}
                     }
                 }
+                crate::pages::learning::DifferentiateCard { spec: spec(), class_id: class_id(), answers: answers() }
                 QuestionBank {}
             }
             div { class: "gen-preview",

@@ -354,10 +354,18 @@ fn Setup(cfg: Cfg, server: Signal<Option<Srv>>, snap: Signal<Option<Snap>>) -> E
         } else {
             vec![]
         };
+        // Temps majoré : aménagements notés ou besoin spécifique qui le justifie.
         let extended_time: Vec<String> = students
             .iter()
-            .filter(|s| !s.accommodations.trim().is_empty())
+            .filter(|s| {
+                !s.accommodations.trim().is_empty() || s.needs.iter().any(|n| n.extended_time())
+            })
             .map(|s| s.id.clone())
+            .collect();
+        let needs: Vec<(String, Vec<iteach_core::learning::LearningNeed>)> = students
+            .iter()
+            .filter(|s| !s.needs.is_empty())
+            .map(|s| (s.id.clone(), s.needs.clone()))
             .collect();
         let shared: Vec<SharedFile> = data
             .documents
@@ -387,6 +395,7 @@ fn Setup(cfg: Cfg, server: Signal<Option<Srv>>, snap: Signal<Option<Snap>>) -> E
             lang,
             roster,
             extended_time,
+            needs,
         };
         let mut session = Session::new(settings, qs, Rng::time_seed());
         session.files = shared;

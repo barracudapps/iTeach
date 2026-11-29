@@ -1,5 +1,6 @@
 //! Pages de l'application.
 
+pub mod agenda;
 pub mod classes;
 pub mod collab;
 pub mod dashboard;
@@ -7,7 +8,9 @@ pub mod direction;
 pub mod documents;
 pub mod generator;
 pub mod grades;
+pub mod learning;
 pub mod live;
+pub mod notifications;
 pub mod onboarding;
 pub mod planning;
 pub mod planning_extra;
@@ -15,3 +18,4 @@ pub mod security;
 pub mod settings;
 pub mod student;
 pub mod student_extra;
+pub mod tutorial;

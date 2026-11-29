@@ -17,6 +17,7 @@ pub enum Page {
     Documents,
     Generator,
     Planning,
+    Agenda,
     InClass,
     Direction,
     Settings,
@@ -47,6 +48,7 @@ impl Page {
             "generator" => Page::Generator,
             "planning" => Page::Planning,
             "live" => Page::InClass,
+            "agenda" => Page::Agenda,
             "direction" => Page::Direction,
             "settings" => Page::Settings,
             _ => Page::Dashboard,
@@ -63,6 +65,7 @@ impl Page {
             Page::Generator => "generator",
             Page::Planning => "planning",
             Page::InClass => "live",
+            Page::Agenda => "agenda",
             Page::Direction => "direction",
             Page::Settings => "settings",
         }
@@ -88,6 +91,10 @@ pub struct AppState {
     pub locked: Signal<bool>,
     /// Horaire reçu par lien (iteach://…), en attente de confirmation.
     pub pending_import: Signal<Option<iteach_core::share::SharedSchedule>>,
+    /// Horloge de l'application (incrémentée toutes les 30 s : rappels).
+    pub tick: Signal<u64>,
+    /// Étape de la visite guidée en cours (None = pas de visite).
+    pub tour: Signal<Option<usize>>,
 }
 
 impl AppState {

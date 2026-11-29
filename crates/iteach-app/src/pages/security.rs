@@ -137,3 +137,45 @@ pub fn SecurityCard() -> Element {
         }
     }
 }
+
+/// Préférences : thème, Communauté (congés), notifications, visite guidée.
+#[component]
+pub fn PreferencesCard() -> Element {
+    use iteach_core::holidays::Community;
+    use iteach_core::model::Theme;
+    let app = use_app();
+    let p = app.data.read().profile.clone();
+    rsx! {
+        Card { title: app.t("prefs.title"),
+            div { class: "field",
+                span { {app.t("prefs.theme")} }
+                div { class: "chips",
+                    for t in Theme::ALL {
+                        button { key: "{t.id()}", class: if p.theme == t { "chip on" } else { "chip" }, onclick: move |_| app.mutate(|d| d.profile.theme = t),
+                            Icon { name: match t { Theme::Light => "sun", Theme::Dark => "lock", Theme::Auto => "refresh" } } " " {app.t(&t.key())}
+                        }
+                    }
+                }
+            }
+            div { class: "field",
+                span { {app.t("prefs.community")} }
+                div { class: "chips",
+                    for c in Community::ALL {
+                        button { key: "{c.id()}", class: if p.community == c { "chip on" } else { "chip" }, onclick: move |_| app.mutate(|d| d.profile.community = c), {app.t(&c.key())} }
+                    }
+                }
+            }
+            label { class: "inline",
+                input { r#type: "checkbox", checked: p.notifications, onchange: move |_| app.mutate(|d| d.profile.notifications = !d.profile.notifications) }
+                {app.t("prefs.notifications")}
+            }
+            label { class: "field",
+                span { {app.ta("prefs.reminder", &[("minutes", p.reminder_minutes.to_string())])} }
+                input { r#type: "range", min: "5", max: "60", step: "5", value: "{p.reminder_minutes}",
+                    oninput: move |e| if let Ok(v) = e.value().parse::<u32>() { app.mutate(|d| d.profile.reminder_minutes = v) } }
+            }
+            p { class: "muted small", {app.t("prefs.notifications_help")} }
+            button { class: "btn", onclick: move |_| crate::pages::tutorial::start(&app), Icon { name: "help" } {app.t("tour.replay")} }
+        }
+    }
+}

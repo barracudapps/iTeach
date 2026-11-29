@@ -270,6 +270,7 @@ pub fn ClassDetail(id: String) -> Element {
                 first_name: f,
                 notes: String::new(),
                 accommodations: String::new(),
+                needs: vec![],
             })
         });
         new_last.set(String::new());
@@ -287,6 +288,7 @@ pub fn ClassDetail(id: String) -> Element {
                     first_name: f,
                     notes: String::new(),
                     accommodations: String::new(),
+                    needs: vec![],
                 });
             }
         });

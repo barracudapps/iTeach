@@ -124,3 +124,22 @@ pub fn today() -> chrono::NaiveDate {
 pub fn now() -> chrono::NaiveDateTime {
     today().and_time(chrono::Local::now().time())
 }
+
+/// Notification système (ordinateur). Sur mobile, l'alerte reste dans l'application.
+pub fn system_notify(title: &str, body: &str) {
+    #[cfg(feature = "desktop")]
+    {
+        let (title, body) = (title.to_string(), body.to_string());
+        std::thread::spawn(move || {
+            let _ = notify_rust::Notification::new()
+                .appname("iTeach")
+                .summary(&title)
+                .body(&body)
+                .show();
+        });
+    }
+    #[cfg(not(feature = "desktop"))]
+    {
+        let _ = (title, body);
+    }
+}
