@@ -330,7 +330,8 @@ mod tests {
     #[test]
     fn demo_alerts() {
         let mut d = demo_data(Lang::Fr);
-        // Jeudi 26/11 à 12h00 : départ vers Gembloux vers 12h25 (cours à 13h00).
+        d.pias.clear(); // la démo contient déjà un PIA
+                        // Jeudi 26/11 à 12h00 : départ vers Gembloux vers 12h25 (cours à 13h00).
         let alerts = compute(&d, at(2026, 11, 26, 12, 0), TravelMode::Car);
         let dep = alerts
             .iter()
@@ -369,6 +370,7 @@ mod tests {
     fn attendance_alerts() {
         use crate::attendance::{set_mark, Half, Mark};
         let mut d = demo_data(Lang::Fr);
+        d.pias.clear(); // la démo contient déjà un PIA
         d.attendance.clear();
         let sid = d.students[0].id.clone();
         for day in 1..=9 {
@@ -394,6 +396,7 @@ mod tests {
     #[test]
     fn pia_review_alert() {
         let mut d = demo_data(Lang::Fr);
+        d.pias.clear(); // la démo contient déjà un PIA
         let sid = d.students[0].id.clone();
         crate::pia::create_for(
             &mut d,
@@ -425,6 +428,7 @@ mod tests {
     #[test]
     fn missing_grades() {
         let mut d = demo_data(Lang::Fr);
+        d.pias.clear(); // la démo contient déjà un PIA
         let e = d.evaluations[0].clone();
         let first = d.students_of(&e.class_id)[0].id.clone();
         d.grades

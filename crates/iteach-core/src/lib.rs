@@ -33,12 +33,14 @@
 //! | `progression`| Planification annuelle sur les cours disponibles           |
 //! | `pia`        | Plan individuel d'apprentissage, aménagements raisonnables  |
 //! | `messages`   | Modèles de messages aux familles                            |
+//! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod adapt;
 pub mod advice;
 pub mod attendance;
+pub mod bulletin;
 pub mod calendar;
 pub mod catalog;
 pub mod crypto;

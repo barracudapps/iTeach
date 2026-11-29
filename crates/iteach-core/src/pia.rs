@@ -353,6 +353,7 @@ mod tests {
     #[test]
     fn create_and_progress() {
         let mut data = demo_data(Lang::Fr);
+        data.pias.clear(); // la démo contient déjà un PIA
         let sid = data.students[0].id.clone();
         data.students[0].needs = vec![LearningNeed::Dyslexia, LearningNeed::Adhd];
         assert!(pia_of(&data, &sid).is_none());
@@ -377,6 +378,7 @@ mod tests {
     #[test]
     fn reviews_and_html() {
         let mut data = demo_data(Lang::Fr);
+        data.pias.clear(); // la démo contient déjà un PIA
         let sid = data.students[0].id.clone();
         data.students[0].last_name = "<b>X</b>".into();
         let id = create_for(&mut data, &sid, d(10, 1), Lang::Fr).unwrap();

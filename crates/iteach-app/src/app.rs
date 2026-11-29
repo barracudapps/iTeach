@@ -23,6 +23,7 @@ const CSS: &str = concat!(
     include_str!("../assets/progression.css"),
     include_str!("../assets/pia.css"),
     include_str!("../assets/messages.css"),
+    include_str!("../assets/bulletin.css"),
     include_str!("../assets/animations.css")
 );
 
