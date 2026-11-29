@@ -2514,7 +2514,7 @@ dependencies = [
 
 [[package]]
 name = "iteach"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "dioxus",
@@ -2529,7 +2529,7 @@ dependencies = [
 
 [[package]]
 name = "iteach-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argon2",
  "chacha20poly1305",
