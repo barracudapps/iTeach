@@ -13,6 +13,9 @@ fn fmt(d: Option<NaiveDate>) -> String {
         .unwrap_or_default()
 }
 
+/// Valeur du sélecteur pour « toutes matières » (séquences sans matière).
+const NO_SUBJECT: &str = "-";
+
 #[component]
 pub fn Progression() -> Element {
     let app = use_app();
@@ -62,15 +65,21 @@ pub fn Progression() -> Element {
         .iter()
         .map(|s| (s.clone(), data.subject_name(s, lang)))
         .collect();
-    let subject: Option<String> = Some(sel_subject())
-        .filter(|s| !s.is_empty() && subjects.contains(s))
-        .or_else(|| {
-            if sel_subject().is_empty() {
+    // Sans choix explicite : la matière de la première séquence existante
+    // (sinon la liste paraîtrait vide alors qu'une progression existe).
+    let subject: Option<String> = match sel_subject().as_str() {
+        "" => {
+            let mine = data.progression.iter().filter(|s| s.class_id == class_id);
+            if mine.clone().any(|s| s.subject.is_none()) {
                 None
             } else {
-                subjects.first().cloned()
+                mine.min_by_key(|s| s.order).and_then(|s| s.subject.clone())
             }
-        });
+        }
+        NO_SUBJECT => None,
+        s if subjects.iter().any(|x| x == s) => Some(s.to_string()),
+        _ => subjects.first().cloned(),
+    };
     let sub = subject.as_deref();
 
     let (year_first, year_last) = core::year_bounds(&data, today);
@@ -111,7 +120,10 @@ pub fn Progression() -> Element {
             if m > year_last {
                 break;
             }
-            v.push((format!("{:02}", m.month()), pct(m.max(year_first))));
+            v.push((
+                app.t(&format!("agenda.month_{}", m.month())),
+                pct(m.max(year_first)),
+            ));
             d = m.checked_add_months(chrono::Months::new(1));
         }
         v
@@ -176,16 +188,17 @@ pub fn Progression() -> Element {
             }
         }
 
-        div { class: "row",
+        div { class: "row prog-filters",
             Select {
                 value: class_id.clone(),
                 options: class_opts.clone(),
                 onchange: move |v| { sel_class.set(v); sel_subject.set(String::new()); },
             }
             Select {
-                value: subject.clone().unwrap_or_default(),
-                placeholder: app.t("progression.all_subjects"),
-                options: subject_opts,
+                value: subject.clone().unwrap_or_else(|| NO_SUBJECT.to_string()),
+                options: std::iter::once((NO_SUBJECT.to_string(), app.t("progression.all_subjects")))
+                    .chain(subject_opts)
+                    .collect::<Vec<_>>(),
                 onchange: move |v| sel_subject.set(v),
             }
         }

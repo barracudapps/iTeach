@@ -777,9 +777,9 @@ pub fn demo_data(lang: Lang) -> Data {
 
     // Progression : planification annuelle de mathématiques en P5.
     {
-        let seqs: [(u32, [&str; 4]); 4] = [
+        let seqs: [(u32, [&str; 4]); 6] = [
             (
-                8,
+                24,
                 [
                     "Les nombres jusqu'à 1 000 000",
                     "Getallen tot 1 000 000",
@@ -787,15 +787,33 @@ pub fn demo_data(lang: Lang) -> Data {
                     "Numbers up to 1,000,000",
                 ],
             ),
-            (10, ["Les fractions", "Breuken", "Brüche", "Fractions"]),
-            (8, ["Les solides", "Ruimtefiguren", "Körper", "Solids"]),
+            (30, ["Les fractions", "Breuken", "Brüche", "Fractions"]),
+            (20, ["Les solides", "Ruimtefiguren", "Körper", "Solids"]),
             (
-                6,
+                25,
                 [
                     "Les grandeurs : longueurs et masses",
                     "Grootheden: lengte en massa",
                     "Größen: Längen und Massen",
                     "Measures: length and mass",
+                ],
+            ),
+            (
+                30,
+                [
+                    "Les nombres décimaux",
+                    "Kommagetallen",
+                    "Dezimalzahlen",
+                    "Decimal numbers",
+                ],
+            ),
+            (
+                25,
+                [
+                    "Proportionnalité et pourcentages",
+                    "Evenredigheid en procenten",
+                    "Proportionalität und Prozente",
+                    "Proportionality and percentages",
                 ],
             ),
         ];
@@ -807,7 +825,7 @@ pub fn demo_data(lang: Lang) -> Data {
                 *n,
             );
             q.order = i as u32;
-            q.done = i == 0;
+            q.done = i < 2;
             data.progression.push(q);
         }
     }

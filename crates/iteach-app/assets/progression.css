@@ -18,3 +18,5 @@
 .prog-bar { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 6px; }
 .prog-bar.done { background: var(--good); }
 .prog-bar.over { background: var(--bad); }
+
+.prog-filters { margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
