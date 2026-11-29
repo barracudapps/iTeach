@@ -3,6 +3,7 @@
 name = "iTeach"
 
 [nav]
+more = "Meer"
 agenda = "Agenda"
 live = "In de klas"
 direction = "Directie"
@@ -65,6 +66,10 @@ skip = "Overslaan"
 finish = "Klaar"
 
 [dashboard]
+qa_grades = "Punten ingeven"
+qa_quiz = "Quiz starten"
+qa_sheet = "Werkblad maken"
+qa_agenda = "Agenda bekijken"
 hello = "Dag {name}!"
 hello_anonymous = "Dag!"
 customize = "Aanpassen"
@@ -521,6 +526,12 @@ up_to_date = "Je gebruikt de nieuwste versie."
 check_failed = "Controle niet mogelijk"
 
 [toast]
+undo = "Ongedaan maken"
+undone = "Actie ongedaan gemaakt."
+class_deleted = "Klas verwijderd."
+student_deleted = "Leerling verwijderd."
+evaluation_deleted = "Evaluatie verwijderd."
+deleted = "Item verwijderd."
 saved = "Opgeslagen."
 save_error = "Gegevens konden niet worden opgeslagen"
 load_error = "Gegevens konden niet worden gelezen"

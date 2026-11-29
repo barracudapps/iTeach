@@ -1,0 +1,21 @@
+# Module « ux » — fr
+
+[palette]
+open_hint = "Rechercher un élève, une classe, un document…"
+title = "Recherche et commandes"
+placeholder = "Rechercher une classe, un élève, une évaluation, un document…"
+empty = "Aucun résultat pour « {q} »"
+g_pages = "Pages"
+g_actions = "Actions"
+g_classes = "Classes"
+g_students = "Élèves"
+g_evals = "Évaluations"
+g_docs = "Documents"
+act_new_eval = "Nouvelle évaluation"
+act_quiz = "Lancer un quiz"
+act_new_sheet = "Nouvelle fiche"
+act_export_agenda = "Exporter l'agenda"
+act_tour = "Revoir la visite guidée"
+hint_nav = "naviguer"
+hint_open = "ouvrir"
+hint_close = "fermer"

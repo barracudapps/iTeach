@@ -1,0 +1,11 @@
+# Module « adapt » — de
+[adapt_doc]
+footer = "Angepasst mit iTeach — ursprünglicher Inhalt unverändert"
+todo = "Was ich tun muss"
+step = "Schritt"
+tag = "angepasst"
+adapt = "Für die Profile anpassen"
+adapted = "{count} angepasste Fassung(en) erstellt und den betroffenen Schülern vorgeschlagen."
+none = "Keine Schüler mit Lernprofil für dieses Dokument."
+unsupported = "Automatische Anpassung möglich für Word (.docx), Text, Markdown und HTML (keine PDF)."
+auto_note = "Dokumente mit Klassenbezug: Angepasste Fassungen werden automatisch für die Profile der Klasse erstellt (Einstellungen › Vorlagen pro Profil)."

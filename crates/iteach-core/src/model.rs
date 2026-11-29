@@ -776,6 +776,15 @@ pub struct Data {
     /// Jours sans cours propres à l'établissement (journées pédagogiques, congés locaux…).
     #[serde(default)]
     pub days_off: Vec<crate::holidays::DayOff>,
+    /// Modèles d'adaptation personnalisés par profil d'apprentissage.
+    #[serde(default)]
+    pub adapt_templates: Vec<crate::learning::AdaptTemplate>,
+    /// Plans de classe (par classe).
+    #[serde(default)]
+    pub seating: crate::seating::Plans,
+    /// Adapter automatiquement les documents importés pour les profils de la classe.
+    #[serde(default = "yes")]
+    pub auto_adapt_documents: bool,
 }
 
 impl Default for Data {
@@ -798,6 +807,9 @@ impl Default for Data {
             tasks: vec![],
             dismissed_alerts: vec![],
             days_off: vec![],
+            adapt_templates: vec![],
+            seating: Default::default(),
+            auto_adapt_documents: true,
         }
     }
 }

@@ -1,0 +1,11 @@
+# Module « adapt » — nl
+[adapt_doc]
+footer = "Aangepast met iTeach — originele inhoud ongewijzigd"
+todo = "Wat moet ik doen"
+step = "Stap"
+tag = "aangepast"
+adapt = "Aanpassen voor de profielen"
+adapted = "{count} aangepaste versie(s) gemaakt en voorgesteld aan de betrokken leerlingen."
+none = "Geen leerlingen met een leerprofiel voor dit document."
+unsupported = "Automatisch aanpassen kan voor Word (.docx), tekst, Markdown en HTML (geen pdf)."
+auto_note = "Documenten gekoppeld aan een klas: aangepaste versies worden automatisch gemaakt voor de profielen van de klas (Instellingen › Sjablonen per profiel)."

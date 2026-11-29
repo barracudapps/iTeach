@@ -419,7 +419,7 @@ mod tests {
             lang: Lang::Nl,
             roster: vec![],
             extended_time: vec![],
-            needs: vec![],
+            adaptations: vec![],
         };
         let q = vec![LiveQuestion {
             prompt: "3×4".into(),

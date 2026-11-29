@@ -3,6 +3,7 @@
 name = "iTeach"
 
 [nav]
+more = "More"
 agenda = "Calendar"
 live = "In class"
 direction = "Management"
@@ -65,6 +66,10 @@ skip = "Skip"
 finish = "Finish"
 
 [dashboard]
+qa_grades = "Enter marks"
+qa_quiz = "Start a quiz"
+qa_sheet = "Create a worksheet"
+qa_agenda = "Open calendar"
 hello = "Hello {name}!"
 hello_anonymous = "Hello!"
 customize = "Customise"
@@ -521,6 +526,12 @@ up_to_date = "You are using the latest version."
 check_failed = "Unable to check"
 
 [toast]
+undo = "Undo"
+undone = "Action undone."
+class_deleted = "Class deleted."
+student_deleted = "Pupil deleted."
+evaluation_deleted = "Assessment deleted."
+deleted = "Item deleted."
 saved = "Saved."
 save_error = "Could not save data"
 load_error = "Could not read data"

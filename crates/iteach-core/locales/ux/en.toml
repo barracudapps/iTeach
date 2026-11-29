@@ -1,0 +1,21 @@
+# Module « ux » — en
+
+[palette]
+open_hint = "Search for a pupil, a class, a document…"
+title = "Search and commands"
+placeholder = "Search for a class, pupil, assessment, document…"
+empty = "No results for \"{q}\""
+g_pages = "Pages"
+g_actions = "Actions"
+g_classes = "Classes"
+g_students = "Pupils"
+g_evals = "Assessments"
+g_docs = "Documents"
+act_new_eval = "New assessment"
+act_quiz = "Start a quiz"
+act_new_sheet = "New worksheet"
+act_export_agenda = "Export diary"
+act_tour = "Replay the guided tour"
+hint_nav = "navigate"
+hint_open = "open"
+hint_close = "close"

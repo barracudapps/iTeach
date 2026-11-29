@@ -222,6 +222,59 @@ impl Adaptation {
     }
 }
 
+/// Modèle d'adaptation personnalisé pour un besoin (remplace celui par défaut).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct AdaptTemplate {
+    pub need: LearningNeed,
+    pub adaptation: Adaptation,
+}
+
+impl Adaptation {
+    /// Fusionne deux adaptations (la plus protectrice l'emporte).
+    pub fn merge(&mut self, o: &Adaptation) {
+        self.font_pct = self.font_pct.max(o.font_pct);
+        self.dyslexia_friendly |= o.dyslexia_friendly;
+        self.single_column |= o.single_column;
+        self.chunk = match (self.chunk, o.chunk) {
+            (0, c) | (c, 0) => c,
+            (a, b) => a.min(b),
+        };
+        self.one_section_per_page |= o.one_section_per_page;
+        self.color_safe |= o.color_safe;
+        self.high_contrast |= o.high_contrast;
+        self.large_answer_space |= o.large_answer_space;
+        self.reading_guide |= o.reading_guide;
+        self.math_aids |= o.math_aids;
+        self.pictograms |= o.pictograms;
+        self.challenge |= o.challenge;
+        self.explicit_structure |= o.explicit_structure;
+        self.extended_time |= o.extended_time;
+    }
+
+    /// Modèle d'un besoin : personnalisé s'il existe, sinon celui par défaut.
+    pub fn template_for(need: LearningNeed, templates: &[AdaptTemplate]) -> Adaptation {
+        templates
+            .iter()
+            .find(|t| t.need == need)
+            .map(|t| t.adaptation.clone())
+            .unwrap_or_else(|| Adaptation::for_needs(&[need]))
+    }
+
+    /// Adaptation pour un ensemble de besoins, en tenant compte des modèles personnalisés.
+    pub fn for_needs_with(needs: &[LearningNeed], templates: &[AdaptTemplate]) -> Adaptation {
+        let mut a = Adaptation::standard();
+        for n in needs {
+            a.merge(&Adaptation::template_for(*n, templates));
+        }
+        a
+    }
+}
+
+/// Adaptation d'un élève (besoins déclarés + modèles de l'enseignant).
+pub fn adaptation_of(data: &Data, student_id: &str) -> Adaptation {
+    Adaptation::for_needs_with(&needs_of(data, student_id), &data.adapt_templates)
+}
+
 /// Besoins d'un élève.
 pub fn needs_of(data: &Data, student_id: &str) -> Vec<LearningNeed> {
     data.student(student_id)
@@ -234,7 +287,7 @@ pub fn needs_of(data: &Data, student_id: &str) -> Vec<LearningNeed> {
 pub fn profiles_for_class(data: &Data, class_id: &str) -> Vec<(Adaptation, Vec<Id>)> {
     let mut groups: Vec<(Adaptation, Vec<Id>)> = vec![];
     for s in data.students_of(class_id) {
-        let a = Adaptation::for_needs(&s.needs);
+        let a = Adaptation::for_needs_with(&s.needs, &data.adapt_templates);
         match groups.iter_mut().find(|(g, _)| *g == a) {
             Some((_, ids)) => ids.push(s.id.clone()),
             None => groups.push((a, vec![s.id.clone()])),
@@ -326,6 +379,38 @@ mod tests {
         });
         assert_eq!(suggest_documents(&d, &ids[0]).len(), 1);
         assert!(suggest_documents(&d, &ids[2]).is_empty());
+    }
+
+    #[test]
+    fn custom_templates() {
+        let mut d = demo_data(Lang::Fr);
+        let custom = Adaptation {
+            font_pct: 180,
+            pictograms: true,
+            ..Adaptation::standard()
+        };
+        d.adapt_templates.push(AdaptTemplate {
+            need: LearningNeed::Dyslexia,
+            adaptation: custom,
+        });
+        let dys = d
+            .students
+            .iter()
+            .find(|s| s.needs.contains(&LearningNeed::Dyslexia))
+            .unwrap()
+            .id
+            .clone();
+        let a = adaptation_of(&d, &dys);
+        assert_eq!(a.font_pct, 180);
+        assert!(
+            a.pictograms && !a.dyslexia_friendly,
+            "le modèle personnalisé remplace le défaut"
+        );
+        let merged = Adaptation::for_needs_with(
+            &[LearningNeed::Dyslexia, LearningNeed::ColorBlindness],
+            &d.adapt_templates,
+        );
+        assert!(merged.color_safe && merged.font_pct == 180);
     }
 
     #[test]

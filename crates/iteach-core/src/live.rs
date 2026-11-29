@@ -260,9 +260,8 @@ pub struct Settings {
     pub roster: Vec<(String, String)>,
     /// Élèves bénéficiant d'un temps majoré (aménagements raisonnables) : ×1,5.
     pub extended_time: Vec<String>,
-    /// Profils d'apprentissage des élèves de la liste (présentation adaptée sur leur appareil).
-    #[allow(clippy::type_complexity)]
-    pub needs: Vec<(String, Vec<crate::learning::LearningNeed>)>,
+    /// Présentation adaptée de chaque élève de la liste (profils + modèles de l'enseignant).
+    pub adaptations: Vec<(String, crate::learning::Adaptation)>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -729,8 +728,8 @@ impl Session {
             "players": self.participants.len(),
             "files": self.files.iter().map(|f| serde_json::json!({ "id": f.id, "name": f.name })).collect::<Vec<_>>(),
             "adapt": p.student_id.as_ref()
-                .and_then(|id| self.settings.needs.iter().find(|(s, _)| s == id))
-                .map(|(_, n)| crate::learning::Adaptation::for_needs(n).css_classes())
+                .and_then(|id| self.settings.adaptations.iter().find(|(s, _)| s == id))
+                .map(|(_, a)| a.css_classes())
                 .unwrap_or_default(),
         }))
     }
@@ -838,7 +837,10 @@ mod tests {
                 ("s2".into(), "Emma PEETERS".into()),
             ],
             extended_time: vec!["s2".into()],
-            needs: vec![("s1".into(), vec![crate::learning::LearningNeed::Dyslexia])],
+            adaptations: vec![(
+                "s1".into(),
+                crate::learning::Adaptation::for_needs(&[crate::learning::LearningNeed::Dyslexia]),
+            )],
         };
         Session::new(settings, q, 7)
     }

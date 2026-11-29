@@ -25,8 +25,11 @@
 //! | `holidays`   | Congés scolaires officiels des 3 Communautés                |
 //! | `learning`   | Profils d'apprentissage et présentation adaptée            |
 //! | `reminders`  | Tâches, rappels et alertes (départs, événements, encodage)  |
+//! | `seating`    | Plan de classe (placement automatique, contraintes)         |
+//! | `adapt`      | Adaptation automatique de documents par profil              |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
+pub mod adapt;
 pub mod advice;
 pub mod calendar;
 pub mod catalog;
@@ -47,6 +50,7 @@ pub mod planning;
 pub mod reminders;
 pub mod reports;
 pub mod rng;
+pub mod seating;
 pub mod share;
 pub mod stats;
 pub mod storage;

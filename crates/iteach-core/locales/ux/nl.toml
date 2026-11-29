@@ -1,0 +1,21 @@
+# Module « ux » — nl
+
+[palette]
+open_hint = "Zoek een leerling, een klas, een document…"
+title = "Zoeken en opdrachten"
+placeholder = "Zoek een klas, leerling, evaluatie, document…"
+empty = "Geen resultaten voor \"{q}\""
+g_pages = "Pagina's"
+g_actions = "Acties"
+g_classes = "Klassen"
+g_students = "Leerlingen"
+g_evals = "Evaluaties"
+g_docs = "Documenten"
+act_new_eval = "Nieuwe evaluatie"
+act_quiz = "Quiz starten"
+act_new_sheet = "Nieuwe fiche"
+act_export_agenda = "Agenda exporteren"
+act_tour = "Rondleiding opnieuw bekijken"
+hint_nav = "navigeren"
+hint_open = "openen"
+hint_close = "sluiten"
