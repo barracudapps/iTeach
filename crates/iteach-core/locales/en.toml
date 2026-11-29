@@ -1,0 +1,524 @@
+# English (for international schools and English-medium programmes in Belgium).
+[app]
+name = "iTeach"
+
+[nav]
+dashboard = "Dashboard"
+classes = "Classes"
+grades = "Marks"
+documents = "Documents"
+generator = "Worksheets"
+planning = "Planning"
+settings = "Settings"
+
+[common]
+add = "Add"
+all_subjects = "All subjects"
+back = "Back"
+cancel = "Cancel"
+confirm = "Confirm"
+delete = "Delete"
+edit = "Edit"
+hide = "Hide"
+move_down = "Move down"
+move_up = "Move up"
+next = "Next"
+none = "— None —"
+not_found = "Not found."
+open = "Open"
+save = "Save"
+search = "Search…"
+show = "Show"
+unknown = "Unknown"
+version = "Version {version}"
+
+[weekday]
+1 = "Monday"
+2 = "Tuesday"
+3 = "Wednesday"
+4 = "Thursday"
+5 = "Friday"
+6 = "Saturday"
+7 = "Sunday"
+
+[onboarding]
+step_welcome = "Welcome"
+step_groups = "Teaching"
+step_subjects = "Subjects"
+step_class = "First class"
+welcome_title = "Welcome to iTeach"
+welcome_text = "Your everyday assistant: marks, documents, worksheets, planning between your schools and advice for your classes. Your data stays on your device."
+your_name = "Your name (as shown on worksheets)"
+name_placeholder = "e.g. Ms Dupont"
+groups_title = "Where do you teach?"
+groups_text = "Choose one or more levels of education: the list of subjects adapts accordingly."
+subjects_title = "Which subjects do you teach?"
+subjects_text = "Tick your subjects. You can add a subject that isn't in the list."
+custom_subject = "Other subject…"
+class_title = "Your first class"
+class_text = "Optional: you can add more classes later."
+try_demo = "Explore with demo data"
+skip = "Skip"
+finish = "Finish"
+
+[dashboard]
+hello = "Hello {name}!"
+hello_anonymous = "Hello!"
+customize = "Customise"
+done = "Done"
+add_widget = "Add a block:"
+reset = "Reset"
+empty = "Your dashboard is empty: click “Customise” to add blocks."
+all_classes = "All classes"
+no_risk = "No pupils struggling at the moment. 👏"
+open_planning = "Open planning"
+
+[widget]
+class_averages = "Average of each class"
+class_distribution = "Distribution of averages"
+class_evolution = "Class progress"
+student_evolution = "Pupil progress"
+at_risk = "Pupils to watch"
+advice = "Personalised advice"
+today = "My day"
+upcoming = "Upcoming events"
+recent_evaluations = "Recent assessments"
+
+[classes]
+subtitle = "Your classes, their pupils and their results."
+new = "New class"
+edit = "Edit class"
+empty = "No classes yet. Start by creating one."
+n_students = "{count} pupil(s)"
+students = "Pupils"
+no_students = "No pupils in this class."
+evaluations = "Assessments"
+import = "Import a list"
+import_help = "Paste a list from Excel or your school platform: one line per pupil, “SURNAME;First name” (semicolon, comma or tab)."
+import_preview = "{count} pupil(s) detected"
+imported = "{count} pupil(s) imported."
+export_csv = "Export (Excel)"
+grades_file = "Marks"
+delete = "Delete class"
+confirm_delete = "Permanently delete this class, its pupils and their marks?"
+
+[class]
+name = "Class name"
+name_placeholder = "e.g. 5A, Year 3 B, Bachelor 1 – group 2"
+label = "Class"
+school = "School"
+group = "Level"
+year = "Year"
+subjects = "Subjects taught in this class"
+color = "Colour"
+
+[school]
+name = "School name"
+address = "Address"
+address_placeholder = "Street, number, postcode, town"
+
+[student]
+name = "Pupil"
+last_name = "Surname"
+first_name = "First name"
+by_subject = "Average by subject"
+results = "Results"
+score = "Mark"
+follow_up = "Follow-up"
+accommodations = "Reasonable accommodations"
+accommodations_placeholder = "e.g. dyslexia — larger font, extra time, calculator allowed"
+notes = "Notes"
+notes_placeholder = "Observations, contacts with parents, the PMS/CLB centre…"
+delete = "Delete pupil"
+confirm_delete = "Permanently delete this pupil and their marks?"
+
+[evaluation]
+title = "Title"
+title_placeholder = "e.g. Quiz – fractions"
+subject = "Subject"
+kind = "Type"
+date = "Date"
+max = "Out of (total)"
+weight = "Weight"
+period = "Term / report"
+period_placeholder = "e.g. P1, Christmas, June"
+invalid_max = "The total must be a positive number."
+invalid_date = "Invalid date."
+
+[eval_kind]
+interro = "Quiz"
+bilan = "Unit test"
+examen = "Exam"
+devoir = "Homework"
+travail = "Project / assignment"
+oral = "Oral"
+formative = "Formative assessment"
+
+[grades]
+subtitle = "Choose an assessment to enter marks, or create a new one."
+new_evaluation = "New assessment"
+create_and_encode = "Create and enter marks"
+no_evaluations = "No assessments yet."
+encoded_count = "{done} / {total} results entered"
+help = "Type the mark (comma or point as decimal separator) and press Tab for the next pupil. “Abs.” = absent, “Exc.” = excused or exempt: these do not count towards the average."
+invalid = "Invalid mark: enter a number between 0 and {max}."
+delete_evaluation = "Delete assessment"
+confirm_delete = "Delete this assessment and all its results?"
+
+[grade]
+absent = "Absent"
+absent_short = "Abs."
+excused = "Excused / exempt"
+excused_short = "Exc."
+
+[stats]
+average = "Average"
+median = "Median"
+success_rate = "Pass rate"
+success_rate_n = "{rate} pass rate · {count} pupil(s)"
+spread = "Standard deviation"
+min_max = "Min – max"
+trend = "Trend"
+trend_up = "Improving"
+trend_down = "Declining"
+trend_flat = "Stable"
+absences = "Absences"
+distribution = "Distribution of averages (%)"
+distribution_hint = "Number of pupils per 10% band; in red, below the pass mark."
+evolution = "Progress"
+no_data = "Not enough results yet."
+student = "Pupil"
+class_average = "Class average"
+
+[advice]
+title = "Advice for this class"
+for_student = "Advice for {name}"
+none = "No advice at the moment."
+
+[advice.not_enough_data]
+title = "Too few results for {class} yet"
+body = "Enter at least two assessments to get reliable advice. Also consider formative assessments: they inform without penalising."
+
+[advice.class_low_average]
+title = "{class}: average below the pass mark ({average})"
+body = "Plan whole-class remediation: revisit prerequisites, offer guided then independent practice, and a formative check before the next summative assessment. Also check that the assessment matches the curriculum objectives."
+
+[advice.class_ceiling]
+title = "{class}: excellent results ({average})"
+body = "The class has mastered the content: raise the challenge with complex tasks, open problems or projects. Check that your assessments still distinguish between levels of mastery."
+
+[advice.class_heterogeneous]
+title = "{class}: very mixed-ability class (standard deviation {spread})"
+body = "Differentiate: needs-based groups, work plans, peer tutoring, tiered tasks. Advanced pupils can work on extension tasks while you support a small group."
+
+[advice.class_many_failures]
+title = "{class}: {rate} of pupils below the pass mark"
+body = "The average hides gaps: a large group does not reach the pass mark. Identify shared difficulties (error analysis) and organise targeted remediation for that group."
+
+[advice.class_declining]
+title = "{class}: results declining (≈ {drop} per assessment)"
+body = "Results are falling from one assessment to the next. The pace may be too fast or the content increasingly complex: allow time for consolidation, retrieval practice and synthesis."
+
+[advice.class_improving]
+title = "{class}: good progress (≈ +{gain} per assessment)"
+body = "Your teaching choices are paying off. Share this progress with the class: making growth visible boosts motivation."
+
+[advice.evaluation_failed]
+title = "“{evaluation}”: only {rate} passed"
+body = "Most of the class failed: the concept is probably not acquired. Analyse the most frequent errors, explain it differently (hands-on material, diagram, concrete example) and offer a second chance."
+
+[advice.class_absences]
+title = "{class}: many absences at assessments ({rate})"
+body = "Absences distort averages and progress. Plan catch-up assessments and, if needed, inform the pastoral staff or the PMS/CLB centre."
+
+[advice.class_need_groups]
+title = "{count} pupils to follow closely"
+body = "Form a needs-based group ({names}) for targeted remediation, in class or during a remediation period."
+
+[advice.class_ok]
+title = "{class}: healthy situation ({average})"
+body = "No warning signs. Keep varying formative assessments to detect difficulties early."
+
+[advice.student_accommodations]
+title = "Reasonable accommodations for {name}"
+body = "Remember to apply the agreed accommodations during assessments: {accommodations}."
+
+[advice.student_absences]
+title = "{name}: {count} absences at assessments"
+body = "Make sure the missed content is caught up and plan a catch-up assessment. For repeated absences, inform the pastoral staff and, if needed, the PMS/CLB centre."
+
+[advice.student_not_enough_data]
+title = "Not enough results for {name} yet"
+body = "Personalised advice will appear after at least two assessments."
+
+[advice.student_failing]
+title = "{name} is struggling ({average})"
+body = "Offer individual remediation and identify the cause (prerequisites, study method, understanding of instructions, context). If the difficulty persists, consider an individual learning plan and contact the parents or the PMS/CLB centre."
+
+[advice.student_below_class]
+title = "{name} is below the class average ({average} vs {class_average})"
+body = "Without failing, {name} is falling behind the group. A short conversation and targeted exercises can stop the gap from widening."
+
+[advice.student_excellent]
+title = "{name} excels ({average})"
+body = "Offer challenges and extension work to keep motivation high. {name} could also tutor classmates."
+
+[advice.student_declining]
+title = "{name}: results declining (≈ {drop} per assessment)"
+body = "A steady decline deserves a conversation: tiredness, study method, personal difficulties? Talk it through with {name} and, if needed, the parents."
+
+[advice.student_improving]
+title = "{name} is improving (≈ +{gain} per assessment)"
+body = "Acknowledge this progress with {name} (and on the report): it is a powerful motivator."
+
+[advice.student_irregular]
+title = "{name}: inconsistent results"
+body = "Results vary widely from one assessment to the next. Work on study methods and planning (school diary, regular revision) and check whether certain types of assessment are an issue."
+
+[advice.student_subject_gap]
+title = "{name}: gap between {strong} and {weak}"
+body = "{name} does clearly better in {strong} than in {weak}. Build on strengths to tackle the harder subject and focus remediation on {weak}."
+
+[advice.student_ok]
+title = "{name}: steady progress ({average})"
+body = "No warning signs. Keep encouraging {name} and giving specific feedback."
+
+[documents]
+subtitle = "Keep your lessons, worksheets and admin documents in one place and share them easily."
+add = "Add documents"
+kind = "Category"
+tags = "Tags"
+tags_placeholder = "e.g. fractions, revision, June"
+choose_files = "Choose one or more files (PDF, Word, images…): they will be copied into iTeach."
+stored_in = "Documents folder: {path}"
+added = "{count} document(s) added."
+all_kinds = "All categories"
+empty = "No documents."
+share = "Share"
+share_help = "A copy is placed in the “exports” folder so you can send it by e-mail, Smartschool, Teams… Sharing is recorded in the document's history."
+share_with = "Recipient (colleague, class, e-mail…)"
+export_copy = "Export a copy"
+by_mail = "Write an e-mail"
+mail_body = "Hello,\n\nPlease find attached the document “{title}”.\n\nHave a nice day!"
+shared_n = "Shared {count} time(s)"
+
+[doc_kind]
+course = "Lesson / preparation"
+exercises = "Exercises"
+test = "Quiz / exam"
+correction = "Answer key"
+admin = "Administration"
+other = "Other"
+
+[generator]
+subtitle = "Create worksheets, quizzes or homework in a few clicks, with answer keys."
+sheet = "Worksheet"
+kind = "Sheet type"
+title = "Title"
+sections = "Exercises ({points} pts)"
+count = "Number of items"
+points_each = "Points per item"
+add_section = "Add an exercise"
+vocabulary = "Vocabulary (one word per line: “word = translation”)"
+bank_subject = "Question subject"
+new_variant = "New variant"
+with_answers = "Add answer key"
+save = "Save to my documents"
+saved = "Worksheet saved to your documents."
+print = "Print / PDF"
+print_hint = "The worksheet opens in your browser: use Print › Save as PDF."
+copy_text = "Copy text"
+copied = "Text copied to the clipboard."
+preview = "Preview"
+tag = "generated"
+bank = "Question bank ({count})"
+bank_empty = "No questions: add your questions to reuse them in your quizzes."
+question_kind = "Question type"
+question = "Question"
+question_placeholder = "e.g. What is the capital of Belgium? (fill-in: ___)"
+answer = "Answer"
+points = "Points"
+choices = "Options (separated by |)"
+add_question = "Add question"
+
+[sheet_kind]
+exercises = "Worksheet"
+test = "Quiz"
+homework = "Homework"
+
+[difficulty]
+easy = "Easy"
+medium = "Medium"
+hard = "Hard"
+
+[exercise]
+addition = "Addition"
+subtraction = "Subtraction"
+multiplication = "Multiplication"
+tables = "Times tables"
+division = "Division"
+mental_math = "Mental arithmetic"
+fractions = "Simplifying fractions"
+equations = "Linear equations"
+percentages = "Percentages"
+units = "Unit conversions"
+rounding = "Rounding"
+vocabulary = "Vocabulary"
+question_bank = "Question bank"
+
+[exercise_instr]
+addition = "Work out the additions."
+subtraction = "Work out the subtractions."
+multiplication = "Work out the multiplications."
+tables = "Fill in (times tables)."
+division = "Work out the divisions."
+mental_math = "Work these out in your head."
+fractions = "Simplify the fractions fully."
+equations = "Solve the equations."
+percentages = "Work out the percentages."
+units = "Convert."
+rounding = "Round."
+vocabulary = "Translate."
+question_bank = "Answer the questions."
+
+[question_kind]
+open = "Open question"
+mcq = "Multiple choice"
+true_false = "True / false"
+fill_blank = "Fill in the blank"
+
+[gen]
+name = "Name"
+class = "Class"
+date = "Date"
+answer_key = "answer key"
+remainder = "remainder"
+of = "of"
+round_unit = "to the nearest whole number"
+round_tenth = "to one decimal place"
+round_hundredth = "to two decimal places"
+true = "True"
+false = "False"
+teacher_signature = "Teacher's signature"
+parent_signature = "Parent's signature"
+footer = "Worksheet created with iTeach · variant no. {seed}"
+
+[planning]
+subtitle = "Your timetable, your journeys between schools and your school trips."
+tab_day = "My day"
+tab_week = "Timetable"
+tab_events = "Trips & events"
+tab_schools = "Schools & places"
+date = "Date"
+mode = "Transport"
+i_am_at = "I start from a specific place at a specific time"
+place_name = "Place name"
+place_name_placeholder = "e.g. Home, Brussels-Central station"
+at_time = "At"
+start_point = "Starting point"
+use_home = "Use my home address"
+refine = "Refine with road routing (online)"
+refined = "Travel times updated."
+estimate_help = "Offline, travel times are estimated from distance and mode of transport. Online, road routing (OpenStreetMap) is used for the car."
+nothing = "Nothing planned that day."
+nothing_today = "Nothing planned today."
+total_travel = "{minutes} min travelling"
+conflicts = "{count} journey(s) too tight"
+unknown = "{count} journey(s) not estimated: coordinates missing"
+travel = "{from} → {to}: {minutes} min, leave at {time}"
+travel_unknown = "{from} → {to}: unknown duration (add coordinates)"
+late = "Expected delay: {minutes} min"
+geocode = "Locate"
+geocode_help = "Look up the address (OpenStreetMap)"
+geocode_none = "Address not found. Try with the postcode and town."
+offline = "Online service unavailable"
+here = "My location"
+my_position = "Use my current location"
+position_error = "Location unavailable"
+coordinates = "Coordinates:"
+invalid_coords = "Invalid coordinates (format: 50.4669, 4.8675)."
+no_coords = "no coordinates"
+weekday = "Day"
+start = "Start"
+end = "End"
+room = "Room"
+label = "Label"
+label_placeholder = "e.g. supervision, staff meeting"
+school_of_class = "Class's school"
+add_slot = "Add a lesson"
+invalid_time = "Invalid time."
+schools_help = "Add your schools with their address: iTeach calculates the travel time between two lessons at different schools."
+add_school = "Add a school"
+no_events = "No events planned."
+add_event = "New trip or event"
+event_title = "Title"
+event_title_placeholder = "e.g. Museum visit, residential trip"
+event_kind = "Type"
+event_place_placeholder = "e.g. Atomium, Brussels"
+departure_settings = "Departure time"
+from = "Leaving from"
+margin = "Buffer (min)"
+leave_at = "Recommended departure: {time} ({minutes} min travel + {margin} min buffer)"
+departure_unknown = "Add the place's coordinates to calculate the departure time."
+
+[event_kind]
+medical_visit = "School medical check-up"
+outing = "School trip"
+class_council = "Class council"
+parent_meeting = "Parents' evening"
+meeting = "Staff meeting"
+training = "In-service training"
+other = "Other"
+
+[travel]
+car = "Car"
+public_transport = "Public transport (STIB, De Lijn, TEC, SNCB)"
+bike = "Bike"
+walk = "On foot"
+
+[settings]
+profile = "Profile"
+language = "Language"
+threshold = "Pass mark: {value}%"
+threshold_help = "Usually 50% in compulsory education, 10/20 in higher education."
+travel_mode = "Usual mode of transport"
+updates = "Updates"
+auto_check = "Check for updates at startup"
+updates_help = "Each new version is published on GitHub once the automated tests have passed. On computers, iTeach can update itself; on mobile, via the installer file or the store."
+releases = "All versions"
+data = "Data"
+data_location = "Your data is stored in: {path}"
+privacy = "No pupil data is sent over the Internet. Make regular backups."
+open_folder = "Open folder"
+backup = "Export a backup"
+backup_file = "backup"
+restore = "Restore a backup"
+restored = "Backup restored."
+restore_error = "Invalid backup file"
+load_demo = "Load demo data"
+reset = "Erase everything"
+confirm_demo = "Replace all your data with the demo data?"
+confirm_reset = "Permanently erase all your data?"
+home = "Home"
+home_help = "Your usual starting point for journey calculations."
+about = "About"
+about_text = "iTeach is a free, open-source app for teachers in Belgium — from nursery school to university."
+documentation = "Documentation"
+report_bug = "Report a problem"
+
+[update]
+available = "iTeach version {version} is available."
+install = "Install"
+installing = "Installing…"
+installed = "Version {version} installed: restart iTeach."
+failed = "The update failed"
+download = "Download"
+check = "Check now"
+up_to_date = "You are using the latest version."
+check_failed = "Unable to check"
+
+[toast]
+saved = "Saved."
+save_error = "Could not save data"
+load_error = "Could not read data"
+exported = "File exported: {path}"

@@ -1,0 +1,35 @@
+[package]
+name = "iteach-core"
+description = "Logique métier d'iTeach : modèle, statistiques, conseils, générateur de fiches, planning (sans interface)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+# Accès réseau : géocodage (Nominatim), itinéraires (OSRM), vérification des mises à jour (GitHub).
+online = ["dep:ureq", "dep:semver"]
+# Quiz en direct : serveur HTTP sur le réseau local + QR codes.
+live = ["dep:tiny_http", "dep:qrcode"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+dirs = "6"
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+getrandom = "0.2"
+zeroize = "1"
+ureq = { version = "3", optional = true, features = ["json"] }
+semver = { version = "1", optional = true }
+tiny_http = { version = "0.12", optional = true }
+qrcode = { version = "0.14", optional = true, default-features = false, features = ["svg"] }
+
+[dev-dependencies]
+tempfile = "3"

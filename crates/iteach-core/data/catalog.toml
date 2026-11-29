@@ -1,0 +1,845 @@
+# Catalogue de l'enseignement en Belgique (FWB, Vlaanderen, Ostbelgien).
+# Groupes d'enseignement → années → matières. Libellés en FR / NL / DE / EN.
+# Pour ajouter une matière : un bloc [[subject]] avec la liste des groupes concernés.
+
+# ───────────────────────────── Groupes ─────────────────────────────
+
+[[group]]
+id = "maternelle"
+fr = "Maternelle"
+nl = "Kleuteronderwijs"
+de = "Kindergarten"
+en = "Nursery school"
+years = [
+  { id = "accueil", fr = "Classe d'accueil", nl = "Instapklas", de = "Eingangsklasse", en = "Reception class" },
+  { id = "m1", fr = "1re maternelle", nl = "1e kleuterklas", de = "1. Kindergartenjahr", en = "Nursery year 1 (M1)" },
+  { id = "m2", fr = "2e maternelle", nl = "2e kleuterklas", de = "2. Kindergartenjahr", en = "Nursery year 2 (M2)" },
+  { id = "m3", fr = "3e maternelle", nl = "3e kleuterklas", de = "3. Kindergartenjahr", en = "Nursery year 3 (M3)" },
+]
+
+[[group]]
+id = "primaire"
+fr = "Primaire"
+nl = "Lager onderwijs"
+de = "Primarschule"
+en = "Primary school"
+years = [
+  { id = "p1", fr = "1re primaire", nl = "1e leerjaar", de = "1. Primarschuljahr", en = "Primary year 1 (P1)" },
+  { id = "p2", fr = "2e primaire", nl = "2e leerjaar", de = "2. Primarschuljahr", en = "Primary year 2 (P2)" },
+  { id = "p3", fr = "3e primaire", nl = "3e leerjaar", de = "3. Primarschuljahr", en = "Primary year 3 (P3)" },
+  { id = "p4", fr = "4e primaire", nl = "4e leerjaar", de = "4. Primarschuljahr", en = "Primary year 4 (P4)" },
+  { id = "p5", fr = "5e primaire", nl = "5e leerjaar", de = "5. Primarschuljahr", en = "Primary year 5 (P5)" },
+  { id = "p6", fr = "6e primaire", nl = "6e leerjaar", de = "6. Primarschuljahr", en = "Primary year 6 (P6)" },
+]
+
+[[group]]
+id = "secondaire"
+fr = "Secondaire"
+nl = "Secundair onderwijs"
+de = "Sekundarschule"
+en = "Secondary school"
+years = [
+  { id = "s1", fr = "1re secondaire", nl = "1e jaar secundair", de = "1. Sekundarschuljahr", en = "Secondary year 1 (S1)" },
+  { id = "s2", fr = "2e secondaire", nl = "2e jaar secundair", de = "2. Sekundarschuljahr", en = "Secondary year 2 (S2)" },
+  { id = "s3", fr = "3e secondaire", nl = "3e jaar secundair", de = "3. Sekundarschuljahr", en = "Secondary year 3 (S3)" },
+  { id = "s4", fr = "4e secondaire", nl = "4e jaar secundair", de = "4. Sekundarschuljahr", en = "Secondary year 4 (S4)" },
+  { id = "s5", fr = "5e secondaire", nl = "5e jaar secundair", de = "5. Sekundarschuljahr", en = "Secondary year 5 (S5)" },
+  { id = "s6", fr = "6e secondaire", nl = "6e jaar secundair", de = "6. Sekundarschuljahr", en = "Secondary year 6 (S6)" },
+  { id = "s7", fr = "7e (qualifiante / préparatoire)", nl = "7e specialisatiejaar / Se-n-Se", de = "7. Sekundarschuljahr", en = "Secondary year 7" },
+]
+
+[[group]]
+id = "specialise"
+fr = "Enseignement spécialisé"
+nl = "Buitengewoon onderwijs"
+de = "Förderschule"
+en = "Special needs education"
+years = [
+  { id = "sp_mat", fr = "Maternel spécialisé", nl = "Buitengewoon kleuteronderwijs", de = "Förderkindergarten", en = "Special nursery" },
+  { id = "sp_prim", fr = "Primaire spécialisé", nl = "Buitengewoon lager onderwijs", de = "Förderprimarschule", en = "Special primary" },
+  { id = "sp_sec_f1", fr = "Secondaire spécialisé – forme 1", nl = "Buitengewoon secundair – opleidingsvorm 1", de = "Fördersekundarschule – Form 1", en = "Special secondary – form 1" },
+  { id = "sp_sec_f2", fr = "Secondaire spécialisé – forme 2", nl = "Buitengewoon secundair – opleidingsvorm 2", de = "Fördersekundarschule – Form 2", en = "Special secondary – form 2" },
+  { id = "sp_sec_f3", fr = "Secondaire spécialisé – forme 3", nl = "Buitengewoon secundair – opleidingsvorm 3", de = "Fördersekundarschule – Form 3", en = "Special secondary – form 3" },
+  { id = "sp_sec_f4", fr = "Secondaire spécialisé – forme 4", nl = "Buitengewoon secundair – opleidingsvorm 4", de = "Fördersekundarschule – Form 4", en = "Special secondary – form 4" },
+]
+
+[[group]]
+id = "cefa"
+fr = "CEFA (alternance)"
+nl = "Duaal leren (CDO / CEFA)"
+de = "Alternierende Ausbildung (CEFA)"
+en = "Work-study (CEFA)"
+years = [
+  { id = "cefa_2", fr = "2e degré en alternance", nl = "2e graad duaal", de = "2. Stufe alternierend", en = "Work-study – 2nd stage" },
+  { id = "cefa_3", fr = "3e degré en alternance", nl = "3e graad duaal", de = "3. Stufe alternierend", en = "Work-study – 3rd stage" },
+  { id = "cefa_7", fr = "7e professionnelle en alternance", nl = "Specialisatiejaar duaal", de = "7. Jahr alternierend", en = "Work-study – year 7" },
+]
+
+[[group]]
+id = "ifapme"
+fr = "IFAPME / EFP (classes moyennes)"
+nl = "Syntra / IFAPME (middenstandsopleiding)"
+de = "ZAWM / IAWM (Mittelstandsausbildung)"
+en = "SME apprenticeship (IFAPME / Syntra / ZAWM)"
+years = [
+  { id = "pme_app1", fr = "Apprentissage – 1re année", nl = "Leertijd – 1e jaar", de = "Lehre – 1. Jahr", en = "Apprenticeship – year 1" },
+  { id = "pme_app2", fr = "Apprentissage – 2e année", nl = "Leertijd – 2e jaar", de = "Lehre – 2. Jahr", en = "Apprenticeship – year 2" },
+  { id = "pme_app3", fr = "Apprentissage – 3e année", nl = "Leertijd – 3e jaar", de = "Lehre – 3. Jahr", en = "Apprenticeship – year 3" },
+  { id = "pme_chef", fr = "Formation de chef d'entreprise", nl = "Ondernemersopleiding", de = "Meisterausbildung", en = "Business owner training" },
+  { id = "pme_coord", fr = "Coordination et encadrement", nl = "Coördinatie en leidinggeven", de = "Koordination und Führung", en = "Coordination & supervision" },
+]
+
+[[group]]
+id = "promotion_sociale"
+fr = "Promotion sociale (cours du soir)"
+nl = "Volwassenenonderwijs (CVO, avondschool)"
+de = "Erwachsenenbildung (Abendschule)"
+en = "Adult education (evening classes)"
+years = [
+  { id = "ps_ue", fr = "Unité d'enseignement (UE)", nl = "Module", de = "Lehreinheit", en = "Teaching unit" },
+  { id = "ps_sec_inf", fr = "Secondaire inférieur", nl = "Secundair – eerste niveau", de = "Untere Sekundarstufe", en = "Lower secondary level" },
+  { id = "ps_sec_sup", fr = "Secondaire supérieur (CESS)", nl = "Secundair – tweede niveau", de = "Obere Sekundarstufe", en = "Upper secondary level" },
+  { id = "ps_sup", fr = "Supérieur (bachelier / BES)", nl = "Hoger beroepsonderwijs (HBO5)", de = "Hochschulniveau", en = "Higher education level" },
+]
+
+[[group]]
+id = "academie"
+fr = "Académie (ESAHR)"
+nl = "Deeltijds kunstonderwijs (academie)"
+de = "Musikakademie / Kunstschule"
+en = "Part-time arts academy"
+years = [
+  { id = "aca_prep", fr = "Filière préparatoire", nl = "Lagere graad", de = "Vorstufe", en = "Preparatory level" },
+  { id = "aca_form", fr = "Filière de formation", nl = "Middelbare graad", de = "Grundstufe", en = "Training level" },
+  { id = "aca_qual", fr = "Filière de qualification", nl = "Hogere graad", de = "Mittelstufe", en = "Qualification level" },
+  { id = "aca_trans", fr = "Filière de transition", nl = "Specialisatiegraad", de = "Oberstufe", en = "Transition level" },
+]
+
+[[group]]
+id = "haute_ecole"
+fr = "Haute école"
+nl = "Hogeschool"
+de = "Hochschule (AHS)"
+en = "University college (haute école)"
+years = [
+  { id = "he_b1", fr = "Bachelier – bloc 1", nl = "Bachelor – 1e jaar", de = "Bachelor – 1. Jahr", en = "Bachelor – year 1" },
+  { id = "he_b2", fr = "Bachelier – bloc 2", nl = "Bachelor – 2e jaar", de = "Bachelor – 2. Jahr", en = "Bachelor – year 2" },
+  { id = "he_b3", fr = "Bachelier – bloc 3", nl = "Bachelor – 3e jaar", de = "Bachelor – 3. Jahr", en = "Bachelor – year 3" },
+  { id = "he_m1", fr = "Master – bloc 1", nl = "Master – 1e jaar", de = "Master – 1. Jahr", en = "Master – year 1" },
+  { id = "he_m2", fr = "Master – bloc 2", nl = "Master – 2e jaar", de = "Master – 2. Jahr", en = "Master – year 2" },
+  { id = "he_spec", fr = "Spécialisation", nl = "Banaba / postgraduaat", de = "Spezialisierung", en = "Specialisation" },
+]
+
+[[group]]
+id = "esa"
+fr = "École supérieure des arts"
+nl = "School of Arts"
+de = "Kunsthochschule"
+en = "School of arts"
+years = [
+  { id = "esa_b1", fr = "Bachelier – bloc 1", nl = "Bachelor – 1e jaar", de = "Bachelor – 1. Jahr", en = "Bachelor – year 1" },
+  { id = "esa_b2", fr = "Bachelier – bloc 2", nl = "Bachelor – 2e jaar", de = "Bachelor – 2. Jahr", en = "Bachelor – year 2" },
+  { id = "esa_b3", fr = "Bachelier – bloc 3", nl = "Bachelor – 3e jaar", de = "Bachelor – 3. Jahr", en = "Bachelor – year 3" },
+  { id = "esa_m", fr = "Master", nl = "Master", de = "Master", en = "Master" },
+]
+
+[[group]]
+id = "universite"
+fr = "Université"
+nl = "Universiteit"
+de = "Universität"
+en = "University"
+years = [
+  { id = "u_b1", fr = "Bachelier – bloc 1", nl = "Bachelor – 1e jaar", de = "Bachelor – 1. Jahr", en = "Bachelor – year 1" },
+  { id = "u_b2", fr = "Bachelier – bloc 2", nl = "Bachelor – 2e jaar", de = "Bachelor – 2. Jahr", en = "Bachelor – year 2" },
+  { id = "u_b3", fr = "Bachelier – bloc 3", nl = "Bachelor – 3e jaar", de = "Bachelor – 3. Jahr", en = "Bachelor – year 3" },
+  { id = "u_m1", fr = "Master – bloc 1", nl = "Master – 1e jaar", de = "Master – 1. Jahr", en = "Master – year 1" },
+  { id = "u_m2", fr = "Master – bloc 2", nl = "Master – 2e jaar", de = "Master – 2. Jahr", en = "Master – year 2" },
+  { id = "u_mc", fr = "Master de spécialisation", nl = "Master-na-master", de = "Aufbaumaster", en = "Advanced master" },
+  { id = "u_phd", fr = "Doctorat", nl = "Doctoraat", de = "Doktorat", en = "PhD" },
+]
+
+# ───────────────────────────── Matières ─────────────────────────────
+# Maternelle
+
+[[subject]]
+id = "m_langage"
+fr = "Langage (éveil à la langue)"
+nl = "Taalontwikkeling"
+de = "Sprachförderung"
+en = "Language development"
+groups = ["maternelle", "specialise"]
+
+[[subject]]
+id = "m_eveil_math"
+fr = "Éveil mathématique"
+nl = "Wiskundige initiatie"
+de = "Mathematische Früherziehung"
+en = "Early mathematics"
+groups = ["maternelle", "specialise"]
+
+[[subject]]
+id = "m_psychomot"
+fr = "Psychomotricité"
+nl = "Bewegingsopvoeding (psychomotoriek)"
+de = "Psychomotorik"
+en = "Psychomotor skills"
+groups = ["maternelle", "specialise"]
+
+[[subject]]
+id = "m_monde"
+fr = "Éveil – découverte du monde"
+nl = "Wereldoriëntatie (kleuters)"
+de = "Weltentdeckung"
+en = "Discovering the world"
+groups = ["maternelle"]
+
+[[subject]]
+id = "m_socio"
+fr = "Développement socio-affectif"
+nl = "Sociaal-emotionele ontwikkeling"
+de = "Sozial-emotionale Entwicklung"
+en = "Social and emotional development"
+groups = ["maternelle", "specialise"]
+
+# Tronc commun (primaire, secondaire…)
+
+[[subject]]
+id = "francais"
+fr = "Français"
+nl = "Frans"
+de = "Französisch"
+en = "French"
+groups = ["primaire", "secondaire", "specialise", "cefa", "promotion_sociale", "haute_ecole", "universite"]
+
+[[subject]]
+id = "neerlandais"
+fr = "Néerlandais"
+nl = "Nederlands"
+de = "Niederländisch"
+en = "Dutch"
+groups = ["primaire", "secondaire", "specialise", "cefa", "promotion_sociale", "haute_ecole", "universite"]
+
+[[subject]]
+id = "allemand"
+fr = "Allemand"
+nl = "Duits"
+de = "Deutsch"
+en = "German"
+groups = ["primaire", "secondaire", "specialise", "promotion_sociale", "haute_ecole", "universite"]
+
+[[subject]]
+id = "anglais"
+fr = "Anglais"
+nl = "Engels"
+de = "Englisch"
+en = "English"
+groups = ["primaire", "secondaire", "specialise", "cefa", "promotion_sociale", "haute_ecole", "universite"]
+
+[[subject]]
+id = "espagnol"
+fr = "Espagnol"
+nl = "Spaans"
+de = "Spanisch"
+en = "Spanish"
+groups = ["secondaire", "promotion_sociale", "haute_ecole", "universite"]
+
+[[subject]]
+id = "italien"
+fr = "Italien"
+nl = "Italiaans"
+de = "Italienisch"
+en = "Italian"
+groups = ["secondaire", "promotion_sociale", "universite"]
+
+[[subject]]
+id = "latin"
+fr = "Latin"
+nl = "Latijn"
+de = "Latein"
+en = "Latin"
+groups = ["secondaire", "universite"]
+
+[[subject]]
+id = "grec"
+fr = "Grec ancien"
+nl = "Grieks"
+de = "Altgriechisch"
+en = "Ancient Greek"
+groups = ["secondaire", "universite"]
+
+[[subject]]
+id = "mathematiques"
+fr = "Mathématiques"
+nl = "Wiskunde"
+de = "Mathematik"
+en = "Mathematics"
+groups = ["primaire", "secondaire", "specialise", "cefa", "promotion_sociale", "haute_ecole", "universite"]
+
+[[subject]]
+id = "eveil_sciences"
+fr = "Éveil scientifique"
+nl = "Wereldoriëntatie – wetenschap en techniek"
+de = "Sachunterricht – Naturwissenschaften"
+en = "Science (primary)"
+groups = ["primaire", "specialise"]
+
+[[subject]]
+id = "eveil_histgeo"
+fr = "Éveil historique et géographique"
+nl = "Wereldoriëntatie – mens en maatschappij"
+de = "Sachunterricht – Geschichte und Geografie"
+en = "History and geography (primary)"
+groups = ["primaire", "specialise"]
+
+[[subject]]
+id = "fmttn"
+fr = "Formation manuelle, technique, technologique et numérique (FMTTN)"
+nl = "Techniek en ICT"
+de = "Technik und Digitales"
+en = "Technology and digital skills"
+groups = ["primaire", "secondaire", "specialise"]
+
+[[subject]]
+id = "education_physique"
+fr = "Éducation physique"
+nl = "Lichamelijke opvoeding (LO)"
+de = "Sport"
+en = "Physical education"
+groups = ["primaire", "secondaire", "specialise", "cefa", "haute_ecole"]
+
+[[subject]]
+id = "natation"
+fr = "Natation"
+nl = "Zwemmen"
+de = "Schwimmen"
+en = "Swimming"
+groups = ["primaire", "secondaire", "specialise"]
+
+[[subject]]
+id = "education_artistique"
+fr = "Éducation culturelle et artistique"
+nl = "Muzische vorming"
+de = "Kunsterziehung"
+en = "Arts and culture"
+groups = ["maternelle", "primaire", "secondaire", "specialise"]
+
+[[subject]]
+id = "education_musicale"
+fr = "Éducation musicale"
+nl = "Muzikale opvoeding"
+de = "Musik"
+en = "Music"
+groups = ["primaire", "secondaire", "specialise"]
+
+[[subject]]
+id = "religion"
+fr = "Religion"
+nl = "Godsdienst"
+de = "Religion"
+en = "Religion"
+groups = ["primaire", "secondaire", "specialise"]
+
+[[subject]]
+id = "morale"
+fr = "Morale non confessionnelle"
+nl = "Niet-confessionele zedenleer"
+de = "Nichtkonfessionelle Sittenlehre"
+en = "Non-denominational ethics"
+groups = ["primaire", "secondaire", "specialise"]
+
+[[subject]]
+id = "cpc"
+fr = "Philosophie et citoyenneté (CPC)"
+nl = "Filosofie en burgerschap"
+de = "Philosophie und Bürgerkunde"
+en = "Philosophy and citizenship"
+groups = ["primaire", "secondaire", "specialise"]
+
+[[subject]]
+id = "fhg"
+fr = "Formation historique et géographique (FHG)"
+nl = "Geschiedenis en aardrijkskunde (1e graad)"
+de = "Geschichte und Geografie (1. Stufe)"
+en = "History and geography (lower secondary)"
+groups = ["secondaire", "specialise"]
+
+[[subject]]
+id = "histoire"
+fr = "Histoire"
+nl = "Geschiedenis"
+de = "Geschichte"
+en = "History"
+groups = ["secondaire", "promotion_sociale", "universite"]
+
+[[subject]]
+id = "geographie"
+fr = "Géographie"
+nl = "Aardrijkskunde"
+de = "Geografie"
+en = "Geography"
+groups = ["secondaire", "promotion_sociale", "universite"]
+
+[[subject]]
+id = "sciences"
+fr = "Sciences"
+nl = "Natuurwetenschappen"
+de = "Naturwissenschaften"
+en = "Science"
+groups = ["secondaire", "specialise", "cefa", "promotion_sociale"]
+
+[[subject]]
+id = "biologie"
+fr = "Biologie"
+nl = "Biologie"
+de = "Biologie"
+en = "Biology"
+groups = ["secondaire", "haute_ecole", "universite"]
+
+[[subject]]
+id = "chimie"
+fr = "Chimie"
+nl = "Chemie"
+de = "Chemie"
+en = "Chemistry"
+groups = ["secondaire", "haute_ecole", "universite"]
+
+[[subject]]
+id = "physique"
+fr = "Physique"
+nl = "Fysica"
+de = "Physik"
+en = "Physics"
+groups = ["secondaire", "haute_ecole", "universite"]
+
+[[subject]]
+id = "sciences_eco"
+fr = "Sciences économiques"
+nl = "Economie"
+de = "Wirtschaftswissenschaften"
+en = "Economics"
+groups = ["secondaire", "haute_ecole", "universite"]
+
+[[subject]]
+id = "sciences_sociales"
+fr = "Sciences sociales"
+nl = "Gedragswetenschappen"
+de = "Sozialwissenschaften"
+en = "Social sciences"
+groups = ["secondaire", "haute_ecole", "universite"]
+
+[[subject]]
+id = "informatique"
+fr = "Informatique"
+nl = "Informatica"
+de = "Informatik"
+en = "Computer science"
+groups = ["secondaire", "promotion_sociale", "haute_ecole", "universite"]
+
+[[subject]]
+id = "education_technologie"
+fr = "Éducation par la technologie"
+nl = "STEM"
+de = "Technologieunterricht"
+en = "Technology education"
+groups = ["secondaire"]
+
+[[subject]]
+id = "education_medias"
+fr = "Éducation aux médias"
+nl = "Mediawijsheid"
+de = "Medienerziehung"
+en = "Media literacy"
+groups = ["primaire", "secondaire"]
+
+[[subject]]
+id = "eva"
+fr = "Éducation à la vie relationnelle, affective et sexuelle (EVRAS)"
+nl = "Relationele en seksuele vorming"
+de = "Beziehungs- und Sexualerziehung"
+en = "Relationship and sexuality education"
+groups = ["primaire", "secondaire", "specialise"]
+
+# Qualifiant (technique, professionnel, alternance)
+
+[[subject]]
+id = "bureautique"
+fr = "Bureautique"
+nl = "Kantoortoepassingen"
+de = "Büroinformatik"
+en = "Office software"
+groups = ["secondaire", "cefa", "ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "comptabilite"
+fr = "Comptabilité"
+nl = "Boekhouden"
+de = "Buchhaltung"
+en = "Accounting"
+groups = ["secondaire", "cefa", "ifapme", "promotion_sociale", "haute_ecole"]
+
+[[subject]]
+id = "vente"
+fr = "Vente et commerce"
+nl = "Verkoop en handel"
+de = "Verkauf und Handel"
+en = "Sales and retail"
+groups = ["secondaire", "cefa", "ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "hotellerie"
+fr = "Hôtellerie – restauration"
+nl = "Hotel – restaurant"
+de = "Hotel- und Gaststättengewerbe"
+en = "Hospitality and catering"
+groups = ["secondaire", "specialise", "cefa", "ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "boulangerie"
+fr = "Boulangerie – pâtisserie"
+nl = "Bakkerij – banketbakkerij"
+de = "Bäckerei – Konditorei"
+en = "Bakery and pastry"
+groups = ["secondaire", "cefa", "ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "mecanique"
+fr = "Mécanique"
+nl = "Mechanica"
+de = "Mechanik"
+en = "Mechanics"
+groups = ["secondaire", "specialise", "cefa", "ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "electricite"
+fr = "Électricité"
+nl = "Elektriciteit"
+de = "Elektrotechnik"
+en = "Electrical engineering"
+groups = ["secondaire", "specialise", "cefa", "ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "construction"
+fr = "Construction – gros œuvre"
+nl = "Bouw – ruwbouw"
+de = "Bauwesen – Rohbau"
+en = "Construction"
+groups = ["secondaire", "specialise", "cefa", "ifapme"]
+
+[[subject]]
+id = "menuiserie"
+fr = "Menuiserie"
+nl = "Schrijnwerk"
+de = "Schreinerei"
+en = "Joinery"
+groups = ["secondaire", "specialise", "cefa", "ifapme"]
+
+[[subject]]
+id = "coiffure"
+fr = "Coiffure"
+nl = "Haarzorg"
+de = "Friseurhandwerk"
+en = "Hairdressing"
+groups = ["secondaire", "cefa", "ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "soins_personnes"
+fr = "Services aux personnes (puériculture, aide familial·e)"
+nl = "Zorg en welzijn"
+de = "Personenbezogene Dienstleistungen"
+en = "Care and social services"
+groups = ["secondaire", "specialise", "cefa", "promotion_sociale"]
+
+[[subject]]
+id = "horticulture"
+fr = "Horticulture – agronomie"
+nl = "Tuinbouw – land- en tuinbouw"
+de = "Gartenbau – Landwirtschaft"
+en = "Horticulture and agriculture"
+groups = ["secondaire", "specialise", "cefa", "ifapme"]
+
+[[subject]]
+id = "arts_appliques"
+fr = "Arts appliqués"
+nl = "Toegepaste beeldende kunst"
+de = "Angewandte Kunst"
+en = "Applied arts"
+groups = ["secondaire", "esa"]
+
+[[subject]]
+id = "formation_generale"
+fr = "Formation générale"
+nl = "Algemene vorming"
+de = "Allgemeinbildung"
+en = "General education"
+groups = ["cefa", "ifapme"]
+
+[[subject]]
+id = "formation_sociale"
+fr = "Formation sociale"
+nl = "Maatschappelijke vorming"
+de = "Sozialkunde"
+en = "Social education"
+groups = ["cefa"]
+
+[[subject]]
+id = "pratique_professionnelle"
+fr = "Pratique professionnelle"
+nl = "Beroepspraktijk"
+de = "Berufspraxis"
+en = "Professional practice"
+groups = ["secondaire", "specialise", "cefa", "ifapme"]
+
+[[subject]]
+id = "gestion"
+fr = "Connaissances de gestion"
+nl = "Bedrijfsbeheer"
+de = "Betriebsführung"
+en = "Business management"
+groups = ["ifapme", "promotion_sociale"]
+
+[[subject]]
+id = "logopedie"
+fr = "Logopédie"
+nl = "Logopedie"
+de = "Logopädie"
+en = "Speech therapy"
+groups = ["specialise", "haute_ecole"]
+
+[[subject]]
+id = "autonomie"
+fr = "Autonomie et vie quotidienne"
+nl = "Zelfredzaamheid"
+de = "Selbstständigkeit im Alltag"
+en = "Independent living skills"
+groups = ["specialise"]
+
+# Promotion sociale
+
+[[subject]]
+id = "fle"
+fr = "Français langue étrangère (FLE)"
+nl = "Frans als vreemde taal"
+de = "Französisch als Fremdsprache"
+en = "French as a foreign language"
+groups = ["promotion_sociale"]
+
+[[subject]]
+id = "nt2"
+fr = "Néerlandais langue étrangère"
+nl = "Nederlands tweede taal (NT2)"
+de = "Niederländisch als Fremdsprache"
+en = "Dutch as a second language"
+groups = ["promotion_sociale"]
+
+[[subject]]
+id = "daf"
+fr = "Allemand langue étrangère"
+nl = "Duits als vreemde taal"
+de = "Deutsch als Fremdsprache (DaF)"
+en = "German as a foreign language"
+groups = ["promotion_sociale"]
+
+[[subject]]
+id = "alpha"
+fr = "Alphabétisation"
+nl = "Alfabetisering"
+de = "Alphabetisierung"
+en = "Literacy"
+groups = ["promotion_sociale"]
+
+[[subject]]
+id = "cess"
+fr = "Humanités pour adultes (CESS)"
+nl = "Secundair diploma voor volwassenen (TKO)"
+de = "Sekundarabschluss für Erwachsene"
+en = "Secondary diploma for adults"
+groups = ["promotion_sociale"]
+
+# Académies
+
+[[subject]]
+id = "formation_musicale"
+fr = "Formation musicale (solfège)"
+nl = "Algemene muzikale cultuur (AMC)"
+de = "Musiktheorie"
+en = "Music theory"
+groups = ["academie"]
+
+[[subject]]
+id = "instrument"
+fr = "Instrument"
+nl = "Instrument"
+de = "Instrument"
+en = "Instrument"
+groups = ["academie", "esa"]
+
+[[subject]]
+id = "chant"
+fr = "Chant"
+nl = "Zang"
+de = "Gesang"
+en = "Singing"
+groups = ["academie", "esa"]
+
+[[subject]]
+id = "arts_parole"
+fr = "Arts de la parole et du théâtre"
+nl = "Woordkunst-drama"
+de = "Sprecherziehung und Theater"
+en = "Drama and speech arts"
+groups = ["academie", "esa"]
+
+[[subject]]
+id = "danse"
+fr = "Danse"
+nl = "Dans"
+de = "Tanz"
+en = "Dance"
+groups = ["academie", "esa"]
+
+[[subject]]
+id = "arts_plastiques"
+fr = "Arts plastiques"
+nl = "Beeldende kunst"
+de = "Bildende Kunst"
+en = "Visual arts"
+groups = ["academie", "esa", "secondaire"]
+
+# Supérieur (haute école, ESA, université)
+
+[[subject]]
+id = "pedagogie"
+fr = "Sciences de l'éducation – pédagogie"
+nl = "Pedagogie – lerarenopleiding"
+de = "Pädagogik – Lehrerausbildung"
+en = "Education sciences"
+groups = ["haute_ecole", "universite"]
+
+[[subject]]
+id = "psychologie"
+fr = "Psychologie"
+nl = "Psychologie"
+de = "Psychologie"
+en = "Psychology"
+groups = ["haute_ecole", "universite"]
+
+[[subject]]
+id = "droit"
+fr = "Droit"
+nl = "Rechten"
+de = "Rechtswissenschaft"
+en = "Law"
+groups = ["haute_ecole", "universite"]
+
+[[subject]]
+id = "medecine"
+fr = "Médecine"
+nl = "Geneeskunde"
+de = "Medizin"
+en = "Medicine"
+groups = ["universite"]
+
+[[subject]]
+id = "soins_infirmiers"
+fr = "Soins infirmiers"
+nl = "Verpleegkunde"
+de = "Krankenpflege"
+en = "Nursing"
+groups = ["haute_ecole", "promotion_sociale"]
+
+[[subject]]
+id = "kinesitherapie"
+fr = "Kinésithérapie"
+nl = "Kinesitherapie"
+de = "Physiotherapie"
+en = "Physiotherapy"
+groups = ["haute_ecole", "universite"]
+
+[[subject]]
+id = "ingenierie"
+fr = "Sciences de l'ingénieur"
+nl = "Ingenieurswetenschappen"
+de = "Ingenieurwissenschaften"
+en = "Engineering"
+groups = ["haute_ecole", "universite"]
+
+[[subject]]
+id = "gestion_entreprise"
+fr = "Sciences de gestion"
+nl = "Handelswetenschappen"
+de = "Betriebswirtschaft"
+en = "Business administration"
+groups = ["haute_ecole", "universite", "promotion_sociale"]
+
+[[subject]]
+id = "marketing"
+fr = "Marketing"
+nl = "Marketing"
+de = "Marketing"
+en = "Marketing"
+groups = ["haute_ecole", "promotion_sociale"]
+
+[[subject]]
+id = "communication"
+fr = "Information et communication"
+nl = "Communicatiewetenschappen"
+de = "Kommunikationswissenschaft"
+en = "Communication studies"
+groups = ["haute_ecole", "universite"]
+
+[[subject]]
+id = "langues_lettres"
+fr = "Langues et lettres"
+nl = "Taal- en letterkunde"
+de = "Sprach- und Literaturwissenschaft"
+en = "Languages and literature"
+groups = ["universite"]
+
+[[subject]]
+id = "philosophie"
+fr = "Philosophie"
+nl = "Wijsbegeerte"
+de = "Philosophie"
+en = "Philosophy"
+groups = ["universite", "secondaire"]
+
+[[subject]]
+id = "sciences_politiques"
+fr = "Sciences politiques"
+nl = "Politieke wetenschappen"
+de = "Politikwissenschaft"
+en = "Political science"
+groups = ["universite"]
+
+[[subject]]
+id = "architecture"
+fr = "Architecture"
+nl = "Architectuur"
+de = "Architektur"
+en = "Architecture"
+groups = ["universite", "esa"]
+
+[[subject]]
+id = "arts_numeriques"
+fr = "Arts numériques et design"
+nl = "Digitale kunst en design"
+de = "Digitale Kunst und Design"
+en = "Digital arts and design"
+groups = ["esa", "haute_ecole", "promotion_sociale"]
+
+[[subject]]
+id = "statistiques"
+fr = "Statistiques"
+nl = "Statistiek"
+de = "Statistik"
+en = "Statistics"
+groups = ["haute_ecole", "universite"]
+
+[[subject]]
+id = "methodologie"
+fr = "Méthodologie et TFE"
+nl = "Methodologie en bachelorproef"
+de = "Methodik und Abschlussarbeit"
+en = "Methodology and final thesis"
+groups = ["haute_ecole", "universite", "esa", "promotion_sociale"]

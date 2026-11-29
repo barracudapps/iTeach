@@ -1,0 +1,524 @@
+# Français (Belgique) — langue de référence.
+[app]
+name = "iTeach"
+
+[nav]
+dashboard = "Tableau de bord"
+classes = "Classes"
+grades = "Encodage"
+documents = "Documents"
+generator = "Fiches"
+planning = "Planning"
+settings = "Paramètres"
+
+[common]
+add = "Ajouter"
+all_subjects = "Toutes les matières"
+back = "Retour"
+cancel = "Annuler"
+confirm = "Confirmer"
+delete = "Supprimer"
+edit = "Modifier"
+hide = "Masquer"
+move_down = "Descendre"
+move_up = "Monter"
+next = "Suivant"
+none = "— Aucune —"
+not_found = "Élément introuvable."
+open = "Ouvrir"
+save = "Enregistrer"
+search = "Rechercher…"
+show = "Afficher"
+unknown = "Inconnu"
+version = "Version {version}"
+
+[weekday]
+1 = "Lundi"
+2 = "Mardi"
+3 = "Mercredi"
+4 = "Jeudi"
+5 = "Vendredi"
+6 = "Samedi"
+7 = "Dimanche"
+
+[onboarding]
+step_welcome = "Bienvenue"
+step_groups = "Enseignement"
+step_subjects = "Matières"
+step_class = "Première classe"
+welcome_title = "Bienvenue dans iTeach"
+welcome_text = "Votre assistant au quotidien : encodage des points, documents, fiches d'exercices, planning entre vos écoles et conseils pour vos classes. Vos données restent sur votre appareil."
+your_name = "Votre nom (tel qu'affiché sur les fiches)"
+name_placeholder = "Ex. : Mme Dupont"
+groups_title = "Où enseignez-vous ?"
+groups_text = "Choisissez un ou plusieurs groupes d'enseignement : la liste des matières s'adapte."
+subjects_title = "Quelles matières donnez-vous ?"
+subjects_text = "Cochez vos cours. Vous pouvez ajouter une matière qui ne figure pas dans la liste."
+custom_subject = "Autre matière…"
+class_title = "Votre première classe"
+class_text = "Facultatif : vous pourrez ajouter d'autres classes ensuite."
+try_demo = "Découvrir avec des données de démo"
+skip = "Passer"
+finish = "Terminer"
+
+[dashboard]
+hello = "Bonjour {name} !"
+hello_anonymous = "Bonjour !"
+customize = "Personnaliser"
+done = "Terminer"
+add_widget = "Ajouter un bloc :"
+reset = "Réinitialiser"
+empty = "Votre tableau de bord est vide : cliquez sur « Personnaliser » pour ajouter des blocs."
+all_classes = "Toutes les classes"
+no_risk = "Aucun élève en difficulté pour le moment. 👏"
+open_planning = "Voir le planning"
+
+[widget]
+class_averages = "Moyenne de chaque classe"
+class_distribution = "Répartition des moyennes"
+class_evolution = "Évolution de la classe"
+student_evolution = "Évolution d'un élève"
+at_risk = "Élèves à suivre"
+advice = "Conseils personnalisés"
+today = "Ma journée"
+upcoming = "Prochains événements"
+recent_evaluations = "Dernières évaluations"
+
+[classes]
+subtitle = "Vos classes, leurs élèves et leurs résultats."
+new = "Nouvelle classe"
+edit = "Modifier la classe"
+empty = "Aucune classe pour l'instant. Commencez par en créer une."
+n_students = "{count} élève(s)"
+students = "Élèves"
+no_students = "Aucun élève dans cette classe."
+evaluations = "Évaluations"
+import = "Importer une liste"
+import_help = "Collez une liste depuis Excel, ProEco, Smartschool… : une ligne par élève, « NOM;Prénom » (le point-virgule, la virgule ou la tabulation conviennent)."
+import_preview = "{count} élève(s) détecté(s)"
+imported = "{count} élève(s) importé(s)."
+export_csv = "Exporter (Excel)"
+grades_file = "Points"
+delete = "Supprimer la classe"
+confirm_delete = "Supprimer définitivement cette classe, ses élèves et leurs points ?"
+
+[class]
+name = "Nom de la classe"
+name_placeholder = "Ex. : 5e A, 3TQ, Bloc 1 – groupe 2"
+label = "Classe"
+school = "Établissement"
+group = "Enseignement"
+year = "Année"
+subjects = "Matières données dans cette classe"
+color = "Couleur"
+
+[school]
+name = "Nom de l'établissement"
+address = "Adresse"
+address_placeholder = "Rue, numéro, code postal, commune"
+
+[student]
+name = "Élève"
+last_name = "Nom"
+first_name = "Prénom"
+by_subject = "Moyenne par matière"
+results = "Résultats"
+score = "Points"
+follow_up = "Suivi"
+accommodations = "Aménagements raisonnables"
+accommodations_placeholder = "Ex. : dyslexie — police agrandie, temps majoré, calculatrice autorisée"
+notes = "Remarques"
+notes_placeholder = "Observations, contacts avec les parents, le CPMS, l'éducateur…"
+delete = "Supprimer l'élève"
+confirm_delete = "Supprimer définitivement cet élève et ses points ?"
+
+[evaluation]
+title = "Intitulé"
+title_placeholder = "Ex. : Interro – les fractions"
+subject = "Matière"
+kind = "Type"
+date = "Date"
+max = "Sur (total)"
+weight = "Pondération"
+period = "Période / bulletin"
+period_placeholder = "Ex. : P1, Noël, Juin"
+invalid_max = "Le total doit être un nombre positif."
+invalid_date = "Date invalide."
+
+[eval_kind]
+interro = "Interro"
+bilan = "Bilan / contrôle"
+examen = "Examen"
+devoir = "Devoir"
+travail = "Travail / projet"
+oral = "Oral"
+formative = "Évaluation formative"
+
+[grades]
+subtitle = "Choisissez une évaluation pour encoder les points, ou créez-en une."
+new_evaluation = "Nouvelle évaluation"
+create_and_encode = "Créer et encoder"
+no_evaluations = "Aucune évaluation encodée."
+encoded_count = "{done} / {total} résultats encodés"
+help = "Tapez les points (virgule ou point décimal) puis Tab pour passer à l'élève suivant. « Abs. » = absent, « Disp. » = absence justifiée ou dispense : ces résultats ne comptent pas dans la moyenne."
+invalid = "Points invalides : entrez un nombre entre 0 et {max}."
+delete_evaluation = "Supprimer l'évaluation"
+confirm_delete = "Supprimer cette évaluation et tous ses résultats ?"
+
+[grade]
+absent = "Absent"
+absent_short = "Abs."
+excused = "Absence justifiée / dispensé"
+excused_short = "Disp."
+
+[stats]
+average = "Moyenne"
+median = "Médiane"
+success_rate = "Taux de réussite"
+success_rate_n = "{rate} de réussite · {count} élève(s)"
+spread = "Écart-type"
+min_max = "Min. – max."
+trend = "Tendance"
+trend_up = "En progrès"
+trend_down = "En recul"
+trend_flat = "Stable"
+absences = "Absences"
+distribution = "Répartition des moyennes (%)"
+distribution_hint = "Nombre d'élèves par tranche de 10 % ; en rouge, sous le seuil de réussite."
+evolution = "Évolution"
+no_data = "Pas encore assez de résultats."
+student = "Élève"
+class_average = "Moyenne de la classe"
+
+[advice]
+title = "Conseils pour cette classe"
+for_student = "Conseils pour {name}"
+none = "Aucun conseil pour le moment."
+
+[advice.not_enough_data]
+title = "Encore trop peu de résultats pour {class}"
+body = "Encodez au moins deux évaluations pour obtenir des conseils fiables. Pensez aussi aux évaluations formatives : elles renseignent sans sanctionner."
+
+[advice.class_low_average]
+title = "{class} : moyenne sous le seuil ({average})"
+body = "Prévoyez une remédiation collective : revenez sur les prérequis, proposez des exercices guidés puis autonomes, et une évaluation formative avant la prochaine évaluation certificative. Vérifiez aussi que le niveau de l'évaluation correspond aux attendus du référentiel."
+
+[advice.class_ceiling]
+title = "{class} : très bons résultats ({average})"
+body = "La classe maîtrise : augmentez le défi avec des tâches complexes, des problèmes ouverts ou des projets. Vérifiez que vos évaluations permettent encore de distinguer les niveaux de maîtrise."
+
+[advice.class_heterogeneous]
+title = "{class} : classe très hétérogène (écart-type {spread})"
+body = "Différenciez : groupes de besoin, plans de travail, tutorat entre pairs, consignes à plusieurs niveaux. Les élèves avancés peuvent recevoir des prolongements pendant que vous accompagnez un petit groupe."
+
+[advice.class_many_failures]
+title = "{class} : {rate} des élèves sous le seuil"
+body = "La moyenne cache des écarts : un groupe important n'atteint pas le seuil. Identifiez les difficultés communes (analyse d'erreurs) et organisez une remédiation ciblée pour ce groupe."
+
+[advice.class_declining]
+title = "{class} : résultats en baisse (≈ {drop} par évaluation)"
+body = "Les résultats diminuent d'évaluation en évaluation. Le rythme est peut-être trop soutenu ou les notions de plus en plus complexes : ménagez un temps de consolidation, de réactivation et de synthèse."
+
+[advice.class_improving]
+title = "{class} : belle progression (≈ +{gain} par évaluation)"
+body = "Vos choix pédagogiques portent leurs fruits. Partagez ces progrès avec la classe : rendre visible la progression renforce la motivation."
+
+[advice.evaluation_failed]
+title = "« {evaluation} » : seulement {rate} de réussite"
+body = "La majorité de la classe a échoué : la notion n'est probablement pas acquise. Analysez les erreurs les plus fréquentes, réexpliquez autrement (manipulation, schéma, exemple concret) et proposez une seconde chance."
+
+[advice.class_absences]
+title = "{class} : beaucoup d'absences aux évaluations ({rate})"
+body = "Les absences faussent les moyennes et la progression. Prévoyez des modalités de rattrapage et, si nécessaire, signalez la situation à l'éducateur ou au CPMS."
+
+[advice.class_need_groups]
+title = "{count} élèves à suivre de près"
+body = "Formez un groupe de besoin ({names}) pour une remédiation ciblée, en classe ou lors d'une heure de remédiation."
+
+[advice.class_ok]
+title = "{class} : situation saine ({average})"
+body = "Pas de signal d'alerte. Continuez à varier les évaluations formatives pour détecter tôt les difficultés."
+
+[advice.student_accommodations]
+title = "Aménagements raisonnables pour {name}"
+body = "Pensez à appliquer les aménagements prévus lors des évaluations : {accommodations}."
+
+[advice.student_absences]
+title = "{name} : {count} absences aux évaluations"
+body = "Assurez-vous que les matières manquées sont rattrapées et prévoyez une évaluation de rattrapage. En cas d'absences répétées, informez l'éducateur et, si besoin, le CPMS."
+
+[advice.student_not_enough_data]
+title = "Pas encore assez de résultats pour {name}"
+body = "Les conseils personnalisés apparaîtront après au moins deux évaluations."
+
+[advice.student_failing]
+title = "{name} est en difficulté ({average})"
+body = "Proposez une remédiation individualisée et identifiez la cause (prérequis, méthode, compréhension des consignes, contexte). Si la difficulté persiste, envisagez un PIA (plan individualisé d'apprentissage) et un contact avec les parents ou le CPMS."
+
+[advice.student_below_class]
+title = "{name} est sous la moyenne de la classe ({average} contre {class_average})"
+body = "Sans être en échec, {name} décroche par rapport au groupe. Un petit entretien et des exercices ciblés peuvent éviter que l'écart ne se creuse."
+
+[advice.student_excellent]
+title = "{name} excelle ({average})"
+body = "Proposez des défis et des prolongements pour maintenir la motivation. {name} pourrait aussi jouer le rôle de tuteur ou tutrice pour des camarades."
+
+[advice.student_declining]
+title = "{name} : résultats en baisse (≈ {drop} par évaluation)"
+body = "Une baisse régulière mérite une discussion : fatigue, méthode de travail, difficultés personnelles ? Faites le point avec {name} et, si nécessaire, avec les parents."
+
+[advice.student_improving]
+title = "{name} progresse (≈ +{gain} par évaluation)"
+body = "Valorisez cette progression auprès de {name} (et dans le bulletin) : c'est un puissant moteur de motivation."
+
+[advice.student_irregular]
+title = "{name} : résultats irréguliers"
+body = "Les résultats varient fortement d'une évaluation à l'autre. Travaillez la méthode et la planification (journal de classe, étude régulière) et vérifiez si certains types d'évaluation posent problème."
+
+[advice.student_subject_gap]
+title = "{name} : écart entre {strong} et {weak}"
+body = "{name} réussit nettement mieux en {strong} qu'en {weak}. Appuyez-vous sur ses points forts pour aborder la matière plus difficile, et ciblez la remédiation en {weak}."
+
+[advice.student_ok]
+title = "{name} : parcours régulier ({average})"
+body = "Pas de signal d'alerte. Continuez à encourager {name} et à lui donner des retours précis."
+
+[documents]
+subtitle = "Centralisez vos cours, fiches et documents administratifs, et partagez-les facilement."
+add = "Ajouter des documents"
+kind = "Catégorie"
+tags = "Étiquettes"
+tags_placeholder = "Ex. : fractions, révision, juin"
+choose_files = "Choisissez un ou plusieurs fichiers (PDF, Word, images…) : ils seront copiés dans iTeach."
+stored_in = "Dossier des documents : {path}"
+added = "{count} document(s) ajouté(s)."
+all_kinds = "Toutes les catégories"
+empty = "Aucun document."
+share = "Partager"
+share_help = "Une copie est placée dans le dossier « exports » pour l'envoyer par e-mail, Smartschool, Teams… Le partage est noté dans l'historique du document."
+share_with = "Destinataire (collègue, classe, e-mail…)"
+export_copy = "Exporter une copie"
+by_mail = "Rédiger un e-mail"
+mail_body = "Bonjour,\n\nVous trouverez en pièce jointe le document « {title} ».\n\nBonne journée !"
+shared_n = "Partagé {count} fois"
+
+[doc_kind]
+course = "Cours / préparation"
+exercises = "Exercices"
+test = "Interro / examen"
+correction = "Corrigé"
+admin = "Administratif"
+other = "Autre"
+
+[generator]
+subtitle = "Générez en quelques clics des fiches d'exercices, des interros ou des devoirs, avec leur corrigé."
+sheet = "Fiche"
+kind = "Type de fiche"
+title = "Titre"
+sections = "Exercices ({points} pts)"
+count = "Nombre d'items"
+points_each = "Points par item"
+add_section = "Ajouter un exercice"
+vocabulary = "Vocabulaire (un mot par ligne : « mot = traduction »)"
+bank_subject = "Matière des questions"
+new_variant = "Nouvelle variante"
+with_answers = "Ajouter le corrigé"
+save = "Enregistrer dans mes documents"
+saved = "Fiche enregistrée dans vos documents."
+print = "Imprimer / PDF"
+print_hint = "La fiche s'ouvre dans votre navigateur : utilisez Imprimer › Enregistrer en PDF."
+copy_text = "Copier le texte"
+copied = "Texte copié dans le presse-papiers."
+preview = "Aperçu"
+tag = "généré"
+bank = "Banque de questions ({count})"
+bank_empty = "Aucune question : ajoutez vos questions pour les réutiliser dans vos interros."
+question_kind = "Type de question"
+question = "Question"
+question_placeholder = "Ex. : Quelle est la capitale de la Belgique ? (texte à trous : ___)"
+answer = "Réponse"
+points = "Points"
+choices = "Propositions (séparées par |)"
+add_question = "Ajouter la question"
+
+[sheet_kind]
+exercises = "Fiche d'exercices"
+test = "Interro"
+homework = "Devoir"
+
+[difficulty]
+easy = "Facile"
+medium = "Moyen"
+hard = "Difficile"
+
+[exercise]
+addition = "Additions"
+subtraction = "Soustractions"
+multiplication = "Multiplications"
+tables = "Tables de multiplication"
+division = "Divisions"
+mental_math = "Calcul mental"
+fractions = "Simplifier des fractions"
+equations = "Équations du 1er degré"
+percentages = "Pourcentages"
+units = "Conversions d'unités"
+rounding = "Arrondis"
+vocabulary = "Vocabulaire"
+question_bank = "Banque de questions"
+
+[exercise_instr]
+addition = "Calcule les additions."
+subtraction = "Calcule les soustractions."
+multiplication = "Calcule les multiplications."
+tables = "Complète (tables de multiplication)."
+division = "Calcule les divisions."
+mental_math = "Calcule mentalement."
+fractions = "Simplifie les fractions (fraction irréductible)."
+equations = "Résous les équations."
+percentages = "Calcule les pourcentages."
+units = "Convertis."
+rounding = "Arrondis."
+vocabulary = "Traduis."
+question_bank = "Réponds aux questions."
+
+[question_kind]
+open = "Question ouverte"
+mcq = "QCM"
+true_false = "Vrai / faux"
+fill_blank = "Texte à trous"
+
+[gen]
+name = "Nom et prénom"
+class = "Classe"
+date = "Date"
+answer_key = "corrigé"
+remainder = "reste"
+of = "de"
+round_unit = "à l'unité"
+round_tenth = "au dixième"
+round_hundredth = "au centième"
+true = "Vrai"
+false = "Faux"
+teacher_signature = "Signature du professeur"
+parent_signature = "Signature des parents"
+footer = "Fiche générée avec iTeach · variante n° {seed}"
+
+[planning]
+subtitle = "Votre horaire, vos trajets entre écoles et vos sorties scolaires."
+tab_day = "Ma journée"
+tab_week = "Horaire"
+tab_events = "Sorties & événements"
+tab_schools = "Écoles & lieux"
+date = "Date"
+mode = "Déplacement"
+i_am_at = "Je pars d'un lieu précis à une heure précise"
+place_name = "Nom du lieu"
+place_name_placeholder = "Ex. : Domicile, gare de Namur"
+at_time = "À"
+start_point = "Point de départ"
+use_home = "Utiliser mon domicile"
+refine = "Affiner avec l'itinéraire routier (en ligne)"
+refined = "Temps de trajet mis à jour."
+estimate_help = "Hors ligne, les temps de trajet sont estimés d'après la distance et le mode de déplacement. En ligne, l'itinéraire routier (OpenStreetMap) est utilisé pour la voiture."
+nothing = "Rien de prévu ce jour-là."
+nothing_today = "Rien de prévu aujourd'hui."
+total_travel = "{minutes} min de trajet"
+conflicts = "{count} trajet(s) trop court(s)"
+unknown = "{count} trajet(s) non estimé(s) : coordonnées manquantes"
+travel = "{from} → {to} : {minutes} min, partir à {time}"
+travel_unknown = "{from} → {to} : durée inconnue (ajoutez les coordonnées)"
+late = "Retard prévisible : {minutes} min"
+geocode = "Localiser"
+geocode_help = "Rechercher l'adresse (OpenStreetMap)"
+geocode_none = "Adresse introuvable. Essayez avec le code postal et la commune."
+offline = "Service en ligne indisponible"
+here = "Ma position"
+my_position = "Utiliser ma position actuelle"
+position_error = "Position indisponible"
+coordinates = "Coordonnées :"
+invalid_coords = "Coordonnées invalides (format : 50.4669, 4.8675)."
+no_coords = "sans coordonnées"
+weekday = "Jour"
+start = "Début"
+end = "Fin"
+room = "Local"
+label = "Libellé"
+label_placeholder = "Ex. : surveillance, concertation"
+school_of_class = "École de la classe"
+add_slot = "Ajouter une heure de cours"
+invalid_time = "Heure invalide."
+schools_help = "Ajoutez vos implantations avec leur adresse : iTeach calcule les temps de trajet entre deux cours dans des écoles différentes."
+add_school = "Ajouter un établissement"
+no_events = "Aucun événement prévu."
+add_event = "Nouvelle sortie ou événement"
+event_title = "Intitulé"
+event_title_placeholder = "Ex. : Visite du musée, classe de dépaysement"
+event_kind = "Type"
+event_place_placeholder = "Ex. : Musée L, Louvain-la-Neuve"
+departure_settings = "Calcul de l'heure de départ"
+from = "Départ de"
+margin = "Marge (min)"
+leave_at = "Départ conseillé : {time} ({minutes} min de trajet + {margin} min de marge)"
+departure_unknown = "Ajoutez les coordonnées du lieu pour calculer l'heure de départ."
+
+[event_kind]
+medical_visit = "Visite médicale (PSE)"
+outing = "Sortie scolaire"
+class_council = "Conseil de classe"
+parent_meeting = "Réunion de parents"
+meeting = "Concertation / réunion"
+training = "Formation continuée"
+other = "Autre"
+
+[travel]
+car = "Voiture"
+public_transport = "Transports en commun (TEC, De Lijn, STIB, SNCB)"
+bike = "Vélo"
+walk = "À pied"
+
+[settings]
+profile = "Profil"
+language = "Langue"
+threshold = "Seuil de réussite : {value} %"
+threshold_help = "Généralement 50 % dans l'enseignement obligatoire, 10/20 dans le supérieur."
+travel_mode = "Mode de déplacement habituel"
+updates = "Mises à jour"
+auto_check = "Vérifier les mises à jour au démarrage"
+updates_help = "Chaque nouvelle version est publiée sur GitHub après validation des tests automatiques. Sur ordinateur, iTeach peut s'installer automatiquement ; sur mobile, la mise à jour passe par le fichier d'installation ou le store."
+releases = "Toutes les versions"
+data = "Données"
+data_location = "Vos données sont enregistrées dans : {path}"
+privacy = "Aucune donnée d'élève n'est envoyée sur Internet. Faites des sauvegardes régulières."
+open_folder = "Ouvrir le dossier"
+backup = "Exporter une sauvegarde"
+backup_file = "sauvegarde"
+restore = "Restaurer une sauvegarde"
+restored = "Sauvegarde restaurée."
+restore_error = "Fichier de sauvegarde invalide"
+load_demo = "Charger les données de démo"
+reset = "Tout effacer"
+confirm_demo = "Remplacer toutes vos données par les données de démonstration ?"
+confirm_reset = "Effacer définitivement toutes vos données ?"
+home = "Domicile"
+home_help = "Votre point de départ habituel pour le calcul des trajets."
+about = "À propos"
+about_text = "iTeach est une application libre et gratuite, conçue pour les enseignants de Belgique — de la maternelle à l'université."
+documentation = "Documentation"
+report_bug = "Signaler un problème"
+
+[update]
+available = "La version {version} d'iTeach est disponible."
+install = "Installer"
+installing = "Installation…"
+installed = "Version {version} installée : redémarrez iTeach."
+failed = "La mise à jour a échoué"
+download = "Télécharger"
+check = "Vérifier maintenant"
+up_to_date = "Vous utilisez la dernière version."
+check_failed = "Vérification impossible"
+
+[toast]
+saved = "Enregistré."
+save_error = "Impossible d'enregistrer les données"
+load_error = "Impossible de lire les données"
+exported = "Fichier exporté : {path}"

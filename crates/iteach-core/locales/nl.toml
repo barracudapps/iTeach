@@ -1,0 +1,524 @@
+# Nederlands (België / Vlaanderen).
+[app]
+name = "iTeach"
+
+[nav]
+dashboard = "Dashboard"
+classes = "Klassen"
+grades = "Punten"
+documents = "Documenten"
+generator = "Werkbladen"
+planning = "Planning"
+settings = "Instellingen"
+
+[common]
+add = "Toevoegen"
+all_subjects = "Alle vakken"
+back = "Terug"
+cancel = "Annuleren"
+confirm = "Bevestigen"
+delete = "Verwijderen"
+edit = "Bewerken"
+hide = "Verbergen"
+move_down = "Omlaag"
+move_up = "Omhoog"
+next = "Volgende"
+none = "— Geen —"
+not_found = "Niet gevonden."
+open = "Openen"
+save = "Opslaan"
+search = "Zoeken…"
+show = "Tonen"
+unknown = "Onbekend"
+version = "Versie {version}"
+
+[weekday]
+1 = "Maandag"
+2 = "Dinsdag"
+3 = "Woensdag"
+4 = "Donderdag"
+5 = "Vrijdag"
+6 = "Zaterdag"
+7 = "Zondag"
+
+[onboarding]
+step_welcome = "Welkom"
+step_groups = "Onderwijs"
+step_subjects = "Vakken"
+step_class = "Eerste klas"
+welcome_title = "Welkom bij iTeach"
+welcome_text = "Je dagelijkse assistent: punten ingeven, documenten, werkbladen, planning tussen je scholen en tips voor je klassen. Je gegevens blijven op je toestel."
+your_name = "Je naam (zoals op de werkbladen)"
+name_placeholder = "Bv. Mevr. Peeters"
+groups_title = "Waar geef je les?"
+groups_text = "Kies een of meer onderwijsniveaus: de lijst met vakken past zich aan."
+subjects_title = "Welke vakken geef je?"
+subjects_text = "Vink je vakken aan. Je kunt een vak toevoegen dat niet in de lijst staat."
+custom_subject = "Ander vak…"
+class_title = "Je eerste klas"
+class_text = "Optioneel: je kunt later nog klassen toevoegen."
+try_demo = "Ontdek met demogegevens"
+skip = "Overslaan"
+finish = "Klaar"
+
+[dashboard]
+hello = "Dag {name}!"
+hello_anonymous = "Dag!"
+customize = "Aanpassen"
+done = "Klaar"
+add_widget = "Blok toevoegen:"
+reset = "Standaard herstellen"
+empty = "Je dashboard is leeg: klik op ‘Aanpassen’ om blokken toe te voegen."
+all_classes = "Alle klassen"
+no_risk = "Momenteel geen leerlingen in moeilijkheden. 👏"
+open_planning = "Planning bekijken"
+
+[widget]
+class_averages = "Gemiddelde per klas"
+class_distribution = "Spreiding van de gemiddelden"
+class_evolution = "Evolutie van de klas"
+student_evolution = "Evolutie van een leerling"
+at_risk = "Leerlingen om op te volgen"
+advice = "Gepersonaliseerde tips"
+today = "Mijn dag"
+upcoming = "Komende activiteiten"
+recent_evaluations = "Recente evaluaties"
+
+[classes]
+subtitle = "Je klassen, hun leerlingen en hun resultaten."
+new = "Nieuwe klas"
+edit = "Klas bewerken"
+empty = "Nog geen klassen. Maak er eerst een aan."
+n_students = "{count} leerling(en)"
+students = "Leerlingen"
+no_students = "Geen leerlingen in deze klas."
+evaluations = "Evaluaties"
+import = "Lijst importeren"
+import_help = "Plak een lijst uit Excel, Smartschool, Informat…: één regel per leerling, ‘NAAM;Voornaam’ (puntkomma, komma of tab)."
+import_preview = "{count} leerling(en) gevonden"
+imported = "{count} leerling(en) geïmporteerd."
+export_csv = "Exporteren (Excel)"
+grades_file = "Punten"
+delete = "Klas verwijderen"
+confirm_delete = "Deze klas, haar leerlingen en hun punten definitief verwijderen?"
+
+[class]
+name = "Naam van de klas"
+name_placeholder = "Bv. 5A, 3 STEM, Bachelor 1 – groep 2"
+label = "Klas"
+school = "School"
+group = "Onderwijs"
+year = "Leerjaar"
+subjects = "Vakken in deze klas"
+color = "Kleur"
+
+[school]
+name = "Naam van de school"
+address = "Adres"
+address_placeholder = "Straat, nummer, postcode, gemeente"
+
+[student]
+name = "Leerling"
+last_name = "Naam"
+first_name = "Voornaam"
+by_subject = "Gemiddelde per vak"
+results = "Resultaten"
+score = "Punten"
+follow_up = "Opvolging"
+accommodations = "Redelijke aanpassingen"
+accommodations_placeholder = "Bv. dyslexie — groter lettertype, extra tijd, rekenmachine toegestaan"
+notes = "Opmerkingen"
+notes_placeholder = "Observaties, contacten met ouders, het CLB, de zorgcoördinator…"
+delete = "Leerling verwijderen"
+confirm_delete = "Deze leerling en zijn of haar punten definitief verwijderen?"
+
+[evaluation]
+title = "Titel"
+title_placeholder = "Bv. Toets – breuken"
+subject = "Vak"
+kind = "Soort"
+date = "Datum"
+max = "Op (totaal)"
+weight = "Gewicht"
+period = "Periode / rapport"
+period_placeholder = "Bv. P1, Kerst, Juni"
+invalid_max = "Het totaal moet een positief getal zijn."
+invalid_date = "Ongeldige datum."
+
+[eval_kind]
+interro = "Toets"
+bilan = "Hoofdstuktoets"
+examen = "Examen"
+devoir = "Taak"
+travail = "Werk / project"
+oral = "Mondeling"
+formative = "Formatieve evaluatie"
+
+[grades]
+subtitle = "Kies een evaluatie om punten in te geven, of maak er een aan."
+new_evaluation = "Nieuwe evaluatie"
+create_and_encode = "Aanmaken en punten ingeven"
+no_evaluations = "Nog geen evaluaties."
+encoded_count = "{done} / {total} resultaten ingegeven"
+help = "Typ de punten (komma of punt als decimaalteken) en druk op Tab voor de volgende leerling. ‘Afw.’ = afwezig, ‘Gew.’ = gewettigd afwezig of vrijgesteld: die tellen niet mee in het gemiddelde."
+invalid = "Ongeldige punten: geef een getal tussen 0 en {max}."
+delete_evaluation = "Evaluatie verwijderen"
+confirm_delete = "Deze evaluatie en alle resultaten verwijderen?"
+
+[grade]
+absent = "Afwezig"
+absent_short = "Afw."
+excused = "Gewettigd afwezig / vrijgesteld"
+excused_short = "Gew."
+
+[stats]
+average = "Gemiddelde"
+median = "Mediaan"
+success_rate = "Slaagpercentage"
+success_rate_n = "{rate} geslaagd · {count} leerling(en)"
+spread = "Standaardafwijking"
+min_max = "Min. – max."
+trend = "Trend"
+trend_up = "Vooruitgang"
+trend_down = "Achteruitgang"
+trend_flat = "Stabiel"
+absences = "Afwezigheden"
+distribution = "Spreiding van de gemiddelden (%)"
+distribution_hint = "Aantal leerlingen per schijf van 10 %; in het rood: onder de slaaggrens."
+evolution = "Evolutie"
+no_data = "Nog niet genoeg resultaten."
+student = "Leerling"
+class_average = "Klasgemiddelde"
+
+[advice]
+title = "Tips voor deze klas"
+for_student = "Tips voor {name}"
+none = "Momenteel geen tips."
+
+[advice.not_enough_data]
+title = "Nog te weinig resultaten voor {class}"
+body = "Geef minstens twee evaluaties in voor betrouwbare tips. Denk ook aan formatieve evaluaties: ze geven informatie zonder te sanctioneren."
+
+[advice.class_low_average]
+title = "{class}: gemiddelde onder de slaaggrens ({average})"
+body = "Voorzie klassikale remediëring: herhaal de voorkennis, bied begeleide en daarna zelfstandige oefeningen aan, en een formatieve toets vóór de volgende summatieve evaluatie. Controleer ook of het niveau van de toets overeenstemt met de leerplandoelen."
+
+[advice.class_ceiling]
+title = "{class}: zeer goede resultaten ({average})"
+body = "De klas beheerst de leerstof: verhoog de uitdaging met complexe taken, open problemen of projecten. Kijk of je evaluaties nog onderscheid maken tussen beheersingsniveaus."
+
+[advice.class_heterogeneous]
+title = "{class}: zeer heterogene klas (standaardafwijking {spread})"
+body = "Differentieer: niveaugroepen, contractwerk, peer tutoring, opdrachten op verschillende niveaus. Sterke leerlingen krijgen verdieping terwijl jij een kleine groep begeleidt."
+
+[advice.class_many_failures]
+title = "{class}: {rate} van de leerlingen onder de slaaggrens"
+body = "Het gemiddelde verbergt verschillen: een grote groep haalt de slaaggrens niet. Zoek gemeenschappelijke struikelblokken (foutenanalyse) en organiseer gerichte remediëring voor die groep."
+
+[advice.class_declining]
+title = "{class}: dalende resultaten (≈ {drop} per evaluatie)"
+body = "De resultaten dalen van evaluatie tot evaluatie. Misschien ligt het tempo te hoog of wordt de leerstof complexer: voorzie tijd voor inoefening, herhaling en synthese."
+
+[advice.class_improving]
+title = "{class}: mooie vooruitgang (≈ +{gain} per evaluatie)"
+body = "Je didactische keuzes werpen vruchten af. Deel die vooruitgang met de klas: zichtbare groei versterkt de motivatie."
+
+[advice.evaluation_failed]
+title = "‘{evaluation}’: slechts {rate} geslaagd"
+body = "De meerderheid van de klas is niet geslaagd: de leerstof is wellicht niet verworven. Analyseer de meest voorkomende fouten, leg het anders uit (concreet materiaal, schema, voorbeeld) en geef een herkansing."
+
+[advice.class_absences]
+title = "{class}: veel afwezigheden bij evaluaties ({rate})"
+body = "Afwezigheden vertekenen gemiddelden en evolutie. Voorzie inhaalmomenten en meld de situatie zo nodig aan de leerlingbegeleider of het CLB."
+
+[advice.class_need_groups]
+title = "{count} leerlingen om nauw op te volgen"
+body = "Vorm een niveaugroep ({names}) voor gerichte remediëring, in de klas of tijdens een remediëringsuur."
+
+[advice.class_ok]
+title = "{class}: gezonde situatie ({average})"
+body = "Geen alarmsignalen. Blijf formatieve evaluaties afwisselen om moeilijkheden vroeg op te sporen."
+
+[advice.student_accommodations]
+title = "Redelijke aanpassingen voor {name}"
+body = "Vergeet de afgesproken aanpassingen niet bij evaluaties: {accommodations}."
+
+[advice.student_absences]
+title = "{name}: {count} afwezigheden bij evaluaties"
+body = "Zorg dat de gemiste leerstof ingehaald wordt en voorzie een inhaaltoets. Bij herhaalde afwezigheden: verwittig de leerlingbegeleider en, indien nodig, het CLB."
+
+[advice.student_not_enough_data]
+title = "Nog niet genoeg resultaten voor {name}"
+body = "Gepersonaliseerde tips verschijnen na minstens twee evaluaties."
+
+[advice.student_failing]
+title = "{name} heeft het moeilijk ({average})"
+body = "Bied individuele remediëring aan en zoek de oorzaak (voorkennis, studiemethode, begrip van opdrachten, context). Blijft het probleem bestaan, overleg dan met de zorgcoördinator over een handelingsplan en neem contact op met de ouders of het CLB."
+
+[advice.student_below_class]
+title = "{name} scoort onder het klasgemiddelde ({average} tegenover {class_average})"
+body = "Zonder te falen, haakt {name} af ten opzichte van de groep. Een kort gesprek en gerichte oefeningen kunnen voorkomen dat de kloof groter wordt."
+
+[advice.student_excellent]
+title = "{name} blinkt uit ({average})"
+body = "Bied uitdagingen en verdieping aan om de motivatie hoog te houden. {name} kan ook tutor zijn voor klasgenoten."
+
+[advice.student_declining]
+title = "{name}: dalende resultaten (≈ {drop} per evaluatie)"
+body = "Een geleidelijke daling verdient een gesprek: vermoeidheid, studiemethode, persoonlijke moeilijkheden? Bespreek het met {name} en zo nodig met de ouders."
+
+[advice.student_improving]
+title = "{name} gaat vooruit (≈ +{gain} per evaluatie)"
+body = "Waardeer die vooruitgang bij {name} (en op het rapport): het is een sterke motivator."
+
+[advice.student_irregular]
+title = "{name}: wisselende resultaten"
+body = "De resultaten schommelen sterk. Werk aan studiemethode en planning (schoolagenda, regelmatig studeren) en kijk of bepaalde soorten evaluaties problemen geven."
+
+[advice.student_subject_gap]
+title = "{name}: verschil tussen {strong} en {weak}"
+body = "{name} doet het duidelijk beter in {strong} dan in {weak}. Vertrek van de sterke punten om het moeilijkere vak aan te pakken en richt de remediëring op {weak}."
+
+[advice.student_ok]
+title = "{name}: stabiel parcours ({average})"
+body = "Geen alarmsignalen. Blijf {name} aanmoedigen en geef gerichte feedback."
+
+[documents]
+subtitle = "Centraliseer je lessen, werkbladen en administratieve documenten en deel ze eenvoudig."
+add = "Documenten toevoegen"
+kind = "Categorie"
+tags = "Labels"
+tags_placeholder = "Bv. breuken, herhaling, juni"
+choose_files = "Kies een of meer bestanden (pdf, Word, afbeeldingen…): ze worden in iTeach gekopieerd."
+stored_in = "Documentenmap: {path}"
+added = "{count} document(en) toegevoegd."
+all_kinds = "Alle categorieën"
+empty = "Geen documenten."
+share = "Delen"
+share_help = "Er wordt een kopie in de map ‘exports’ geplaatst om te versturen via e-mail, Smartschool, Teams… Het delen wordt bijgehouden in de geschiedenis van het document."
+share_with = "Ontvanger (collega, klas, e-mail…)"
+export_copy = "Kopie exporteren"
+by_mail = "E-mail opstellen"
+mail_body = "Dag,\n\nIn bijlage vind je het document ‘{title}’.\n\nFijne dag!"
+shared_n = "{count} keer gedeeld"
+
+[doc_kind]
+course = "Les / voorbereiding"
+exercises = "Oefeningen"
+test = "Toets / examen"
+correction = "Verbeteringssleutel"
+admin = "Administratie"
+other = "Andere"
+
+[generator]
+subtitle = "Maak in enkele klikken werkbladen, toetsen of taken, met verbeteringssleutel."
+sheet = "Werkblad"
+kind = "Soort werkblad"
+title = "Titel"
+sections = "Oefeningen ({points} ptn)"
+count = "Aantal items"
+points_each = "Punten per item"
+add_section = "Oefening toevoegen"
+vocabulary = "Woordenschat (één woord per regel: ‘woord = vertaling’)"
+bank_subject = "Vak van de vragen"
+new_variant = "Nieuwe variant"
+with_answers = "Verbeteringssleutel toevoegen"
+save = "Opslaan in mijn documenten"
+saved = "Werkblad opgeslagen in je documenten."
+print = "Afdrukken / pdf"
+print_hint = "Het werkblad opent in je browser: kies Afdrukken › Opslaan als pdf."
+copy_text = "Tekst kopiëren"
+copied = "Tekst gekopieerd naar het klembord."
+preview = "Voorbeeld"
+tag = "gegenereerd"
+bank = "Vragenbank ({count})"
+bank_empty = "Geen vragen: voeg je vragen toe om ze in je toetsen te hergebruiken."
+question_kind = "Soort vraag"
+question = "Vraag"
+question_placeholder = "Bv. Wat is de hoofdstad van België? (invuloefening: ___)"
+answer = "Antwoord"
+points = "Punten"
+choices = "Keuzemogelijkheden (gescheiden door |)"
+add_question = "Vraag toevoegen"
+
+[sheet_kind]
+exercises = "Werkblad"
+test = "Toets"
+homework = "Taak"
+
+[difficulty]
+easy = "Makkelijk"
+medium = "Gemiddeld"
+hard = "Moeilijk"
+
+[exercise]
+addition = "Optellingen"
+subtraction = "Aftrekkingen"
+multiplication = "Vermenigvuldigingen"
+tables = "Maaltafels"
+division = "Delingen"
+mental_math = "Hoofdrekenen"
+fractions = "Breuken vereenvoudigen"
+equations = "Vergelijkingen van de eerste graad"
+percentages = "Procenten"
+units = "Herleidingen"
+rounding = "Afronden"
+vocabulary = "Woordenschat"
+question_bank = "Vragenbank"
+
+[exercise_instr]
+addition = "Reken de optellingen uit."
+subtraction = "Reken de aftrekkingen uit."
+multiplication = "Reken de vermenigvuldigingen uit."
+tables = "Vul aan (maaltafels)."
+division = "Reken de delingen uit."
+mental_math = "Reken uit het hoofd."
+fractions = "Vereenvoudig de breuken (onvereenvoudigbare breuk)."
+equations = "Los de vergelijkingen op."
+percentages = "Bereken de procenten."
+units = "Herleid."
+rounding = "Rond af."
+vocabulary = "Vertaal."
+question_bank = "Beantwoord de vragen."
+
+[question_kind]
+open = "Open vraag"
+mcq = "Meerkeuzevraag"
+true_false = "Juist / fout"
+fill_blank = "Invuloefening"
+
+[gen]
+name = "Naam en voornaam"
+class = "Klas"
+date = "Datum"
+answer_key = "verbeteringssleutel"
+remainder = "rest"
+of = "van"
+round_unit = "op een eenheid"
+round_tenth = "op een tiende"
+round_hundredth = "op een honderdste"
+true = "Juist"
+false = "Fout"
+teacher_signature = "Handtekening leerkracht"
+parent_signature = "Handtekening ouders"
+footer = "Werkblad gemaakt met iTeach · variant nr. {seed}"
+
+[planning]
+subtitle = "Je lessenrooster, je verplaatsingen tussen scholen en je uitstappen."
+tab_day = "Mijn dag"
+tab_week = "Lessenrooster"
+tab_events = "Uitstappen & activiteiten"
+tab_schools = "Scholen & plaatsen"
+date = "Datum"
+mode = "Vervoer"
+i_am_at = "Ik vertrek vanaf een bepaalde plaats op een bepaald uur"
+place_name = "Naam van de plaats"
+place_name_placeholder = "Bv. Thuis, station Gent-Sint-Pieters"
+at_time = "Om"
+start_point = "Vertrekpunt"
+use_home = "Mijn thuisadres gebruiken"
+refine = "Verfijnen met routeplanner (online)"
+refined = "Reistijden bijgewerkt."
+estimate_help = "Offline worden reistijden geschat op basis van afstand en vervoermiddel. Online wordt voor de auto de route via OpenStreetMap gebruikt."
+nothing = "Niets gepland op die dag."
+nothing_today = "Niets gepland vandaag."
+total_travel = "{minutes} min onderweg"
+conflicts = "{count} verplaatsing(en) te krap"
+unknown = "{count} verplaatsing(en) niet geschat: coördinaten ontbreken"
+travel = "{from} → {to}: {minutes} min, vertrek om {time}"
+travel_unknown = "{from} → {to}: duur onbekend (voeg coördinaten toe)"
+late = "Verwachte vertraging: {minutes} min"
+geocode = "Zoeken"
+geocode_help = "Adres opzoeken (OpenStreetMap)"
+geocode_none = "Adres niet gevonden. Probeer met postcode en gemeente."
+offline = "Onlinedienst niet beschikbaar"
+here = "Mijn locatie"
+my_position = "Mijn huidige locatie gebruiken"
+position_error = "Locatie niet beschikbaar"
+coordinates = "Coördinaten:"
+invalid_coords = "Ongeldige coördinaten (formaat: 50.4669, 4.8675)."
+no_coords = "zonder coördinaten"
+weekday = "Dag"
+start = "Begin"
+end = "Einde"
+room = "Lokaal"
+label = "Omschrijving"
+label_placeholder = "Bv. toezicht, overleg"
+school_of_class = "School van de klas"
+add_slot = "Lesuur toevoegen"
+invalid_time = "Ongeldig uur."
+schools_help = "Voeg je scholen toe met hun adres: iTeach berekent de reistijd tussen twee lessen in verschillende scholen."
+add_school = "School toevoegen"
+no_events = "Geen activiteiten gepland."
+add_event = "Nieuwe uitstap of activiteit"
+event_title = "Titel"
+event_title_placeholder = "Bv. Museumbezoek, openluchtklassen"
+event_kind = "Soort"
+event_place_placeholder = "Bv. Gravensteen, Gent"
+departure_settings = "Vertrekuur berekenen"
+from = "Vertrek vanaf"
+margin = "Marge (min)"
+leave_at = "Aanbevolen vertrek: {time} ({minutes} min reistijd + {margin} min marge)"
+departure_unknown = "Voeg de coördinaten van de plaats toe om het vertrekuur te berekenen."
+
+[event_kind]
+medical_visit = "Medisch onderzoek (CLB)"
+outing = "Uitstap"
+class_council = "Klassenraad"
+parent_meeting = "Oudercontact"
+meeting = "Overleg / vergadering"
+training = "Nascholing"
+other = "Andere"
+
+[travel]
+car = "Auto"
+public_transport = "Openbaar vervoer (De Lijn, NMBS, MIVB, TEC)"
+bike = "Fiets"
+walk = "Te voet"
+
+[settings]
+profile = "Profiel"
+language = "Taal"
+threshold = "Slaaggrens: {value} %"
+threshold_help = "Meestal 50 % in het leerplichtonderwijs, 10/20 in het hoger onderwijs."
+travel_mode = "Gewoonlijk vervoermiddel"
+updates = "Updates"
+auto_check = "Bij het opstarten op updates controleren"
+updates_help = "Elke nieuwe versie wordt op GitHub gepubliceerd nadat de automatische tests geslaagd zijn. Op de computer kan iTeach zichzelf bijwerken; op mobiel via het installatiebestand of de store."
+releases = "Alle versies"
+data = "Gegevens"
+data_location = "Je gegevens worden bewaard in: {path}"
+privacy = "Er worden geen leerlinggegevens naar het internet verstuurd. Maak regelmatig een back-up."
+open_folder = "Map openen"
+backup = "Back-up exporteren"
+backup_file = "backup"
+restore = "Back-up terugzetten"
+restored = "Back-up teruggezet."
+restore_error = "Ongeldig back-upbestand"
+load_demo = "Demogegevens laden"
+reset = "Alles wissen"
+confirm_demo = "Al je gegevens vervangen door de demogegevens?"
+confirm_reset = "Al je gegevens definitief wissen?"
+home = "Thuis"
+home_help = "Je gebruikelijke vertrekpunt voor de berekening van verplaatsingen."
+about = "Over"
+about_text = "iTeach is een gratis en vrije app voor leerkrachten in België — van kleuterschool tot universiteit."
+documentation = "Documentatie"
+report_bug = "Een probleem melden"
+
+[update]
+available = "Versie {version} van iTeach is beschikbaar."
+install = "Installeren"
+installing = "Bezig met installeren…"
+installed = "Versie {version} geïnstalleerd: herstart iTeach."
+failed = "De update is mislukt"
+download = "Downloaden"
+check = "Nu controleren"
+up_to_date = "Je gebruikt de nieuwste versie."
+check_failed = "Controle niet mogelijk"
+
+[toast]
+saved = "Opgeslagen."
+save_error = "Gegevens konden niet worden opgeslagen"
+load_error = "Gegevens konden niet worden gelezen"
+exported = "Bestand geëxporteerd: {path}"

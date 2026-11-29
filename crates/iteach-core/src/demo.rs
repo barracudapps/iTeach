@@ -1,0 +1,642 @@
+//! Jeu de données de démonstration (fictif) : utile pour découvrir
+//! l'application, pour les tests et pour les captures d'écran du README.
+
+use crate::catalog::catalog;
+use crate::i18n::Lang;
+use crate::model::*;
+use crate::rng::Rng;
+use chrono::{NaiveDate, NaiveTime};
+
+fn d(y: i32, m: u32, day: u32) -> NaiveDate {
+    NaiveDate::from_ymd_opt(y, m, day).expect("date valide")
+}
+fn t(h: u32, m: u32) -> NaiveTime {
+    NaiveTime::from_hms_opt(h, m, 0).expect("heure valide")
+}
+
+fn pick(lang: Lang, fr: &str, nl: &str, de: &str, en: &str) -> String {
+    match lang {
+        Lang::Fr => fr,
+        Lang::Nl => nl,
+        Lang::De => de,
+        Lang::En => en,
+    }
+    .to_string()
+}
+
+/// Données fictives : un·e enseignant·e qui preste dans deux implantations
+/// (Namur et Gembloux), une classe de primaire et une de secondaire.
+pub fn demo_data(lang: Lang) -> Data {
+    let mut data = Data::default();
+    let mut rng = Rng::new(2026);
+    data.profile = Profile {
+        display_name: pick(
+            lang,
+            "Mme Claire Lambert",
+            "Mevr. Claire Lambert",
+            "Frau Claire Lambert",
+            "Ms Claire Lambert",
+        ),
+        lang,
+        groups: vec!["primaire".into(), "secondaire".into()],
+        subjects: vec![
+            "mathematiques".into(),
+            "francais".into(),
+            "eveil_sciences".into(),
+            "sciences".into(),
+        ],
+        onboarded: true,
+        home: Some(Place {
+            label: pick(lang, "Domicile", "Thuis", "Zuhause", "Home"),
+            address: "Rue de Fer 1, 5000 Namur".into(),
+            point: Some(GeoPoint {
+                lat: 50.4651,
+                lon: 4.8650,
+            }),
+        }),
+        ..Profile::default()
+    };
+
+    let tilleuls = School {
+        id: new_id(),
+        name: pick(
+            lang,
+            "École communale des Tilleuls",
+            "Gemeenteschool De Linden",
+            "Gemeindeschule Linden",
+            "Tilleuls Primary School",
+        ),
+        place: Place {
+            label: "Namur".into(),
+            address: "Rue des Tilleuls 12, 5000 Namur".into(),
+            point: Some(GeoPoint {
+                lat: 50.4669,
+                lon: 4.8675,
+            }),
+        },
+    };
+    let coteaux = School {
+        id: new_id(),
+        name: pick(
+            lang,
+            "Institut des Coteaux",
+            "Instituut De Heuvels",
+            "Institut Coteaux",
+            "Coteaux Secondary School",
+        ),
+        place: Place {
+            label: "Gembloux".into(),
+            address: "Avenue des Coteaux 5, 5030 Gembloux".into(),
+            point: Some(GeoPoint {
+                lat: 50.5615,
+                lon: 4.6986,
+            }),
+        },
+    };
+
+    let cat = catalog();
+    let p5 = Class {
+        id: new_id(),
+        name: format!("{} A", cat.year_name("primaire", "p5", lang)),
+        school_id: Some(tilleuls.id.clone()),
+        group: "primaire".into(),
+        year: "p5".into(),
+        subjects: vec![
+            "mathematiques".into(),
+            "francais".into(),
+            "eveil_sciences".into(),
+        ],
+        color: "#2563eb".into(),
+    };
+    let s3 = Class {
+        id: new_id(),
+        name: format!("{} B", cat.year_name("secondaire", "s3", lang)),
+        school_id: Some(coteaux.id.clone()),
+        group: "secondaire".into(),
+        year: "s3".into(),
+        subjects: vec!["mathematiques".into(), "sciences".into()],
+        color: "#db2777".into(),
+    };
+
+    let names_p5 = [
+        ("Dubois", "Lucas"),
+        ("Peeters", "Emma"),
+        ("Janssens", "Noah"),
+        ("Lambert", "Louise"),
+        ("Maes", "Arthur"),
+        ("Jacobs", "Olivia"),
+        ("Willems", "Jules"),
+        ("Claes", "Mila"),
+        ("Goossens", "Victor"),
+        ("Wouters", "Alice"),
+        ("Dupont", "Nathan"),
+        ("Mertens", "Lina"),
+    ];
+    let names_s3 = [
+        ("Lejeune", "Adam"),
+        ("Renard", "Zoé"),
+        ("Hermans", "Elias"),
+        ("Simon", "Juliette"),
+        ("Martin", "Hugo"),
+        ("Leclercq", "Chloé"),
+        ("De Smet", "Rayan"),
+        ("Michel", "Inès"),
+        ("Laurent", "Théo"),
+        ("Vermeulen", "Nora"),
+    ];
+
+    // (classe, élèves, profil : niveau de base, tendance par évaluation)
+    let add_class = |class: &Class, names: &[(&str, &str)], data: &mut Data, rng: &mut Rng| {
+        for (i, (last, first)) in names.iter().enumerate() {
+            data.students.push(Student {
+                id: new_id(),
+                class_id: class.id.clone(),
+                last_name: last.to_string(),
+                first_name: first.to_string(),
+                notes: String::new(),
+                accommodations: if i == 3 {
+                    pick(
+                        lang,
+                        "Dyslexie : police agrandie, temps majoré",
+                        "Dyslexie: groter lettertype, extra tijd",
+                        "Legasthenie: größere Schrift, mehr Zeit",
+                        "Dyslexia: larger font, extra time",
+                    )
+                } else {
+                    String::new()
+                },
+            });
+        }
+        let _ = rng;
+    };
+    add_class(&p5, &names_p5, &mut data, &mut rng);
+    add_class(&s3, &names_s3, &mut data, &mut rng);
+
+    let evals_p5: Vec<(&str, String, NaiveDate, f64, EvalKind)> = vec![
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – nombres jusqu'à 1 000 000",
+                "Toets – getallen tot 1 000 000",
+                "Test – Zahlen bis 1 000 000",
+                "Quiz – numbers up to 1,000,000",
+            ),
+            d(2026, 9, 18),
+            20.0,
+            EvalKind::Interro,
+        ),
+        (
+            "francais",
+            pick(lang, "Dictée n° 1", "Dictee 1", "Diktat 1", "Dictation 1"),
+            d(2026, 9, 25),
+            10.0,
+            EvalKind::Interro,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – tables et division",
+                "Toets – tafels en delen",
+                "Test – Einmaleins und Division",
+                "Quiz – times tables & division",
+            ),
+            d(2026, 10, 2),
+            20.0,
+            EvalKind::Interro,
+        ),
+        (
+            "eveil_sciences",
+            pick(
+                lang,
+                "Le cycle de l'eau",
+                "De waterkringloop",
+                "Der Wasserkreislauf",
+                "The water cycle",
+            ),
+            d(2026, 10, 9),
+            20.0,
+            EvalKind::Bilan,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Bilan – fractions",
+                "Toets – breuken",
+                "Lernkontrolle – Brüche",
+                "Test – fractions",
+            ),
+            d(2026, 10, 16),
+            40.0,
+            EvalKind::Bilan,
+        ),
+        (
+            "francais",
+            pick(
+                lang,
+                "Compréhension à la lecture",
+                "Begrijpend lezen",
+                "Leseverständnis",
+                "Reading comprehension",
+            ),
+            d(2026, 10, 23),
+            20.0,
+            EvalKind::Bilan,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – grandeurs",
+                "Toets – meten",
+                "Test – Größen",
+                "Quiz – measures",
+            ),
+            d(2026, 11, 13),
+            20.0,
+            EvalKind::Interro,
+        ),
+        (
+            "francais",
+            pick(lang, "Dictée n° 2", "Dictee 2", "Diktat 2", "Dictation 2"),
+            d(2026, 11, 20),
+            10.0,
+            EvalKind::Interro,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – solides et figures",
+                "Toets – vlakke figuren",
+                "Test – Körper und Figuren",
+                "Quiz – shapes and solids",
+            ),
+            d(2026, 11, 27),
+            20.0,
+            EvalKind::Interro,
+        ),
+    ];
+    let evals_s3: Vec<(&str, String, NaiveDate, f64, EvalKind)> = vec![
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – calcul littéral",
+                "Toets – letterrekenen",
+                "Test – Termumformungen",
+                "Quiz – algebra",
+            ),
+            d(2026, 9, 22),
+            20.0,
+            EvalKind::Interro,
+        ),
+        (
+            "sciences",
+            pick(
+                lang,
+                "Labo – masse volumique",
+                "Labo – massadichtheid",
+                "Labor – Dichte",
+                "Lab – density",
+            ),
+            d(2026, 9, 29),
+            10.0,
+            EvalKind::Travail,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – produits remarquables",
+                "Toets – merkwaardige producten",
+                "Test – binomische Formeln",
+                "Quiz – special products",
+            ),
+            d(2026, 10, 6),
+            20.0,
+            EvalKind::Interro,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Bilan – équations",
+                "Toets – vergelijkingen",
+                "Lernkontrolle – Gleichungen",
+                "Test – equations",
+            ),
+            d(2026, 10, 20),
+            50.0,
+            EvalKind::Bilan,
+        ),
+        (
+            "sciences",
+            pick(
+                lang,
+                "Bilan – la cellule",
+                "Toets – de cel",
+                "Lernkontrolle – die Zelle",
+                "Test – the cell",
+            ),
+            d(2026, 11, 10),
+            20.0,
+            EvalKind::Bilan,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – Pythagore",
+                "Toets – Pythagoras",
+                "Test – Pythagoras",
+                "Quiz – Pythagoras",
+            ),
+            d(2026, 11, 17),
+            20.0,
+            EvalKind::Interro,
+        ),
+        (
+            "mathematiques",
+            pick(
+                lang,
+                "Interro – fonctions",
+                "Toets – functies",
+                "Test – Funktionen",
+                "Quiz – functions",
+            ),
+            d(2026, 11, 24),
+            20.0,
+            EvalKind::Interro,
+        ),
+    ];
+
+    let add_evals = |class: &Class,
+                     evals: Vec<(&str, String, NaiveDate, f64, EvalKind)>,
+                     data: &mut Data,
+                     rng: &mut Rng,
+                     s3: bool| {
+        let students: Vec<Student> = data
+            .students
+            .iter()
+            .filter(|s| s.class_id == class.id)
+            .cloned()
+            .collect();
+        // Profil de chaque élève : niveau et tendance.
+        let profiles: Vec<(f64, f64)> = students
+            .iter()
+            .enumerate()
+            .map(|(i, _)| match i {
+                0 => (0.38, -0.01), // en échec
+                1 => (0.86, 0.005), // excellent·e
+                2 => (0.72, -0.05), // en net recul
+                3 => (0.52, 0.04),  // progresse (aménagements)
+                4 => (0.60, 0.0),
+                _ => (0.55 + rng.float() * 0.3, (rng.float() - 0.5) * 0.02),
+            })
+            .collect();
+        for (n, (subject, title, date, max, kind)) in evals.into_iter().enumerate() {
+            let e = Evaluation {
+                id: new_id(),
+                class_id: class.id.clone(),
+                subject: subject.to_string(),
+                title,
+                date,
+                kind,
+                max,
+                weight: 1.0,
+                period: if date.month0() < 10 {
+                    "P1".into()
+                } else {
+                    "P2".into()
+                },
+            };
+            // La classe de secondaire rate le bilan d'équations (notion à revoir).
+            let hard = if s3 && n == 3 { -0.2 } else { 0.0 };
+            for (i, s) in students.iter().enumerate() {
+                let (base, trend) = profiles[i];
+                if (i == 6 && (n == 2 || n == 5)) || (i == 9 && n == 4) {
+                    data.set_grade(
+                        &e.id,
+                        &s.id,
+                        Some(if n == 5 {
+                            GradeValue::Excused
+                        } else {
+                            GradeValue::Absent
+                        }),
+                    );
+                    continue;
+                }
+                let noise = (rng.float() - 0.5) * 0.16;
+                let ratio = (base + trend * n as f64 + noise + hard).clamp(0.05, 1.0);
+                let score = ((ratio * max) * 2.0).round() / 2.0;
+                data.set_grade(&e.id, &s.id, Some(GradeValue::Score(score)));
+            }
+            data.evaluations.push(e);
+        }
+    };
+    use chrono::Datelike;
+    add_evals(&p5, evals_p5, &mut data, &mut rng, false);
+    add_evals(&s3, evals_s3, &mut data, &mut rng, true);
+
+    // Horaire : primaire à Namur, secondaire à Gembloux le mardi et le jeudi après-midi.
+    let slot = |wd: u8, s: NaiveTime, e: NaiveTime, class: &Class, subject: &str, room: &str| {
+        ScheduleSlot {
+            id: new_id(),
+            weekday: wd,
+            start: s,
+            end: e,
+            class_id: Some(class.id.clone()),
+            school_id: None,
+            subject: Some(subject.into()),
+            room: room.into(),
+            label: String::new(),
+            source: None,
+        }
+    };
+    for wd in 1..=5u8 {
+        data.slots
+            .push(slot(wd, t(8, 30), t(10, 10), &p5, "mathematiques", "1.04"));
+        data.slots
+            .push(slot(wd, t(10, 25), t(12, 5), &p5, "francais", "1.04"));
+        match wd {
+            2 | 4 => data
+                .slots
+                .push(slot(wd, t(13, 0), t(14, 40), &s3, "mathematiques", "B12")),
+            3 => {}
+            _ => data.slots.push(slot(
+                wd,
+                t(13, 30),
+                t(15, 10),
+                &p5,
+                "eveil_sciences",
+                "Labo",
+            )),
+        }
+    }
+    data.slots
+        .push(slot(4, t(14, 50), t(15, 40), &s3, "sciences", "Labo 2"));
+
+    data.events.push(Event {
+        id: new_id(),
+        title: pick(
+            lang,
+            "Sortie à la Citadelle de Namur",
+            "Uitstap naar de Citadel van Namen",
+            "Ausflug zur Zitadelle Namur",
+            "Trip to Namur Citadel",
+        ),
+        kind: EventKind::Outing,
+        start: d(2026, 12, 4).and_time(t(9, 30)),
+        end: d(2026, 12, 4).and_time(t(12, 0)),
+        place: Place {
+            label: pick(
+                lang,
+                "Citadelle de Namur",
+                "Citadel van Namen",
+                "Zitadelle Namur",
+                "Namur Citadel",
+            ),
+            address: "Route Merveilleuse 64, 5000 Namur".into(),
+            point: Some(GeoPoint {
+                lat: 50.4600,
+                lon: 4.8580,
+            }),
+        },
+        class_ids: vec![p5.id.clone()],
+        notes: String::new(),
+    });
+    data.events.push(Event {
+        id: new_id(),
+        title: pick(
+            lang,
+            "Conseil de classe de Noël",
+            "Klassenraad (kerst)",
+            "Klassenrat (Weihnachten)",
+            "Christmas class council",
+        ),
+        kind: EventKind::ClassCouncil,
+        start: d(2026, 12, 17).and_time(t(16, 0)),
+        end: d(2026, 12, 17).and_time(t(18, 0)),
+        place: coteaux.place.clone(),
+        class_ids: vec![s3.id.clone()],
+        notes: String::new(),
+    });
+
+    data.questions = vec![
+        Question {
+            id: new_id(),
+            subject: Some("eveil_sciences".into()),
+            kind: QuestionKind::Mcq,
+            prompt: pick(
+                lang,
+                "Comment appelle-t-on le passage de l'eau liquide à la vapeur ?",
+                "Hoe noem je de overgang van vloeibaar water naar damp?",
+                "Wie nennt man den Übergang von flüssigem Wasser zu Dampf?",
+                "What do we call liquid water turning into vapour?",
+            ),
+            answer: pick(
+                lang,
+                "L'évaporation",
+                "Verdamping",
+                "Verdunstung",
+                "Evaporation",
+            ),
+            choices: vec![
+                pick(
+                    lang,
+                    "La condensation",
+                    "Condensatie",
+                    "Kondensation",
+                    "Condensation",
+                ),
+                pick(
+                    lang,
+                    "La solidification",
+                    "Stolling",
+                    "Erstarrung",
+                    "Freezing",
+                ),
+            ],
+            points: 1.0,
+            tags: vec![],
+        },
+        Question {
+            id: new_id(),
+            subject: Some("eveil_sciences".into()),
+            kind: QuestionKind::TrueFalse,
+            prompt: pick(
+                lang,
+                "La Meuse traverse Namur.",
+                "De Maas stroomt door Namen.",
+                "Die Maas fließt durch Namur.",
+                "The Meuse flows through Namur.",
+            ),
+            answer: pick(lang, "Vrai", "Juist", "Richtig", "True"),
+            choices: vec![],
+            points: 1.0,
+            tags: vec![],
+        },
+        Question {
+            id: new_id(),
+            subject: Some("francais".into()),
+            kind: QuestionKind::FillBlank,
+            prompt: pick(
+                lang,
+                "Les enfants ___ (jouer) dans la cour.",
+                "De kinderen ___ (spelen) op de speelplaats.",
+                "Die Kinder ___ (spielen) auf dem Hof.",
+                "The children ___ (play) in the playground.",
+            ),
+            answer: pick(lang, "jouent", "spelen", "spielen", "play"),
+            choices: vec![],
+            points: 1.0,
+            tags: vec![],
+        },
+    ];
+
+    let mut evo = Widget::new(WidgetKind::ClassEvolution);
+    evo.class_id = Some(s3.id.clone());
+    let mut dist = Widget::new(WidgetKind::ClassDistribution);
+    dist.class_id = Some(p5.id.clone());
+    let mut stu = Widget::new(WidgetKind::StudentEvolution);
+    stu.student_id = data
+        .students
+        .iter()
+        .find(|s| s.class_id == p5.id)
+        .map(|s| s.id.clone());
+    data.dashboard = vec![
+        Widget::new(WidgetKind::Today),
+        Widget::new(WidgetKind::ClassAverages),
+        Widget::new(WidgetKind::Advice),
+        evo,
+        Widget::new(WidgetKind::AtRisk),
+        dist,
+        stu,
+        Widget::new(WidgetKind::Upcoming),
+    ];
+
+    data.schools = vec![tilleuls, coteaux];
+    data.classes = vec![p5, s3];
+    data
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn demo_is_coherent() {
+        for lang in Lang::ALL {
+            let d = demo_data(lang);
+            assert_eq!(d.classes.len(), 2);
+            for g in &d.grades {
+                assert!(d.evaluation(&g.evaluation_id).is_some());
+                assert!(d.student(&g.student_id).is_some());
+            }
+            assert!(d.slots.iter().all(|s| d.slot_place(s).is_some()));
+        }
+    }
+}

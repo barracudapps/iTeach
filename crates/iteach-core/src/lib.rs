@@ -1,0 +1,39 @@
+//! # iteach-core
+//!
+//! Logique métier d'iTeach, indépendante de toute interface graphique :
+//! elle est partagée par toutes les plateformes (Android, iOS, macOS,
+//! Windows, Linux) et entièrement couverte par des tests unitaires.
+//!
+//! | Module       | Rôle                                                        |
+//! |--------------|-------------------------------------------------------------|
+//! | `i18n`       | Traductions FR/NL/DE/EN, formats de nombres belges          |
+//! | `catalog`    | Groupes d'enseignement, années et matières belges           |
+//! | `model`      | Données : classes, élèves, évaluations, documents, planning |
+//! | `stats`      | Moyennes, dispersion, tendances, répartition                |
+//! | `advice`     | Conseils pédagogiques basés sur les résultats               |
+//! | `generator`  | Fiches d'exercices, interros, devoirs (+ corrigés)          |
+//! | `planning`   | Journée avec trajets, départ pour une sortie scolaire       |
+//! | `storage`    | Fichier de données local, documents centralisés             |
+//! | `export`     | Import / export CSV (format Excel belge)                    |
+//! | `timetable`  | Mode Direction : génération d'horaires multi-établissements |
+//! | `crypto`     | Chiffrement des données (Argon2id + XChaCha20-Poly1305)     |
+//! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
+
+pub mod advice;
+pub mod catalog;
+pub mod crypto;
+pub mod demo;
+pub mod export;
+pub mod generator;
+pub mod i18n;
+pub mod model;
+#[cfg(feature = "online")]
+pub mod online;
+pub mod planning;
+pub mod rng;
+pub mod stats;
+pub mod storage;
+pub mod timetable;
+
+/// Version de l'application (SemVer, synchronisée avec les tags Git).
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
