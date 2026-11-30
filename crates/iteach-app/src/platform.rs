@@ -125,12 +125,36 @@ pub fn now() -> chrono::NaiveDateTime {
     today().and_time(chrono::Local::now().time())
 }
 
+/// Identifiant d'application sous lequel envoyer les notifications macOS : celui
+/// d'iTeach dans un paquet `.app`, sinon le Terminal (binaire lancé à la main).
+#[cfg(all(feature = "desktop", target_os = "macos"))]
+fn macos_bundle_id() -> &'static str {
+    let bundled = std::env::current_exe()
+        .map(|p| p.to_string_lossy().contains(".app/Contents/MacOS/"))
+        .unwrap_or(false);
+    if bundled {
+        "be.barracudapps.iteach"
+    } else {
+        "com.apple.Terminal"
+    }
+}
+
 /// Notification système (ordinateur). Sur mobile, l'alerte reste dans l'application.
 pub fn system_notify(title: &str, body: &str) {
     #[cfg(feature = "desktop")]
     {
         let (title, body) = (title.to_string(), body.to_string());
         std::thread::spawn(move || {
+            // macOS : sans application déclarée, `mac-notification-sys` cherche un
+            // identifiant par AppleScript ; macOS ouvre alors la boîte « Où se trouve… ? »
+            // hors du thread principal et AppKit fait planter l'application.
+            #[cfg(target_os = "macos")]
+            {
+                static SET: std::sync::Once = std::sync::Once::new();
+                SET.call_once(|| {
+                    let _ = notify_rust::set_application(macos_bundle_id());
+                });
+            }
             let _ = notify_rust::Notification::new()
                 .appname("iTeach")
                 .summary(&title)
