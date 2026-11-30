@@ -24,6 +24,7 @@ pub enum Page {
     Journal,
     Worktime,
     Progression,
+    Substitute,
     Direction,
     Settings,
 }
@@ -69,6 +70,7 @@ impl Page {
             "journal" => Page::Journal,
             "worktime" => Page::Worktime,
             "progression" => Page::Progression,
+            "substitute" => Page::Substitute,
             "agenda" => Page::Agenda,
             "direction" => Page::Direction,
             "settings" => Page::Settings,
@@ -91,6 +93,7 @@ impl Page {
             Page::Journal => "journal",
             Page::Worktime => "worktime",
             Page::Progression => "progression",
+            Page::Substitute => "substitute",
             Page::Agenda => "agenda",
             Page::Direction => "direction",
             Page::Settings => "settings",

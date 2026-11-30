@@ -41,6 +41,7 @@
 //! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
 //! | `worktime`   | Temps de travail : chronomètre, soirées, week-ends, congés |
+//! | `substitute` | Dossier de remplacement imprimable pour le remplaçant       |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod adapt;
@@ -82,6 +83,7 @@ pub mod seating;
 pub mod share;
 pub mod stats;
 pub mod storage;
+pub mod substitute;
 pub mod sync;
 pub mod timetable;
 pub mod tools;

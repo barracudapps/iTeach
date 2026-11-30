@@ -839,6 +839,9 @@ pub struct Data {
     /// Temps de travail (chronomètre, sessions, plafond hebdomadaire).
     #[serde(default)]
     pub worktime: crate::worktime::WorkLog,
+    /// Dossier pour le remplaçant : notes générales et par classe.
+    #[serde(default)]
+    pub substitute: crate::substitute::SubstituteInfo,
 }
 
 impl Default for Data {
@@ -874,6 +877,7 @@ impl Default for Data {
             message_templates: vec![],
             outings: vec![],
             received_gradebooks: vec![],
+            substitute: Default::default(),
             worktime: Default::default(),
         }
     }

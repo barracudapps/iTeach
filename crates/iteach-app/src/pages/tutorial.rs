@@ -8,7 +8,7 @@ use dioxus::prelude::*;
 /// Une étape : entrée de menu mise en évidence, page affichée, identifiant du texte.
 type Step = (Option<&'static str>, Option<fn() -> Page>, &'static str);
 
-pub const STEPS: [Step; 16] = [
+pub const STEPS: [Step; 17] = [
     (None, Some(|| Page::Dashboard), "welcome"),
     (Some("dashboard"), Some(|| Page::Dashboard), "dashboard"),
     (Some("classes"), Some(|| Page::Classes), "classes"),
@@ -24,6 +24,7 @@ pub const STEPS: [Step; 16] = [
         "progression",
     ),
     (Some("agenda"), Some(|| Page::Agenda), "agenda"),
+    (Some("substitute"), Some(|| Page::Substitute), "substitute"),
     (Some("documents"), Some(|| Page::Documents), "documents"),
     (Some("generator"), Some(|| Page::Generator), "generator"),
     (Some("planning"), Some(|| Page::Planning), "planning"),

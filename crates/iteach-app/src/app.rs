@@ -28,6 +28,7 @@ const CSS: &str = concat!(
     include_str!("../assets/bulletin.css"),
     include_str!("../assets/outing.css"),
     include_str!("../assets/risk.css"),
+    include_str!("../assets/substitute.css"),
     include_str!("../assets/animations.css")
 );
 
@@ -188,6 +189,7 @@ pub fn Root() -> Element {
                                 Page::Journal => rsx! { pages::journal::Journal {} },
                                 Page::Worktime => rsx! { pages::worktime::Worktime {} },
                                 Page::Progression => rsx! { pages::progression::Progression {} },
+                                Page::Substitute => rsx! { pages::substitute::Substitute {} },
                                 Page::Agenda => rsx! { pages::agenda::Agenda {} },
                                 Page::Direction => rsx! { pages::direction::Direction {} },
                                 Page::Settings => rsx! { pages::settings::Settings {} },
@@ -324,6 +326,7 @@ fn Nav() -> Element {
         ("journal", "book", Page::Journal),
         ("worktime", "clock", Page::Worktime),
         ("progression", "layers", Page::Progression),
+        ("substitute", "share", Page::Substitute),
         ("agenda", "calendar", Page::Agenda),
         ("documents", "folder", Page::Documents),
         ("generator", "sparkles", Page::Generator),

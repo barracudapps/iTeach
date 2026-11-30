@@ -336,6 +336,10 @@ pub fn ClassDetail(id: String) -> Element {
                 Icon { name: "print" }
                 {app.t("extra.council")}
             }
+            button { class: "btn", onclick: move |_| app.go(Page::Substitute),
+                Icon { name: "share" }
+                {app.t("substitute.title")}
+            }
             button { class: "btn", onclick: move |_| editing.toggle(), Icon { name: "edit" } {app.t("common.edit")} }
         }
         if editing() {

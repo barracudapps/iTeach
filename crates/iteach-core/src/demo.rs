@@ -585,6 +585,66 @@ pub fn demo_data(lang: Lang) -> Data {
         ));
     }
 
+    // Dossier pour le remplaçant : notes générales et par classe.
+    {
+        data.substitute.general = pick(
+            lang,
+            "Clés de la classe et photocopieuse : secrétariat (Mme Dubois). Le matériel de bricolage est dans l'armoire bleue. Récréation à 10 h 10 : surveillance de la cour avec M. Lambert. Local d'infirmerie : couloir du rez-de-chaussée.",
+            "Sleutels van de klas en kopieermachine: secretariaat (mevr. Dubois). Knutselmateriaal staat in de blauwe kast. Speeltijd om 10.10 u: toezicht op de speelplaats samen met dhr. Lambert. Ziekenboeg: gang op het gelijkvloers.",
+            "Klassenschlüssel und Kopierer: Sekretariat (Frau Dubois). Das Bastelmaterial steht im blauen Schrank. Pause um 10.10 Uhr: Hofaufsicht mit Herrn Lambert. Krankenzimmer: Flur im Erdgeschoss.",
+            "Classroom keys and photocopier: school office (Ms Dubois). Craft supplies are in the blue cupboard. Break at 10:10: yard duty with Mr Lambert. Sick bay: ground-floor corridor.",
+        );
+        let routines = [
+            pick(
+                lang,
+                "On entre en rang, les cartables sont rangés au porte-manteau. Le signal de silence est la clochette. On lève la main pour parler.",
+                "We gaan in een rij binnen en de boekentassen hangen aan de kapstok. Het stilte-signaal is het belletje. We steken de vinger op om te spreken.",
+                "Die Kinder gehen in einer Reihe hinein, die Schultaschen kommen an die Garderobe. Das Ruhesignal ist das Glöckchen. Zum Sprechen meldet man sich.",
+                "Pupils enter in a line and hang their bags on the pegs. The quiet signal is the little bell. Hands up to speak.",
+            ),
+            pick(
+                lang,
+                "Les élèves de 3e connaissent le fonctionnement : le responsable du tableau efface, les devoirs sont ramassés en début de cours.",
+                "De leerlingen van het derde jaar kennen de werking: de bordverantwoordelijke wist het bord, het huiswerk wordt aan het begin van de les opgehaald.",
+                "Die Schüler der 3. Klasse kennen die Abläufe: Der Tafeldienst wischt die Tafel, die Hausaufgaben werden zu Stundenbeginn eingesammelt.",
+                "Year 9 pupils know the routine: the board monitor wipes the board and homework is collected at the start of the lesson.",
+            ),
+        ];
+        let emergency = [
+            pick(
+                lang,
+                "Lecture silencieuse (bibliothèque de classe), puis dictée de mots ou problèmes de la farde « Secours » dans le tiroir du bureau.",
+                "Stil lezen (klasbib), daarna woorddictee of vraagstukken uit de map « Nood » in de bureaulade.",
+                "Stilles Lesen (Klassenbibliothek), danach Wortdiktat oder Textaufgaben aus der Mappe « Notfall » in der Schreibtischschublade.",
+                "Silent reading (class library), then word dictation or word problems from the \"Emergency\" folder in the desk drawer.",
+            ),
+            pick(
+                lang,
+                "Séries d'exercices de la farde « Remplacement » (rouge) sur le bureau : équations, pourcentages, avec les corrigés.",
+                "Oefenreeksen uit de map « Vervanging » (rood) op het bureau: vergelijkingen, procenten, met verbetersleutel.",
+                "Übungsserien aus der roten Mappe « Vertretung » auf dem Pult: Gleichungen, Prozentrechnung, mit Lösungen.",
+                "Exercise sets from the red \"Substitute\" folder on the desk: equations, percentages, with answer keys.",
+            ),
+        ];
+        for ((class, r), e) in [&p5, &s3].into_iter().zip(routines).zip(emergency) {
+            data.substitute.edit_class(&class.id, |n| {
+                n.routines = r;
+                n.emergency_activities = e;
+            });
+        }
+        // Plan de classe de la classe de primaire : élèves placés dans l'ordre.
+        let ids: Vec<String> = data
+            .students_of(&p5.id)
+            .iter()
+            .map(|s| s.id.clone())
+            .collect();
+        let mut plan = crate::seating::SeatingPlan::new(4, 6);
+        for (seat, id) in plan.seats.iter_mut().zip(ids) {
+            *seat = Some(id);
+        }
+        data.seating.insert(p5.id.clone(), plan);
+    }
+
     // Présences : quelques absences dans la classe de primaire.
     {
         use crate::attendance::{set_mark, Half, Mark};

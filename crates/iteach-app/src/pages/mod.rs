@@ -33,6 +33,7 @@ pub mod security;
 pub mod settings;
 pub mod student;
 pub mod student_extra;
+pub mod substitute;
 pub mod sync;
 pub mod tutorial;
 pub mod worktime;

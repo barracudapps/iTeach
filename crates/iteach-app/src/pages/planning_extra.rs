@@ -60,22 +60,13 @@ pub fn ShareSchedule() -> Element {
 #[component]
 pub fn SubstituteCard() -> Element {
     let app = use_app();
-    let mut instructions = use_signal(String::new);
+    // Le dossier complet (notes, période, plan de classe…) vit sur sa propre page.
     rsx! {
         Card { title: app.t("extra.substitute_title"),
             p { class: "muted small", {app.t("extra.substitute_help")} }
-            textarea { rows: "4", value: "{instructions}", placeholder: app.t("extra.substitute_placeholder"), oninput: move |e| instructions.set(e.value()) }
             button {
                 class: "btn primary",
-                onclick: move |_| {
-                    let html = iteach_core::reports::substitute_html(&app.data.read(), &instructions(), app.lang());
-                    let name = format!("{} {}.html", app.t("report.sub_title"), platform::today().format("%Y-%m-%d"));
-                    let result = app.store.read().write_export(&name, html.as_bytes());
-                    match result {
-                        Ok(p) => { if platform::open_path(&p).is_err() { app.notify(app.ta("toast.exported", &[("path", p.display().to_string())])) } }
-                        Err(e) => app.error(e.to_string()),
-                    }
-                },
+                onclick: move |_| app.go(crate::state::Page::Substitute),
                 Icon { name: "print" }
                 {app.t("extra.substitute_create")}
             }
