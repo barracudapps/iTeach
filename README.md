@@ -39,7 +39,9 @@ Le quotidien d'un enseignant déborde largement de la classe. iTeach rassemble e
 | Ne rien oublier | **Agenda** avec congés officiels et export `.ics`, **notifications**, rappels et tâches. |
 | La charge administrative | Journal des contacts avec les parents, fiche de liaison, résumé pour le conseil de classe, centralisation des documents. |
 | Enseigner dans plusieurs écoles | Planning de la journée avec temps de trajet entre établissements, horaire hebdomadaire, calcul de trajet. |
-| Les remplacements | Dossier de remplacement sans note individuelle, partage d'horaire par lien, SMS ou QR code. |
+| Les remplacements | **Dossier pour le remplaçant** imprimable (horaire, où en est chaque classe, élèves, plan de classe) sans note individuelle, partage d'horaire par lien, SMS ou QR code. |
+| Le travail invisible (soirées, week-ends) | **Temps de travail** : chrono par catégorie, soirées, week-ends et congés comptés, comparaison à un plafond hebdomadaire personnel. |
+| Garder des traces pour les réunions de parents et les conseils de classe | **Observations** factuelles et datées en un clic, élèves à suivre repérés automatiquement, **fiche conseil de classe** imprimable avec colonnes « Avis » et « Décision ». |
 | La préparation de fiches et de contrôles | Générateur de fiches, interros et devoirs avec corrigé et banque de questions. |
 
 iTeach couvre les réalités belges : de la maternelle à l'université, l'enseignement spécialisé, le CEFA, l'IFAPME/Syntra/ZAWM, la promotion sociale et les cours du soir, les académies, les hautes écoles et les ESA. L'application existe en **français, néerlandais, allemand et anglais**, avec le vocabulaire propre à chaque Communauté.
@@ -176,6 +178,19 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 - Chaque élève reçoit un niveau (à suivre, à soutenir, prioritaire), des raisons chiffrées et des pistes d'action (parents, entretien, remédiation, CPMS, PIA, conseil de classe). Les règles sont transparentes : c'est une aide à la décision, pas un verdict.
 - Visible sur le tableau de bord, la page de la classe et la fiche de l'élève.
 
+### Observations
+
+- Page **Observations** : en un clic, une étiquette (participation, effort, entraide, progrès, devoir non remis, matériel oublié, perturbe le cours, retard, GSM, conflit, harcèlement suspecté…) et une nature (positif, point d'attention, incident) datent l'observation d'aujourd'hui ; « Détailler » permet d'ajouter les faits, la suite donnée ou prévue et « parents informés ».
+- Des traces **factuelles et datées** pour les réunions de parents, les conseils de classe et le CPMS. Écrivez des faits observables, pas des jugements : les parents peuvent consulter ces notes.
+- Règle **« à suivre »** : au moins 3 points d'attention ou incidents en 30 jours, ou un soupçon de harcèlement dans les 60 derniers jours. Ces élèves ressortent automatiquement ; c'est une aide à la réflexion, pas un jugement.
+- Sur la **fiche de l'élève**, une carte « Observations » résume les 30 derniers jours et le total.
+
+### Fiche conseil de classe
+
+- Fiche **imprimable en A4 paysage** pour toute la classe, sur la période choisie : moyenne globale, matières en échec, absences (demi-jours injustifiés et justifiés), observations (positives, points d'attention, incidents), PIA et niveau de suivi.
+- Colonnes **« Avis » et « Décision » vides**, à remplir pendant le conseil, et synthèse de classe en pied de page.
+- Document confidentiel, réservé au conseil de classe : à ne pas diffuser aux élèves ni aux parents.
+
 ### Fiche d'élève, conseils et suivi
 
 ![Fiche d'élève](docs/screenshots/student.png)
@@ -197,7 +212,7 @@ Les conseils et les commentaires sont des aides à la décision : ils ne remplac
 
 - **Centralisation** de vos documents (programmes, préparations, modèles) dans iTeach.
 - **Partage** et **paquets de collaboration** au format `.iteach`. Un paquet contenant des données d'élèves (une fiche de liaison, par exemple) exige un mot de passe et est **chiffré** ; communiquez ce mot de passe par un autre canal que le fichier.
-- **Dossier de remplacement** pour un collègue qui vous remplace : sans note individuelle.
+- **Dossier de remplacement** pour un collègue qui vous remplace : sans note individuelle (voir « Dossier pour le remplaçant » ci-dessous).
 
 ### Échange de points (direction et collègues)
 
@@ -270,6 +285,13 @@ Des quiz interactifs auxquels les élèves répondent depuis leur propre apparei
 
 Limites : les temps de trajet sont des **estimations** (ils ne tiennent pas compte des incidents ni des travaux). Le géocodage et le calcul d'itinéraire passent par des services en ligne facultatifs ; sans connexion, le reste de l'application fonctionne normalement.
 
+### Dossier pour le remplaçant
+
+- Accessible depuis une carte de la page **Planning**. Notez une fois pour toutes les informations générales (règles de l'école, matériel, contacts), puis, par classe, les routines et les activités de secours.
+- En cas d'absence : choisissez la période et les classes, puis imprimez ou enregistrez le dossier : horaire jour par jour (week-ends, congés et jours sans cours ignorés), « Où en est-on ? » (séquence en cours, derniers cours, devoirs à rendre), liste des élèves et plan de classe, au choix.
+- Les **aménagements pratiques (PIA) sont désactivés par défaut** : à n'activer que si le remplaçant en a besoin. Seules les mesures concrètes sont imprimées, jamais de diagnostic, de difficultés, de partenaires ni de notes ; une ligne libre qui nomme une pathologie est écartée.
+- Pied de page confidentiel : « Document confidentiel — à détruire après usage ».
+
 ### Progression (planification annuelle)
 
 ![Progression](docs/screenshots/progression.png)
@@ -295,6 +317,13 @@ Limites : les temps de trajet sont des **estimations** (ils ne tiennent pas comp
 - **Congés scolaires officiels** de la FWB, de la Vlaanderen et de l'Ostbelgien pour **2026-2027 et 2027-2028**. Attention : le calendrier de la Communauté germanophone diffère de la réforme appliquée en FWB.
 - **Export `.ics`** vers Google Agenda, Outlook ou Apple Calendrier, avec **rappels** ; les jours de congé sont ignorés.
 - **Import `.ics`** pour récupérer un agenda existant.
+
+### Temps de travail
+
+- Un **chrono** (préparation, corrections, administratif, réunions, parents, formation, autre) ou l'ajout manuel d'une période, avec classe et note facultatives.
+- Le travail **hors des heures de cours** devient visible : soirées (après 20 h), week-ends et congés, face aux cours donnés estimés d'après votre horaire.
+- Un **plafond hebdomadaire** facultatif, que vous fixez vous-même : iTeach compare votre semaine à ce repère personnel, avec répartition par jour et historique des 8 dernières semaines.
+- Résumé sur le tableau de bord et **export CSV**. Ces données restent sur votre appareil, sauf si vous exportez le fichier vous-même.
 
 ### Notifications, rappels et tâches
 
@@ -399,6 +428,7 @@ Les ratios proposés sont **indicatifs** : ils sont fixés par chaque pouvoir or
 | Verrouillage | Écran de verrouillage au démarrage et verrouillage manuel. |
 | Sauvegardes | Chiffrées avec le même mot de passe quand le chiffrement est actif. |
 | Quiz en direct | Réseau local uniquement, clé d'accès obligatoire, protections contre les essais répétés. |
+| Observations, temps de travail, dossier remplaçant | Stockés localement et chiffrés avec le reste de vos données quand le chiffrement est actif. Le temps de travail n'est jamais envoyé ; le dossier remplaçant et la fiche conseil ne sortent de l'appareil que si vous les imprimez ou les enregistrez vous-même. |
 | Partage | Les liens d'horaire ne contiennent aucune donnée d'élève ; les paquets avec données d'élèves sont chiffrés. |
 | Services en ligne | Facultatifs (géocodage, itinéraires, vérification des mises à jour) ; ils ne reçoivent jamais de données d'élèves. |
 

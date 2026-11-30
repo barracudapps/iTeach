@@ -16,7 +16,9 @@
 - **Differentiation and reasonable accommodations**: rule-based advice (remediation, PIA, CPMS/CLB/Kaleido, differentiation), adapted worksheets, extended time in quizzes.
 - **Learning profiles**: declare needs (dyslexia, ADHD, colour blindness...) and get the same content in an adapted presentation, per profile or per pupil.
 - **Never miss a thing**: agenda with official holidays and `.ics` export, notifications, reminders and tasks.
-- **Teaching in several schools**: day plan with travel times between schools, weekly timetable, substitute-teacher pack.
+- **Teaching in several schools**: day plan with travel times between schools, weekly timetable, printable substitute handover pack.
+- **Invisible work**: working-time tracker that counts evenings, weekends and holidays against a personal weekly limit.
+- **Records for parent meetings and class councils**: factual, dated observations in one click and a printable class council sheet.
 - **Belgian context**: nursery to university, special needs education, CEFA, IFAPME/Syntra/ZAWM, adult/evening education, academies, university colleges and ESA. Available in French, Dutch, German and English with Belgian vocabulary.
 
 ![The four languages](../screenshots/languages.gif)
@@ -115,6 +117,18 @@ Belgian "total points" method, with **Abs.** (absent) and **Disp.** (exempt) mar
 
 - Ready-made and custom templates, filled in automatically, in the family's language (EN, FR, NL, DE); open in your mail app or copy. iTeach never sends anything itself.
 
+### Observations
+
+- Quick entry per pupil: one tap on a tag (participation, effort, helpfulness, progress, homework missing, late, phone, conflict, suspected bullying...) and a nature (positive, point of concern, incident) records a dated observation; "Add details" adds the facts, the follow-up and "parents informed".
+- Write observable facts, not judgements: parents may be able to see these notes.
+- "To follow up" rule: at least 3 points of concern or incidents within 30 days, or a suspicion of bullying within the last 60 days. A prompt for reflection, not a judgement.
+- A card on the pupil page summarises the last 30 days and the total.
+
+### Class council sheet
+
+- Printable A4 landscape sheet for the whole class: overall average, failing subjects, absences (half-days), observations, PIA and follow-up level.
+- Empty "Opinion" and "Decision" columns to fill in during the council. Confidential: not to be shared with pupils or parents.
+
 ### Pupil page, advice and follow-up
 
 ![Pupil](../screenshots/student.png)
@@ -178,6 +192,13 @@ Limitation: the local traffic uses plain **HTTP**; use a trusted network such as
 
 Day plan with travel times between schools (usual traffic or Belgian rush hours), "I'm at this place at this time" start, trip calculator (home, schools, PSE medical visits, outings), departure time for outings, weekly timetable, places with geocoding, and timetable sharing by link, SMS or QR code. Travel times are **estimates**.
 
+### Substitute handover pack
+
+- Reached from a card on the Planning page. Write your general information once, then routines and emergency activities per class.
+- When you are absent: pick the period and classes and print or save the pack: day-by-day timetable, "Where are we?" (current sequence, last lessons, homework due), pupil list and seating plan.
+- Practical adaptations (PIA) are **off by default**: switch them on only if the substitute needs them. Only the practical measures are printed, never a diagnosis, difficulties, partners or notes; a free-text line that names a condition is dropped.
+- Confidential footer: "Confidential document — destroy after use".
+
 ### Agenda and calendar
 
 ![Agenda](../screenshots/agenda.png)
@@ -187,6 +208,13 @@ Day plan with travel times between schools (usual traffic or Belgian rush hours)
 - **Official school holidays** for the FWB, Vlaanderen and Ostbelgien for **2026-2027 and 2027-2028**. Note: the German-speaking Community's calendar differs from the FWB reform.
 - **`.ics` export** to Google Calendar, Outlook or Apple Calendar, with **reminders**; holidays are skipped.
 - **`.ics` import** to bring in an existing calendar.
+
+### Working time
+
+- A timer (preparation, marking, admin, meetings, parents, training, other) or manual entry of a period, with optional class and note.
+- Makes work outside lesson hours visible: evenings (after 8 pm), weekends and holidays, next to lessons taught estimated from your timetable.
+- Optional personal weekly limit that you set yourself, with a breakdown per day and the last 8 weeks.
+- Summary on the dashboard and CSV export. The data stays on your device unless you export the file yourself.
 
 ### Notifications, reminders and tasks
 
@@ -228,7 +256,7 @@ A built-in **guided tour** introduces the app on first launch. You can skip it a
 
 ## Security and privacy
 
-Data is stored locally only: no account, no server, no telemetry. Optional encryption at rest (Argon2id + XChaCha20-Poly1305), lock screen and encrypted backups. Live quizzes are limited to the local network and protected by an access key. Schedule links never contain pupil data. See [SECURITY.md](../../SECURITY.md) (in French) for details and known limitations.
+Data is stored locally only: no account, no server, no telemetry. Optional encryption at rest (Argon2id + XChaCha20-Poly1305), lock screen and encrypted backups. Live quizzes are limited to the local network and protected by an access key. Schedule links never contain pupil data. Observations, working time and substitute packs are stored locally and encrypted like the rest of your data; working time is never sent anywhere. See [SECURITY.md](../../SECURITY.md) (in French) for details and known limitations.
 
 ## Updates
 

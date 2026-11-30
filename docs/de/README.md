@@ -16,7 +16,9 @@
 - **Differenzierung und angemessene Vorkehrungen**: regelbasierte Empfehlungen (Förderunterricht, individueller Förderplan, PMS, Differenzierung), angepasste Arbeitsblätter, Zeitzuschlag bei Quiz.
 - **Lernprofile**: Bedürfnisse hinterlegen (Legasthenie, ADHS, Farbenblindheit ...) und denselben Inhalt in angepasster Darstellung erhalten, pro Profil oder pro Schüler.
 - **Nichts vergessen**: Agenda mit offiziellen Ferien und `.ics`-Export, Benachrichtigungen, Erinnerungen und Aufgaben.
-- **Unterricht an mehreren Schulen**: Tagesplan mit Fahrzeiten zwischen den Schulen, Wochenstundenplan, Vertretungsmappe.
+- **Unterricht an mehreren Schulen**: Tagesplan mit Fahrzeiten zwischen den Schulen, Wochenstundenplan, druckbares Dossier für die Vertretung.
+- **Unsichtbare Arbeit**: Arbeitszeiterfassung mit Abenden, Wochenenden und Ferien im Vergleich zu einer persönlichen Wochengrenze.
+- **Belege für Elterngespräche und Klassenräte**: sachliche, datierte Beobachtungen mit einem Klick und ein druckbares Blatt für den Klassenrat.
 - **Belgischer Kontext**: Kindergarten bis Universität, Förderschulen, Teilzeitunterricht, Weiterbildung, Akademien, Hochschulen. In Französisch, Niederländisch, Deutsch und Englisch mit belgischem Wortschatz.
 
 ![Die vier Sprachen](../screenshots/languages.gif)
@@ -115,6 +117,18 @@ Mit der belgischen Methode der Gesamtpunktzahl; die Vermerke **Abw.** (abwesend)
 
 - Fertige und eigene Vorlagen, automatisch ausgefüllt, in der Sprache der Familie (DE, FR, NL, EN); im Mailprogramm öffnen oder kopieren. iTeach versendet selbst nichts.
 
+### Beobachtungen
+
+- Schnelleingabe pro Schüler: ein Tipp auf ein Label (Mitarbeit, Einsatz, Hilfsbereitschaft, Fortschritt, Hausaufgabe nicht abgegeben, Material vergessen, Verspätung, Handy, Konflikt, Mobbingverdacht ...) und eine Art (positiv, Aufmerksamkeitspunkt, Vorfall) hält die Beobachtung mit dem heutigen Datum fest; mit "Ausführen" ergänzen Sie die Tatsachen, die Maßnahme und "Eltern informiert".
+- Schreiben Sie beobachtbare Tatsachen, keine Urteile: Eltern können diese Notizen einsehen.
+- Regel "Zu begleiten": mindestens 3 Aufmerksamkeitspunkte oder Vorfälle in 30 Tagen oder ein Mobbingverdacht in den letzten 60 Tagen. Eine Denkhilfe, kein Urteil.
+- Auf der Schülerseite fasst eine Karte die letzten 30 Tage und die Gesamtzahl zusammen.
+
+### Blatt für den Klassenrat
+
+- Druckbares Blatt (A4 quer) für die ganze Klasse: Gesamtdurchschnitt, nicht bestandene Fächer, Fehlzeiten (Halbtage), Beobachtungen, PIA und Begleitung.
+- Leere Spalten "Stellungnahme" und "Beschluss", die im Klassenrat ausgefüllt werden. Vertraulich: nicht an Schüler oder Eltern weitergeben.
+
 ### Schülerseite, Empfehlungen und Begleitung
 
 ![Schüler](../screenshots/student.png)
@@ -178,6 +192,13 @@ Einschränkung: Der lokale Datenverkehr nutzt unverschlüsseltes **HTTP**; verwe
 
 Tagesplan mit Fahrzeiten zwischen Schulen (übliche Verkehrslage oder belgische Hauptverkehrszeiten), Start "Ich bin zu dieser Zeit an diesem Ort", Fahrtrechner (Zuhause, Schulen, schulärztliche Untersuchungen, Ausflüge), Abfahrtszeit für Ausflüge, Wochenstundenplan, Orte mit Geokodierung sowie Teilen des Stundenplans per Link, SMS oder QR-Code. Fahrzeiten sind **Schätzungen**.
 
+### Dossier für die Vertretung
+
+- Erreichbar über eine Karte auf der Seite Planung. Allgemeine Informationen einmalig notieren, pro Klasse außerdem Routinen und Notfallaktivitäten.
+- Bei Abwesenheit: Zeitraum und Klassen wählen und das Dossier drucken oder speichern: Stundenplan Tag für Tag, "Wo stehen wir?" (laufende Einheit, letzte Stunden, Hausaufgaben), Schülerliste und Sitzplan.
+- Praktische Anpassungen (PIA) sind **standardmäßig ausgeschaltet**: nur einschalten, wenn die Vertretung sie braucht. Gedruckt werden nur die praktischen Maßnahmen, nie Diagnose, Schwierigkeiten, Partner oder Notizen; eine freie Zeile, die eine Erkrankung nennt, wird weggelassen.
+- Vertrauliche Fußzeile: "Vertrauliches Dokument — nach Gebrauch vernichten".
+
 ### Agenda und Kalender
 
 ![Agenda](../screenshots/agenda.png)
@@ -187,6 +208,13 @@ Tagesplan mit Fahrzeiten zwischen Schulen (übliche Verkehrslage oder belgische 
 - **Offizielle Schulferien** der FWB, Flanderns und Ostbelgiens für **2026-2027 und 2027-2028**. Hinweis: Der Kalender der Deutschsprachigen Gemeinschaft weicht von der Reform der FWB ab.
 - **`.ics`-Export** für Google Kalender, Outlook oder Apple Kalender, mit **Erinnerungen**; Ferientage werden übersprungen.
 - **`.ics`-Import** zur Übernahme eines bestehenden Kalenders.
+
+### Arbeitszeit
+
+- Eine Stoppuhr (Vorbereitung, Korrekturen, Verwaltung, Besprechungen, Eltern, Fortbildung, Sonstiges) oder das manuelle Hinzufügen eines Zeitraums, mit optionaler Klasse und Notiz.
+- Macht die Arbeit außerhalb der Unterrichtszeit sichtbar: Abende (nach 20 Uhr), Wochenenden und Ferien, neben dem gehaltenen Unterricht, geschätzt nach Ihrem Stundenplan.
+- Optionale persönliche Wochengrenze, die Sie selbst festlegen, mit Aufteilung pro Tag und den letzten 8 Wochen.
+- Übersicht im Dashboard und CSV-Export. Die Daten bleiben auf Ihrem Gerät, es sei denn, Sie exportieren die Datei selbst.
 
 ### Benachrichtigungen, Erinnerungen und Aufgaben
 
@@ -228,7 +256,7 @@ Eine integrierte **geführte Tour** stellt die App beim ersten Start vor. Sie k�
 
 ## Sicherheit und Datenschutz
 
-Daten werden nur lokal gespeichert: kein Konto, kein Server, keine Telemetrie. Optionale Verschlüsselung (Argon2id + XChaCha20-Poly1305), Sperrbildschirm und verschlüsselte Sicherungen. Live-Quiz bleiben im lokalen Netz und sind durch einen Zugangsschlüssel geschützt. Stundenplan-Links enthalten nie Schülerdaten. Siehe [SECURITY.md](../../SECURITY.md) (auf Französisch).
+Daten werden nur lokal gespeichert: kein Konto, kein Server, keine Telemetrie. Optionale Verschlüsselung (Argon2id + XChaCha20-Poly1305), Sperrbildschirm und verschlüsselte Sicherungen. Live-Quiz bleiben im lokalen Netz und sind durch einen Zugangsschlüssel geschützt. Stundenplan-Links enthalten nie Schülerdaten. Beobachtungen, Arbeitszeit und Vertretungsdossiers werden lokal gespeichert und wie Ihre übrigen Daten verschlüsselt; die Arbeitszeit wird nie gesendet. Siehe [SECURITY.md](../../SECURITY.md) (auf Französisch).
 
 ## Aktualisierungen
 

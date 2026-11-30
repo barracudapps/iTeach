@@ -16,7 +16,9 @@
 - **Differentiatie en redelijke aanpassingen**: advies op basis van regels (remediëring, IAC/GOK-aanpak, CLB, differentiatie), aangepaste oefenbladen, extra tijd bij quizzen.
 - **Leerprofielen**: behoeften aangeven (dyslexie, ADHD, kleurenblindheid...) en dezelfde inhoud in een aangepaste presentatie krijgen, per profiel of per leerling.
 - **Niets vergeten**: agenda met officiële vakanties en `.ics`-export, meldingen, herinneringen en taken.
-- **Lesgeven op meerdere scholen**: dagplanning met reistijden tussen scholen, weekrooster, vervangingsdossier.
+- **Lesgeven op meerdere scholen**: dagplanning met reistijden tussen scholen, weekrooster, afdrukbaar dossier voor de vervanger.
+- **Onzichtbaar werk**: werktijd bijhouden met avonden, weekends en vakanties, afgezet tegen een persoonlijke weekgrens.
+- **Sporen voor oudercontacten en klassenraden**: feitelijke, gedateerde observaties met één klik en een afdrukbare fiche voor de klassenraad.
 - **Belgische context**: kleuteronderwijs tot universiteit, buitengewoon onderwijs, deeltijds beroepsonderwijs, Syntra, volwassenenonderwijs, academies, hogescholen. Beschikbaar in het Frans, Nederlands, Duits en Engels met Belgische woordenschat.
 
 ![De vier talen](../screenshots/languages.gif)
@@ -115,6 +117,18 @@ Met de Belgische methode van het totaal aantal punten, en de vermeldingen **Afw.
 
 - Kant-en-klare en eigen sjablonen, automatisch ingevuld, in de taal van het gezin (NL, FR, DE, EN); openen in je mailprogramma of kopiëren. iTeach verstuurt zelf niets.
 
+### Observaties
+
+- Snelle invoer per leerling: één tik op een label (participatie, inzet, hulpvaardigheid, vooruitgang, huiswerk niet afgegeven, materiaal vergeten, te laat, gsm, conflict, vermoeden van pesten...) en een soort (positief, aandachtspunt, incident) en de observatie is van vandaag; met "Uitwerken" voeg je de feiten, de opvolging en "ouders ingelicht" toe.
+- Schrijf waarneembare feiten, geen oordelen: ouders kunnen deze notities inkijken.
+- Regel "Op te volgen": minstens 3 aandachtspunten of incidenten in 30 dagen, of een vermoeden van pesten in de laatste 60 dagen. Een denkpiste, geen oordeel.
+- Op de leerlingenfiche vat een kaartje de laatste 30 dagen en het totaal samen.
+
+### Fiche voor de klassenraad
+
+- Afdrukbare fiche (A4 liggend) voor de hele klas: algemeen gemiddelde, vakken niet geslaagd, afwezigheden (halve dagen), observaties, PIA en opvolging.
+- Lege kolommen "Advies" en "Beslissing" om tijdens de klassenraad in te vullen. Vertrouwelijk: niet verspreiden aan leerlingen of ouders.
+
 ### Leerlingenfiche, advies en opvolging
 
 ![Leerling](../screenshots/student.png)
@@ -178,6 +192,13 @@ Beperking: het lokale verkeer gebruikt gewone **HTTP**; gebruik een vertrouwd ne
 
 Dagplanning met reistijden tussen scholen (gewoon verkeer of Belgische spitsuren), "ik ben hier op dit uur" als vertrekpunt, reiscalculator (thuis, scholen, medische onderzoeken, uitstappen), vertrekuur voor uitstappen, weekrooster, plaatsen met geocodering en rooster delen via link, sms of QR-code. Reistijden zijn **schattingen**.
 
+### Dossier voor de vervanger
+
+- Bereikbaar via een kaart op de pagina Planning. Noteer eenmalig je algemene informatie, en per klas de routines en noodactiviteiten.
+- Bij afwezigheid: kies de periode en de klassen en druk het dossier af of bewaar het: lesrooster dag per dag, "Waar zijn we?" (lopende reeks, laatste lessen, huiswerk), leerlingenlijst en klasplan.
+- Praktische aanpassingen (PIA) staan **standaard uit**: zet ze enkel aan als de vervanger ze nodig heeft. Alleen de praktische maatregelen worden afgedrukt, nooit een diagnose, moeilijkheden, partners of notities; een vrije regel die een aandoening noemt, wordt weggelaten.
+- Vertrouwelijke voettekst: "Vertrouwelijk document — na gebruik vernietigen".
+
 ### Agenda en kalender
 
 ![Agenda](../screenshots/agenda.png)
@@ -187,6 +208,13 @@ Dagplanning met reistijden tussen scholen (gewoon verkeer of Belgische spitsuren
 - **Officiële schoolvakanties** van de FWB, Vlaanderen en Ostbelgien voor **2026-2027 en 2027-2028**. Opgelet: de kalender van de Duitstalige Gemeenschap verschilt van de hervorming in de FWB.
 - **`.ics`-export** naar Google Agenda, Outlook of Apple Agenda, met **herinneringen**; vakantiedagen worden overgeslagen.
 - **`.ics`-import** om een bestaande agenda over te nemen.
+
+### Werktijd
+
+- Een chrono (voorbereiding, verbeteren, administratie, vergaderingen, ouders, vorming, andere) of een periode handmatig toevoegen, met optioneel klas en notitie.
+- Maakt het werk buiten de lesuren zichtbaar: avonden (na 20 u), weekends en vakanties, naast de gegeven lessen geschat op basis van je lesrooster.
+- Optionele persoonlijke weekgrens die je zelf bepaalt, met verdeling per dag en de laatste 8 weken.
+- Overzicht op het dashboard en CSV-export. De gegevens blijven op je toestel, tenzij je het bestand zelf exporteert.
 
 ### Meldingen, herinneringen en taken
 
@@ -228,7 +256,7 @@ Een ingebouwde **rondleiding** stelt de app voor bij de eerste start. U kunt ze 
 
 ## Veiligheid en privacy
 
-Gegevens worden enkel lokaal bewaard: geen account, geen server, geen telemetrie. Optionele versleuteling (Argon2id + XChaCha20-Poly1305), vergrendelscherm en versleutelde back-ups. Live quizzen blijven op het lokale netwerk en zijn beschermd met een toegangssleutel. Roosterlinks bevatten nooit leerlinggegevens. Zie [SECURITY.md](../../SECURITY.md) (in het Frans).
+Gegevens worden enkel lokaal bewaard: geen account, geen server, geen telemetrie. Optionele versleuteling (Argon2id + XChaCha20-Poly1305), vergrendelscherm en versleutelde back-ups. Live quizzen blijven op het lokale netwerk en zijn beschermd met een toegangssleutel. Roosterlinks bevatten nooit leerlinggegevens. Observaties, werktijd en vervangingsdossiers worden lokaal bewaard en net als de rest van je gegevens versleuteld; werktijd wordt nooit verzonden. Zie [SECURITY.md](../../SECURITY.md) (in het Frans).
 
 ## Updates
 
