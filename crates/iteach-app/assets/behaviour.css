@@ -1,0 +1,44 @@
+/* Observations de comportement */
+.bh-class { max-width: 360px; }
+.bh-hint { margin: 6px 0 0; padding: 8px 12px; border-radius: var(--radius); background: var(--info-soft); }
+.bh-kinds { margin: 8px 0; }
+.bh-chip.positive { border-color: var(--good); }
+.bh-chip.concern { border-color: var(--mid); }
+.bh-chip.incident { border-color: var(--bad); }
+.bh-chip.positive.on { background: var(--good); border-color: var(--good); color: #fff; }
+.bh-chip.concern.on { background: var(--mid); border-color: var(--mid); color: #fff; }
+.bh-chip.incident.on { background: var(--bad); border-color: var(--bad); color: #fff; }
+.bh-chip.positive:hover { background: var(--good-soft); }
+.bh-chip.concern:hover { background: var(--mid-soft); }
+.bh-chip.incident:hover { background: var(--bad-soft); }
+.bh-chip { min-height: 32px; }
+.bh-grid { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.bh-grid > *, .bh-list > * { min-width: 0; }
+.bh-pupil { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.bh-pupil.attention { border-color: var(--mid); background: var(--mid-soft); }
+.bh-pupil-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bh-name { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 2px 0; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+.bh-name:hover { color: var(--accent); text-decoration: underline; }
+.bh-counts, .bh-summary { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.bh-summary { margin-bottom: 6px; gap: 6px; }
+.bh-n { min-width: 24px; text-align: center; padding: 1px 7px; border-radius: 99px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bh-n.positive { background: var(--good-soft); color: var(--good); }
+.bh-n.concern { background: var(--mid-soft); color: var(--mid); }
+.bh-n.incident { background: var(--bad-soft); color: var(--bad); }
+.bh-more { margin-left: auto; }
+.bh-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bh-item { border: 1px solid var(--border); border-left-width: 4px; border-radius: var(--radius); padding: 8px 12px; background: var(--surface); }
+.bh-item.positive { border-left-color: var(--good); }
+.bh-item.concern { border-left-color: var(--mid); }
+.bh-item.incident { border-left-color: var(--bad); }
+.bh-item-head { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+.bh-date { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pill.bh-kind { font-size: 12px; }
+.pill.bh-kind.positive { background: var(--good-soft); color: var(--good); }
+.pill.bh-kind.concern { background: var(--mid-soft); color: var(--mid); }
+.pill.bh-kind.incident { background: var(--bad-soft); color: var(--bad); }
+.bh-note, .bh-follow { margin: 4px 0 0; overflow-wrap: anywhere; }
+.bh-reason { display: inline-block; margin: 2px 4px 2px 0; font-size: 12px; }
+.bh-reasons { margin-bottom: 6px; }
+.bh-form textarea { width: 100%; }
+.bh-form .row, .bh-card .row { margin-top: 8px; }

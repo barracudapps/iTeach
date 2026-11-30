@@ -3,6 +3,7 @@
 pub mod adapt_docs;
 pub mod agenda;
 pub mod attendance;
+pub mod behaviour;
 pub mod bulletin;
 pub mod classes;
 pub mod collab;

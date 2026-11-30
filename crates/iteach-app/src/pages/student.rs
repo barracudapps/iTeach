@@ -100,6 +100,7 @@ pub fn StudentPage(id: String) -> Element {
         for sid in std::iter::once(id.clone()) {
             Fragment { key: "{sid}",
                 crate::pages::pia::PiaCard { student_id: sid.clone() }
+                crate::pages::behaviour::BehaviourCard { student_id: sid.clone() }
                 crate::pages::messages::MessageComposer { student_id: sid.clone() }
             }
         }

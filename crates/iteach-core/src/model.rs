@@ -809,6 +809,9 @@ pub struct Data {
     /// Prise des présences (seuls les élèves non présents sont stockés).
     #[serde(default)]
     pub attendance: Vec<crate::attendance::Record>,
+    /// Observations de comportement (positives, points d'attention, incidents).
+    #[serde(default)]
+    pub observations: Vec<crate::behaviour::Observation>,
     /// Journal de classe / cahier de matières.
     #[serde(default)]
     pub journal: Vec<crate::journal::Entry>,
@@ -859,6 +862,7 @@ impl Default for Data {
             seating: Default::default(),
             auto_adapt_documents: true,
             attendance: vec![],
+            observations: vec![],
             journal: vec![],
             rubrics: vec![],
             rubric_scores: vec![],
@@ -950,6 +954,7 @@ impl Data {
             .collect();
         self.grades
             .retain(|g| !students.contains(&g.student_id) && !evals.contains(&g.evaluation_id));
+        self.observations.retain(|o| o.class_id != class_id);
         self.students.retain(|s| s.class_id != class_id);
         self.evaluations.retain(|e| e.class_id != class_id);
         self.classes.retain(|c| c.id != class_id);
@@ -968,6 +973,7 @@ impl Data {
     pub fn remove_student(&mut self, student_id: &str) {
         self.grades.retain(|g| g.student_id != student_id);
         self.contacts.retain(|c| c.student_id != student_id);
+        self.observations.retain(|o| o.student_id != student_id);
         self.students.retain(|s| s.id != student_id);
         self.dashboard
             .retain(|w| w.student_id.as_deref() != Some(student_id));

@@ -36,6 +36,8 @@
 //! | `risk`       | Élèves à suivre : détection précoce du décrochage           |
 //! | `messages`   | Modèles de messages aux familles                            |
 //! | `outing`     | Sorties scolaires : autorisations, coûts, liste du jour     |
+//! | `behaviour`  | Observations de comportement, élèves à suivre              |
+//! | `council`    | Fiche imprimable de conseil de classe                       |
 //! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
@@ -43,9 +45,11 @@
 pub mod adapt;
 pub mod advice;
 pub mod attendance;
+pub mod behaviour;
 pub mod bulletin;
 pub mod calendar;
 pub mod catalog;
+pub mod council;
 pub mod crypto;
 pub mod demo;
 pub mod exchange;

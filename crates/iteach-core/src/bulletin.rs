@@ -115,7 +115,7 @@ fn school_year_label(date: NaiveDate) -> String {
 }
 
 /// Plage de dates des absences pour une période (ou toute l'année).
-fn attendance_range(
+pub fn attendance_range(
     data: &Data,
     class_id: &str,
     period: Option<&str>,

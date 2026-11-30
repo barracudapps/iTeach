@@ -636,6 +636,130 @@ pub fn demo_data(lang: Lang) -> Data {
         }
     }
 
+    // Observations : traces factuelles autour du 26/11/2026 (P5).
+    {
+        use crate::behaviour::{add, Kind};
+        let pupils: Vec<String> = data
+            .students_of(&p5.id)
+            .iter()
+            .map(|s| s.id.clone())
+            .collect();
+        #[allow(clippy::type_complexity)]
+        let entries: [(usize, Kind, &str, u32, [&str; 4], [&str; 4]); 7] = [
+            (
+                0,
+                Kind::Concern,
+                "homework_missing",
+                10,
+                [
+                    "Devoir de math non remis (3e fois ce mois-ci).",
+                    "Wiskundetaak niet ingediend (derde keer deze maand).",
+                    "Mathe-Hausaufgabe nicht abgegeben (dritte Mal in diesem Monat).",
+                    "Maths homework not handed in (third time this month).",
+                ],
+                [
+                    "Mot dans le journal de classe.",
+                    "Nota in de agenda.",
+                    "Eintrag im Klassenbuch.",
+                    "Note in the school diary.",
+                ],
+            ),
+            (
+                0,
+                Kind::Concern,
+                "late",
+                17,
+                [
+                    "Arrive après la sonnerie, sans mot des parents.",
+                    "Komt na de bel binnen, zonder briefje van de ouders.",
+                    "Kommt nach dem Klingeln, ohne Entschuldigung der Eltern.",
+                    "Arrives after the bell, no note from the parents.",
+                ],
+                ["", "", "", ""],
+            ),
+            (
+                0,
+                Kind::Incident,
+                "conflict",
+                24,
+                [
+                    "Dispute avec un camarade en rang, échange de coups de pied.",
+                    "Ruzie met een klasgenoot in de rij, trappen uitgedeeld.",
+                    "Streit mit einem Mitschüler in der Reihe, Tritte ausgetauscht.",
+                    "Argument with a classmate in the line, kicks exchanged.",
+                ],
+                [
+                    "Entretien avec les deux élèves, parents contactés.",
+                    "Gesprek met beide leerlingen, ouders gecontacteerd.",
+                    "Gespräch mit beiden Schülern, Eltern kontaktiert.",
+                    "Talk with both pupils, parents contacted.",
+                ],
+            ),
+            (
+                1,
+                Kind::Positive,
+                "helpful",
+                12,
+                [
+                    "A expliqué l'exercice à un camarade sans qu'on le lui demande.",
+                    "Legde de oefening uitgebreid uit aan een klasgenoot, ongevraagd.",
+                    "Hat einem Mitschüler die Aufgabe erklärt, ohne dazu aufgefordert zu werden.",
+                    "Explained the exercise to a classmate without being asked.",
+                ],
+                ["", "", "", ""],
+            ),
+            (
+                1,
+                Kind::Positive,
+                "progress",
+                25,
+                [
+                    "Lecture à voix haute : 2 erreurs au lieu de 8 le mois passé.",
+                    "Hardop lezen: 2 fouten in plaats van 8 vorige maand.",
+                    "Lautes Lesen: 2 Fehler statt 8 im letzten Monat.",
+                    "Reading aloud: 2 mistakes instead of 8 last month.",
+                ],
+                ["", "", "", ""],
+            ),
+            (
+                2,
+                Kind::Positive,
+                "participation",
+                26,
+                [
+                    "Lève la main et propose une réponse à chaque activité orale.",
+                    "Steekt de hand op en geeft een antwoord bij elke mondelinge opdracht.",
+                    "Meldet sich und gibt bei jeder mündlichen Aufgabe eine Antwort.",
+                    "Raises a hand and offers an answer in every oral activity.",
+                ],
+                ["", "", "", ""],
+            ),
+            (
+                3,
+                Kind::Concern,
+                "material_missing",
+                23,
+                [
+                    "N'a pas son cahier de math pour la deuxième fois.",
+                    "Heeft voor de tweede keer zijn wiskundeschrift niet bij.",
+                    "Hat zum zweiten Mal sein Mathe-Heft nicht dabei.",
+                    "Does not have the maths notebook for the second time.",
+                ],
+                ["", "", "", ""],
+            ),
+        ];
+        for (n, kind, tag, day, note, follow) in entries {
+            let Some(sid) = pupils.get(n) else { continue };
+            if let Some(oid) = add(&mut data, sid, kind, Some(tag), d(2026, 11, day)) {
+                if let Some(o) = data.observations.iter_mut().find(|o| o.id == oid) {
+                    o.note = pick(lang, note[0], note[1], note[2], note[3]);
+                    o.follow_up = pick(lang, follow[0], follow[1], follow[2], follow[3]);
+                    o.parents_informed = tag == "conflict";
+                }
+            }
+        }
+    }
+
     data.events.push(Event {
         id: new_id(),
         title: pick(
