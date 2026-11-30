@@ -129,7 +129,7 @@ fn search(app: &AppState, query: &str) -> Vec<Item> {
     };
     let mut groups: Vec<Vec<Item>> = vec![Vec::new(); 6];
 
-    let pages: [(Page, &str, &str); 14] = [
+    let pages: [(Page, &str, &str); 15] = [
         (Page::Dashboard, "home", "nav.dashboard"),
         (Page::Classes, "users", "nav.classes"),
         (Page::Grades(None), "edit", "nav.grades"),
@@ -140,6 +140,7 @@ fn search(app: &AppState, query: &str) -> Vec<Item> {
         (Page::Attendance, "check", "nav.attendance"),
         (Page::Behaviour, "shield", "nav.behaviour"),
         (Page::Journal, "book", "nav.journal"),
+        (Page::Worktime, "clock", "nav.worktime"),
         (Page::Progression, "layers", "nav.progression"),
         (Page::Agenda, "calendar", "nav.agenda"),
         (Page::Direction, "grid", "nav.direction"),
@@ -158,11 +159,12 @@ fn search(app: &AppState, query: &str) -> Vec<Item> {
             });
         }
     }
-    let actions: [(&str, &str, Option<Page>); 9] = [
+    let actions: [(&str, &str, Option<Page>); 10] = [
         ("plus", "palette.act_new_eval", Some(Page::Grades(None))),
         ("check", "palette.act_attendance", Some(Page::Attendance)),
         ("shield", "behaviour.act", Some(Page::Behaviour)),
         ("book", "palette.act_journal", Some(Page::Journal)),
+        ("clock", "worktime.act", Some(Page::Worktime)),
         ("zap", "palette.act_quiz", Some(Page::InClass)),
         ("sparkles", "palette.act_new_sheet", Some(Page::Generator)),
         ("download", "palette.act_export_agenda", Some(Page::Agenda)),

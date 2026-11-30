@@ -836,6 +836,9 @@ pub struct Data {
     /// Relevés de points reçus d'enseignants (vue Direction).
     #[serde(default)]
     pub received_gradebooks: Vec<crate::exchange::ReceivedGradebook>,
+    /// Temps de travail (chronomètre, sessions, plafond hebdomadaire).
+    #[serde(default)]
+    pub worktime: crate::worktime::WorkLog,
 }
 
 impl Default for Data {
@@ -871,6 +874,7 @@ impl Default for Data {
             message_templates: vec![],
             outings: vec![],
             received_gradebooks: vec![],
+            worktime: Default::default(),
         }
     }
 }

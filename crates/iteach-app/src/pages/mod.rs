@@ -35,3 +35,4 @@ pub mod student;
 pub mod student_extra;
 pub mod sync;
 pub mod tutorial;
+pub mod worktime;

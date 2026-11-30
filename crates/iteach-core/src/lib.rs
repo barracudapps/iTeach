@@ -40,6 +40,7 @@
 //! | `council`    | Fiche imprimable de conseil de classe                       |
 //! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
+//! | `worktime`   | Temps de travail : chronomètre, soirées, week-ends, congés |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod adapt;
@@ -84,6 +85,7 @@ pub mod storage;
 pub mod sync;
 pub mod timetable;
 pub mod tools;
+pub mod worktime;
 
 /// Version de l'application (SemVer, synchronisée avec les tags Git).
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

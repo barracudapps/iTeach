@@ -47,6 +47,7 @@ pub fn Dashboard() -> Element {
                 ("sparkles", "dashboard.qa_sheet", Page::Generator),
                 ("calendar", "dashboard.qa_agenda", Page::Agenda),
                 ("book", "journal.qa", Page::Journal),
+                ("clock", "worktime.qa", Page::Worktime),
             ] {
                 button { key: "{key}", class: "qa", onclick: move |_| app.go(page.clone()),
                     span { class: "qa-icon", Icon { name: icon } }
@@ -118,6 +119,7 @@ pub fn Dashboard() -> Element {
                 }
             }
         }
+        {worktime_widget(app)}
         if !app.data.read().students.is_empty() {
             Card { title: app.t("risk.title"),
                 crate::pages::risk::RiskList { class_id: None, limit: 5 }
@@ -441,6 +443,46 @@ fn WidgetView(widget: Widget, index: usize, count: usize, editing: bool) -> Elem
                 }
             }
             {body}
+        }
+    }
+}
+
+/// Petit widget « temps de travail » : chrono en cours ou total de la semaine.
+fn worktime_widget(app: crate::state::AppState) -> Element {
+    let now = crate::platform::now();
+    let data = app.data.read();
+    let run = iteach_core::worktime::running(&data).cloned();
+    let week = iteach_core::worktime::week_summary(&data, now.date(), now);
+    drop(data);
+    if run.is_none() && week.total == 0 {
+        return rsx! {};
+    }
+    let hours = |m: u32| iteach_core::i18n::fmt_number(app.lang(), f64::from(m) / 60.0, 1);
+    let text = match run {
+        Some(r) => {
+            let mins = r.minutes(now);
+            app.ta(
+                "worktime.dash_running",
+                &[
+                    ("category", app.t(&r.category.key())),
+                    ("time", format!("{}:{:02}", mins / 60, mins % 60)),
+                ],
+            )
+        }
+        None => app.ta(
+            "worktime.dash_week",
+            &[
+                ("total", hours(week.total)),
+                ("evenings", hours(week.evening)),
+            ],
+        ),
+    };
+    rsx! {
+        Card { title: app.t("worktime.dash_title"),
+            div { class: "row-main",
+                span { "{text}" }
+                button { class: "btn small", onclick: move |_| app.go(Page::Worktime), Icon { name: "clock" } }
+            }
         }
     }
 }

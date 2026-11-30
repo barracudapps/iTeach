@@ -1069,6 +1069,69 @@ pub fn demo_data(lang: Lang) -> Data {
         }
     }
 
+    // Temps de travail : huit semaines autour du 26/11/2026 (jeudi), avec des
+    // soirées, des week-ends et un peu de travail pendant les congés d'automne.
+    {
+        use crate::worktime::Category::*;
+        // (jours après le lundi, heure début, minutes, catégorie)
+        let week_pattern: [(u64, u32, u32, crate::worktime::Category); 8] = [
+            (0, 17, 90, Correction),
+            (1, 20, 75, Preparation),
+            (2, 13, 60, Meeting),
+            (2, 21, 45, Correction),
+            (3, 17, 120, Preparation),
+            (4, 18, 60, Admin),
+            (5, 10, 150, Correction),
+            (6, 20, 90, Preparation),
+        ];
+        let first_monday = d(2026, 10, 5);
+        let today = d(2026, 11, 26);
+        let s5_id = p5.id.clone();
+        for week in 0..8u64 {
+            for (i, (day, hour, minutes, cat)) in week_pattern.iter().enumerate() {
+                // Quelques variations d'une semaine à l'autre.
+                if (week + i as u64) % 5 == 4 {
+                    continue;
+                }
+                let date = first_monday + chrono::Days::new(week * 7 + day);
+                if date > today || week == 3 {
+                    continue;
+                }
+                let start = date.and_hms_opt(*hour, 0, 0).expect("heure valide");
+                let minutes = i64::from(*minutes) + (week as i64 % 3) * 15;
+                let note = match cat {
+                    Correction => pick(lang, "Interrogations", "Toetsen", "Tests", "Quizzes"),
+                    Admin => pick(lang, "Bulletins", "Rapporten", "Zeugnisse", "Reports"),
+                    _ => String::new(),
+                };
+                let class_id = matches!(cat, Preparation | Correction).then(|| s5_id.clone());
+                crate::worktime::add_manual(
+                    &mut data,
+                    start,
+                    start + chrono::Duration::minutes(minutes),
+                    *cat,
+                    class_id,
+                    note,
+                );
+            }
+        }
+        // Congés d'automne (27 et 28/10) : un peu de préparation quand même.
+        for (day, hour, minutes, cat) in [(27, 9, 120, Preparation), (28, 14, 90, Correction)] {
+            let start = d(2026, 10, day)
+                .and_hms_opt(hour, 0, 0)
+                .expect("heure valide");
+            crate::worktime::add_manual(
+                &mut data,
+                start,
+                start + chrono::Duration::minutes(minutes),
+                cat,
+                None,
+                String::new(),
+            );
+        }
+        data.worktime.weekly_limit_hours = Some(40.0);
+    }
+
     data.profile.direction_mode = true;
     data.profile.community = crate::holidays::for_lang(lang);
     data.direction = crate::timetable::demo_direction();
