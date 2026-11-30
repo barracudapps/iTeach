@@ -8,6 +8,10 @@
 
 ![Rondleiding door iTeach](../screenshots/tour.gif)
 
+**Presentatievideo (36 s, Franstalig)** : klik op de afbeelding om ze af te spelen. Verticaal formaat voor sociale media: [iteach-promo-9x16.mp4](../video/iteach-promo-9x16.mp4).
+
+[![Presentatievideo van iTeach](../video/poster-16x9.jpg)](../video/iteach-promo-16x9.mp4)
+
 [Français](../../README.md) · [Deutsch](../de/README.md) · [English](../en/README.md)
 
 ## Waarom iTeach?

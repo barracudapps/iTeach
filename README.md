@@ -8,6 +8,10 @@
 
 ![Visite guidée d'iTeach](docs/screenshots/tour.gif)
 
+**Vidéo de présentation (36 s)** : cliquez sur l'image pour la lancer. Format vertical pour les réseaux sociaux : [iteach-promo-9x16.mp4](docs/video/iteach-promo-9x16.mp4).
+
+[![Vidéo de présentation d'iTeach](docs/video/poster-16x9.jpg)](docs/video/iteach-promo-16x9.mp4)
+
 **Autres langues de la documentation :** [Nederlands](docs/nl/README.md) · [Deutsch](docs/de/README.md) · [English](docs/en/README.md)
 
 ---

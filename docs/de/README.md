@@ -8,6 +8,10 @@
 
 ![Rundgang durch iTeach](../screenshots/tour.gif)
 
+**Vorstellungsvideo (36 s, auf Französisch)** : Klicken Sie auf das Bild, um es abzuspielen. Hochformat für soziale Netzwerke: [iteach-promo-9x16.mp4](../video/iteach-promo-9x16.mp4).
+
+[![Vorstellungsvideo von iTeach](../video/poster-16x9.jpg)](../video/iteach-promo-16x9.mp4)
+
 [Français](../../README.md) · [Nederlands](../nl/README.md) · [English](../en/README.md)
 
 ## Warum iTeach?

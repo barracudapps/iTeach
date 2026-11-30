@@ -163,3 +163,13 @@ scripts/screenshots.sh
 ```
 
 Prérequis : Xcode CLT (`swiftc`), `ffmpeg`, ImageMagick, et autorisation d'enregistrement d'écran pour le terminal. Le script lance l'application avec les données de démo (`ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`) : aucune donnée réelle n'est utilisée. Committez les images mises à jour avec `[IMP] doc: …`.
+
+## Vidéo de présentation
+
+La vidéo du README (`docs/video/`, 16:9 et 9:16, 36 s) est entièrement scriptée :
+
+```bash
+scripts/promo/build.sh
+```
+
+Prérequis : les Craft Apps `anicraft-cli` (scènes animées), `soundcraft-cli` (musique originale) et `filmcraft-cli` (montage, export), plus ImageMagick et `ffmpeg`. Elle réutilise `docs/screenshots` et `docs/store` : régénérez d'abord les captures si l'interface a changé. Textes et minutage des scènes : `scripts/promo/scenes.py` ; musique : `music.py` ; montage : `film.py`. Travail intermédiaire dans `target/promo`.

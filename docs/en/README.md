@@ -8,6 +8,10 @@
 
 ![iTeach tour](../screenshots/tour.gif)
 
+**Promo video (36 s, in French)**: click the image to play it. Vertical format for social media: [iteach-promo-9x16.mp4](../video/iteach-promo-9x16.mp4).
+
+[![iTeach promo video](../video/poster-16x9.jpg)](../video/iteach-promo-16x9.mp4)
+
 [Français](../../README.md) · [Nederlands](../nl/README.md) · [Deutsch](../de/README.md)
 
 ## Why iTeach?
