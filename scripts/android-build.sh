@@ -16,9 +16,9 @@ for T in x86_64-linux-android aarch64-linux-android; do
   while IFS= read -r so; do
     abi=$(basename "$(dirname "$so")")
     mkdir -p "$STASH/$abi" && cp "$so" "$STASH/$abi/"
-  done < <(find target/dx -path '*android*' -path '*jniLibs*' -name '*.so')
+  done < <(find target/dx/iteach/release/android -path '*jniLibs*' -name '*.so')
 done
-JNI=$(find target/dx -type d -name jniLibs -path '*android*' -path '*src/main*' | head -1)
+JNI=$(find target/dx/iteach/release/android -type d -name jniLibs -path '*src/main*' | head -1)
 [ -n "$JNI" ] || { echo "Dossier jniLibs introuvable."; exit 1; }
 cp -R "$STASH"/. "$JNI"/
 echo "ABI incluses :"; ls "$JNI"
