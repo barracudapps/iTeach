@@ -44,6 +44,7 @@
 //! | `dacce`      | Synthèse par élève à recopier dans le DAccE (FWB)           |
 //! | `meetings`   | Réunions de parents : créneaux, attribution, planning, .ics  |
 //! | `substitute` | Dossier de remplacement imprimable pour le remplaçant       |
+//! | `scan`       | Texte OCR d'une photo de fiche → questions brouillons       |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
 pub mod adapt;
@@ -83,6 +84,7 @@ pub mod reports;
 pub mod risk;
 pub mod rng;
 pub mod rubric;
+pub mod scan;
 pub mod seating;
 pub mod share;
 pub mod stats;
