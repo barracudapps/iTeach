@@ -262,6 +262,7 @@ pub fn RubricGrading(evaluation_id: String) -> Element {
     let max = eval.max;
     let rub_max = rubric.max_points();
     let st = step();
+    let bank = data.comment_bank.clone();
 
     let (rid_a, eid_a, rubric_a) = (rubric.id.clone(), eid.clone(), rubric.clone());
     let sids_a = sids.clone();
@@ -332,6 +333,7 @@ pub fn RubricGrading(evaluation_id: String) -> Element {
                 p { class: "rubric-weak", {app.ta("rubric.weakest", &[("name", name), ("pct", fmt_percent(lang, ratio))])} }
             }
         }
+        BankManager {}
         if students.is_empty() {
             Empty { text: app.t("rubric.no_students") }
         }
@@ -348,6 +350,10 @@ pub fn RubricGrading(evaluation_id: String) -> Element {
                 let feedback = rubric.feedback(&ch, lang);
                 let name = s.full_name();
                 let sid = s.id.clone();
+                let comment = data.grade(&eid, &s.id).map(|g| g.comment.clone()).unwrap_or_default();
+                let (eid_t, sid_t, eid_c, sid_c) = (eid.clone(), sid.clone(), eid.clone(), sid.clone());
+                let (comment_g, comment_len) = (comment.clone(), comment.trim().len());
+                let (bank_c, rubric_c2, ch_c) = (bank.clone(), rubric.clone(), ch.clone());
                 let (rid1, eid1, sid1, rid2, eid2, sid2, rid3, eid3, sid3) = (rubric.id.clone(), eid.clone(), sid.clone(), rubric.id.clone(), eid.clone(), sid.clone(), rubric.id.clone(), eid.clone(), sid.clone());
                 let (ch_apply, fb) = (ch.clone(), feedback.clone());
                 rsx! {
@@ -388,6 +394,71 @@ pub fn RubricGrading(evaluation_id: String) -> Element {
                                 }
                             }
                         }
+                        div { class: "rubric-bank",
+                            span { class: "label", {app.t("rubric.bank.comment_label")} }
+                            textarea { rows: "3", value: "{comment}", "aria-label": app.t("rubric.bank.comment_label"),
+                                onchange: move |e| {
+                                    let v = e.value();
+                                    let mut ok = false;
+                                    app.mutate(|d| ok = core::set_comment(d, &eid_t, &sid_t, &v));
+                                    if !ok { app.error(app.t("rubric.comment_needs_grade")) }
+                                } }
+                            for (ci, c) in rubric.criteria.iter().enumerate() {
+                                if let Some(li) = ch.get(ci).copied().flatten().filter(|l| *l < c.levels.len()) {
+                                    {
+                                        let tier = core::tier_of(li, c.levels.len());
+                                        let sugg = core::suggestions(&bank, &c.name, tier, lang);
+                                        let tier_name = app.t(&format!("rubric.bank.tier.{tier}"));
+                                        let (cname, eid_s, sid_s, comment_s) = (c.name.clone(), eid.clone(), sid.clone(), comment.clone());
+                                        rsx! {
+                                            div { key: "{ci}", class: "rubric-sugg",
+                                                span { class: "muted small", "{c.name} · {tier_name}" }
+                                                for (si, sg) in sugg.into_iter().take(3).enumerate() {
+                                                    {
+                                                        let (eid_i, sid_i, label) = (eid_s.clone(), sid_s.clone(), sg.text.clone());
+                                                        let title = if sg.uses > 0 { app.ta("rubric.bank.uses", &[("n", sg.uses.to_string())]) } else { app.t("rubric.bank.suggest") };
+                                                        rsx! {
+                                                            button { key: "{si}", class: "chip sugg", title: "{title}",
+                                                                onclick: move |_| {
+                                                                    let mut ok = false;
+                                                                    app.mutate(|d| ok = core::insert_suggestion(d, &eid_i, &sid_i, &sg));
+                                                                    if ok { app.notify(app.t("rubric.comment_saved")) } else { app.error(app.t("rubric.comment_needs_grade")) }
+                                                                },
+                                                                "{label}"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                button { class: "btn small ghost", title: app.t("rubric.bank.save_level"),
+                                                    disabled: comment_s.trim().is_empty(),
+                                                    onclick: move |_| {
+                                                        app.mutate(|d| { core::bank_add(d, &comment_s, Some(&cname), Some(tier)); });
+                                                        app.notify(app.t("rubric.bank.saved"));
+                                                    },
+                                                    Icon { name: "plus" } {app.t("rubric.bank.save_level")} }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            div { class: "row", style: "margin:0",
+                                button { class: "btn small", disabled: feedback.is_empty(), onclick: move |_| {
+                                    let text = core::compose(&bank_c, &rubric_c2, &ch_c, lang);
+                                    let ids = core::compose_ids(&bank_c, &rubric_c2, &ch_c, lang);
+                                    let mut ok = false;
+                                    app.mutate(|d| {
+                                        let cur = d.grade(&eid_c, &sid_c).map(|g| g.comment.clone()).unwrap_or_default();
+                                        ok = core::set_comment(d, &eid_c, &sid_c, &core::append_comment(&cur, &text));
+                                        if ok { for id in &ids { core::bank_use(d, id); } }
+                                    });
+                                    if ok { app.notify(app.t("rubric.comment_saved")) } else { app.error(app.t("rubric.comment_needs_grade")) }
+                                }, {app.t("rubric.bank.compose")} }
+                                button { class: "btn small ghost", disabled: comment_len == 0, onclick: move |_| {
+                                    app.mutate(|d| { core::bank_add(d, &comment_g, None, None); });
+                                    app.notify(app.t("rubric.bank.saved"));
+                                }, {app.t("rubric.bank.save_general")} }
+                            }
+                        }
                         div { class: "rubric-foot",
                             if let Some(l) = &live {
                                 strong { class: "rubric-live", "{l}" }
@@ -409,6 +480,46 @@ pub fn RubricGrading(evaluation_id: String) -> Element {
                         }
                         if !feedback.is_empty() {
                             p { class: "muted small rubric-fb", "{feedback}" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Gestion de la banque : modifier, supprimer, voir l'usage.
+#[component]
+fn BankManager() -> Element {
+    let app = use_app();
+    let mut bank = app.data.read().comment_bank.clone();
+    bank.sort_by_key(|b| std::cmp::Reverse(b.uses));
+    rsx! {
+        Card { title: app.t("rubric.bank.title"), class: "rubric-bank-mgr",
+            p { class: "muted small", {app.t("rubric.bank.hint")} }
+            if bank.is_empty() {
+                Empty { text: app.t("rubric.bank.empty") }
+            }
+            for b in bank.into_iter() {
+                {
+                    let (id1, id2) = (b.id.clone(), b.id.clone());
+                    let scope = match (&b.criterion, b.tier) {
+                        (Some(c), Some(t)) => format!("{c} · {}", app.t(&format!("rubric.bank.tier.{t}"))),
+                        (Some(c), None) => c.clone(),
+                        (None, Some(t)) => format!("{} · {}", app.t("rubric.bank.general"), app.t(&format!("rubric.bank.tier.{t}"))),
+                        (None, None) => app.t("rubric.bank.general"),
+                    };
+                    let uses = app.ta("rubric.bank.uses", &[("n", b.uses.to_string())]);
+                    rsx! {
+                        div { key: "{b.id}", class: "rubric-bank-item",
+                            div { class: "muted small", "{scope} · {uses}" }
+                            div { class: "row", style: "margin:0",
+                                input { class: "grow", value: "{b.text}", "aria-label": app.t("rubric.bank.edit"),
+                                    onchange: move |e| { let v = e.value(); app.mutate(|d| core::bank_edit(d, &id1, &v)) } }
+                                button { class: "btn small ghost danger", title: app.t("rubric.bank.delete"), "aria-label": app.t("rubric.bank.delete"),
+                                    onclick: move |_| app.mutate(|d| core::bank_delete(d, &id2)),
+                                    Icon { name: "trash" } }
+                            }
                         }
                     }
                 }

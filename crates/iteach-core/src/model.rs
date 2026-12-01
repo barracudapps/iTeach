@@ -821,6 +821,9 @@ pub struct Data {
     /// Niveaux attribués avec les grilles critériées.
     #[serde(default)]
     pub rubric_scores: Vec<crate::rubric::Score>,
+    /// Banque de commentaires réutilisables pour les grilles critériées.
+    #[serde(default)]
+    pub comment_bank: Vec<crate::rubric::BankComment>,
     /// Planification annuelle (séquences par classe et matière).
     #[serde(default)]
     pub progression: Vec<crate::progression::Sequence>,
@@ -872,6 +875,7 @@ impl Default for Data {
             journal: vec![],
             rubrics: vec![],
             rubric_scores: vec![],
+            comment_bank: vec![],
             progression: vec![],
             pias: vec![],
             message_templates: vec![],

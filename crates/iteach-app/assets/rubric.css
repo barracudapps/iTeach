@@ -48,3 +48,9 @@
   .rubric-row, .rubric-dist { grid-template-columns: 1fr; }
   .lvl { flex-basis: calc(50% - 6px); }
 }
+
+.rubric-bank { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); margin-top: 6px; }
+.rubric-bank textarea { width: 100%; font: inherit; }
+.rubric-sugg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rubric-sugg .chip.sugg { text-align: left; white-space: normal; max-width: 100%; }
+.rubric-bank-item { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
