@@ -41,6 +41,7 @@
 //! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
 //! | `worktime`   | Temps de travail : chronomètre, soirées, week-ends, congés |
+//! | `dacce`      | Synthèse par élève à recopier dans le DAccE (FWB)           |
 //! | `substitute` | Dossier de remplacement imprimable pour le remplaçant       |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
@@ -53,6 +54,7 @@ pub mod calendar;
 pub mod catalog;
 pub mod council;
 pub mod crypto;
+pub mod dacce;
 pub mod demo;
 pub mod exchange;
 #[cfg(feature = "live")]

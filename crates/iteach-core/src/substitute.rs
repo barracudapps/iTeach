@@ -569,7 +569,7 @@ const CONDITION_STEMS: &[&str] = &[
     "kiné",
 ];
 
-fn names_condition(text: &str) -> bool {
+pub(crate) fn names_condition(text: &str) -> bool {
     let t = text.to_lowercase();
     CONDITION_STEMS.iter().any(|s| t.contains(s))
 }

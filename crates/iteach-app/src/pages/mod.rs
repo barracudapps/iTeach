@@ -7,6 +7,7 @@ pub mod behaviour;
 pub mod bulletin;
 pub mod classes;
 pub mod collab;
+pub mod dacce;
 pub mod dashboard;
 pub mod daysoff;
 pub mod direction;
