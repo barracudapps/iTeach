@@ -112,7 +112,10 @@ pub fn Root() -> Element {
         if let Some(e) = loaded.1.clone() {
             app.error(format!("{} ({e})", app.t("toast.load_error")));
         }
-        // Lien iteach:// passé au lancement (Windows, Linux).
+        // Lien iteach:// passé au lancement (Windows, Linux). Bureau seulement :
+        // sur Android, l'app est une bibliothèque chargée par la JVM et
+        // `std::env::args()` lit un argv invalide (plantage au démarrage).
+        #[cfg(feature = "desktop")]
         if let Some(link) = std::env::args()
             .skip(1)
             .find(|a| a.starts_with("iteach://"))
