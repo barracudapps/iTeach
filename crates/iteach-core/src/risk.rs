@@ -10,6 +10,7 @@
 //! avec [`crate::i18n::tr_args`] sur la clé fournie.
 
 use crate::attendance;
+use crate::behaviour::{self, Reason};
 use crate::model::{Data, GradeValue, Id};
 use crate::pia;
 use crate::stats::{self, Filter};
@@ -57,6 +58,10 @@ pub mod weight {
     pub const ABSENT_GRADES: u32 = 10;
     pub const NO_CONTACT: u32 = 8;
     pub const NEEDS_NO_PIA: u32 = 6;
+    /// Points d'attention / incidents répétés (observations, 30 jours).
+    pub const OBSERVATIONS: u32 = 12;
+    /// Soupçon de harcèlement noté dans les observations (60 jours).
+    pub const BULLYING: u32 = 20;
 }
 
 /// Niveau de suivi.
@@ -105,6 +110,8 @@ pub enum SignalKind {
     AbsentGrades,
     NoContact,
     NeedsNoPia,
+    Observations,
+    Bullying,
 }
 
 /// Indicateur détecté : poids, clé de traduction et paramètres.
@@ -307,6 +314,24 @@ pub fn assess(data: &Data, student_id: &str, today: NaiveDate) -> Assessment {
         ));
     }
 
+    // (6b) Observations de comportement : incidents répétés, soupçon de harcèlement.
+    for reason in behaviour::attention_reasons(data, student_id, today) {
+        signals.push(match reason {
+            Reason::Bullying => Signal::new(
+                SignalKind::Bullying,
+                weight::BULLYING,
+                "bullying",
+                &[("days", behaviour::BULLYING_DAYS)],
+            ),
+            Reason::Repeated(n) => Signal::new(
+                SignalKind::Observations,
+                weight::OBSERVATIONS,
+                "observations",
+                &[("n", n as i64), ("days", behaviour::WINDOW_DAYS)],
+            ),
+        });
+    }
+
     // (7) Devoirs : le journal de classe ne donne pas de données par élève → ignoré.
 
     // (8) Aucun contact avec les parents alors que d'autres signaux existent.
@@ -366,6 +391,9 @@ pub fn assess(data: &Data, student_id: &str, today: NaiveDate) -> Assessment {
         }
         if has(SignalKind::LowAverage) || has(SignalKind::FailedRecent) {
             add("remediation");
+        }
+        if has(SignalKind::Bullying) {
+            add("bullying");
         }
         if level >= Level::Concern || c.unjustified >= attendance::REPORT_THRESHOLD {
             add("guidance");
@@ -431,6 +459,7 @@ mod tests {
         d.attendance.clear();
         d.contacts.clear();
         d.pias.clear();
+        d.observations.clear();
         for s in &mut d.students {
             s.needs.clear();
         }
@@ -689,6 +718,58 @@ mod tests {
         assert!(a.score <= 100);
         assert!(a.suggestions.iter().any(|(k, _)| k == "risk.sug_council"));
         assert!(a.signals.windows(2).all(|w| w[0].weight >= w[1].weight));
+    }
+
+    #[test]
+    fn repeated_incidents_and_bullying_are_signalled() {
+        use crate::behaviour::{self, Kind, BULLYING};
+        let (mut d, s, _) = blank();
+        for i in 0..2 {
+            behaviour::add(
+                &mut d,
+                &s,
+                Kind::Incident,
+                None,
+                today() - Duration::days(i),
+            );
+        }
+        assert!(assess(&d, &s, today()).signals.is_empty());
+        behaviour::add(&mut d, &s, Kind::Concern, None, today() - Duration::days(5));
+        let a = assess(&d, &s, today());
+        assert_eq!(
+            kinds(&a),
+            vec![SignalKind::Observations, SignalKind::NoContact]
+        );
+        assert!(a.signals[0].args.contains(&("n".into(), "3".into())));
+        // Des observations positives ne comptent pas.
+        let (mut d, s, _) = blank();
+        for i in 0..5 {
+            behaviour::add(
+                &mut d,
+                &s,
+                Kind::Positive,
+                None,
+                today() - Duration::days(i),
+            );
+        }
+        assert!(assess(&d, &s, today()).signals.is_empty());
+        // Soupçon de harcèlement : signal propre et suggestion du protocole.
+        behaviour::add(
+            &mut d,
+            &s,
+            Kind::Concern,
+            Some(BULLYING),
+            today() - Duration::days(10),
+        );
+        let a = assess(&d, &s, today());
+        assert!(kinds(&a).contains(&SignalKind::Bullying));
+        assert_eq!(a.level, Level::Watch);
+        assert!(a.suggestions.iter().any(|(k, _)| k == "risk.sug_bullying"));
+        for lang in Lang::ALL {
+            for sig in &a.signals {
+                assert!(!sig.text(lang).contains('{'));
+            }
+        }
     }
 
     #[test]
