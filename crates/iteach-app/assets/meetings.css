@@ -1,0 +1,23 @@
+/* meetings */
+.mt-privacy { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; font-size: 13px; }
+.mt-privacy .icon { width: 14px; height: 14px; flex: none; }
+.mt-tabs { margin-bottom: 14px; }
+.mt-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.mt-form input { width: 100%; }
+.mt-sub { margin: 18px 0 8px; font-size: 15px; }
+.mt-brk-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 8px; }
+.mt-toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.mt-warn { background: var(--mid-soft); border-radius: 10px; padding: 10px 14px; }
+.mt-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.mt-slot { display: grid; grid-template-columns: 28px 112px minmax(160px, 1.2fr) auto minmax(160px, 1.6fr); gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; }
+.mt-slot.done { background: var(--ok-soft, rgba(60, 160, 90, .1)); }
+.mt-slot select, .mt-slot input[type="text"] { width: 100%; min-width: 0; }
+.mt-n { font-weight: 700; color: var(--muted); text-align: center; }
+.mt-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt-done { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mt-break { display: flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 13px; font-style: italic; }
+.mt-break .icon { width: 14px; height: 14px; }
+@media (max-width: 720px) {
+  .mt-slot { grid-template-columns: 28px 1fr auto; }
+  .mt-slot .mt-who, .mt-slot .mt-note { grid-column: 1 / -1; }
+}

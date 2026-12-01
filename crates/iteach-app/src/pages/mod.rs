@@ -18,6 +18,7 @@ pub mod grades;
 pub mod journal;
 pub mod learning;
 pub mod live;
+pub mod meetings;
 pub mod messages;
 pub mod notifications;
 pub mod onboarding;
