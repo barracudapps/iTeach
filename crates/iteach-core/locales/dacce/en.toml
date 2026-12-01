@@ -28,6 +28,7 @@ res_to_consolidate = "to consolidate"
 res_up = "Trend: improving."
 res_down = "Trend: declining."
 res_stable = "Trend: stable."
+results_hint = "The DAccE does not include marks: the “Results” section is unticked by default (useful for the class council or the PMS centre)."
 
 [dacce.sec]
 needs = "Difficulties and strengths observed"

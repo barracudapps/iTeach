@@ -28,6 +28,7 @@ res_to_consolidate = "zu festigen"
 res_up = "Tendenz: steigend."
 res_down = "Tendenz: fallend."
 res_stable = "Tendenz: stabil."
+results_hint = "Das DAccE enthält keine Punkte: Die Rubrik „Ergebnisse“ ist standardmäßig abgewählt (nützlich für die Klassenkonferenz oder das PMS-Zentrum)."
 
 [dacce.sec]
 needs = "Festgestellte Schwierigkeiten und Stärken"

@@ -28,6 +28,7 @@ res_to_consolidate = "te consolideren"
 res_up = "Tendens: in stijgende lijn."
 res_down = "Tendens: dalend."
 res_stable = "Tendens: stabiel."
+results_hint = "Het DAccE bevat geen punten: de rubriek „Resultaten” staat standaard uit (nuttig voor de klassenraad of het CLB)."
 
 [dacce.sec]
 needs = "Vastgestelde moeilijkheden en sterktes"

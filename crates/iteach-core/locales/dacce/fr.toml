@@ -28,6 +28,7 @@ res_to_consolidate = "à consolider"
 res_up = "Tendance : en progression."
 res_down = "Tendance : en recul."
 res_stable = "Tendance : stable."
+results_hint = "Le DAccE ne reprend pas les points : la rubrique « Résultats » est décochée par défaut (utile pour le conseil de classe ou le CPMS)."
 
 [dacce.sec]
 needs = "Difficultés et atouts constatés"

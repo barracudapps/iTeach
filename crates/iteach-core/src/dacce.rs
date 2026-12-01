@@ -87,12 +87,17 @@ pub struct Options {
 }
 
 impl Options {
-    /// Année scolaire en cours, toutes rubriques, sans notes libres.
+    /// Année scolaire en cours, sans notes libres ni résultats chiffrés :
+    /// le DAccE ne reprend pas les points (décret du 31 mars 2022), la
+    /// rubrique « Résultats » reste disponible pour le conseil ou le CPMS.
     pub fn new(today: NaiveDate) -> Options {
         Options {
             from: attendance::school_year_start(today),
             to: today,
-            sections: Section::ALL.to_vec(),
+            sections: Section::ALL
+                .into_iter()
+                .filter(|s| *s != Section::Results)
+                .collect(),
             include_notes: false,
         }
     }
@@ -554,7 +559,10 @@ mod tests {
     fn all_languages_render() {
         let (data, sid, today) = setup();
         for lang in Lang::ALL {
-            let syn = build(&data, &sid, &Options::new(today), lang).unwrap();
+            let mut opts = Options::new(today);
+            assert!(!opts.sections.contains(&Section::Results));
+            opts.sections = Section::ALL.to_vec();
+            let syn = build(&data, &sid, &opts, lang).unwrap();
             assert_eq!(syn.blocks.len(), Section::ALL.len());
             assert!(!syn.text().contains("dacce."));
         }

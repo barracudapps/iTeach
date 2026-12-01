@@ -63,6 +63,7 @@ pub fn DacceCard(student_id: String) -> Element {
                     }
                 }
             }
+            p { class: "muted small", {app.t("dacce.results_hint")} }
             label { class: "inline",
                 input { r#type: "checkbox", checked: notes(), onchange: move |_| notes.toggle() }
                 {app.t("dacce.include_notes")}
