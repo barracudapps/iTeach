@@ -128,6 +128,10 @@ La release publie, en plus des autres installeurs, un **AAB signé** (à envoyer
 3. **Publier** : le tag `vX.Y.Z` déclenche la CI, qui signe avec la vraie clé et joint l'AAB et l'APK à la release.
 4. **Play Store** : activez **Play App Signing** (recommandé) ; Google conserve la clé de signature, et la clé d'envoi du script ne sert qu'à authentifier vos envois. Envoyez l'AAB dans la console Play.
 
+**Sans GitHub Actions** (compilation locale sur macOS) : `scripts/android-local.sh X.Y.Z` compile les bibliothèques Rust (arm64 et x86_64), applique l'icône et le nom de l'app, signe l'APK et l'AAB avec la clé d'envoi locale (`~/.iteach-signing/upload-keystore.jks` ; le mot de passe est demandé au clavier, jamais écrit) et les ajoute à la release existante `vX.Y.Z`. Prérequis : Dioxus CLI (`cargo install dioxus-cli@0.7.10 --locked`, OpenSSL de Homebrew), Android SDK et NDK, JDK 17+, `gh` connecté. Option `--skip-build` si `scripts/android-build.sh` vient d'être lancé.
+
+Pour tester un APK : émulateur Android (`emulator -avd <nom> -no-window`), `adb install`, `adb logcat` ; une compilation de débogage (`dx build --platform android`) donne des traces Rust lisibles. Sur Android, ne lisez jamais `std::env::args()` (l'app est une bibliothèque chargée par la JVM) et passez par `components::file_picker::FilePicker` pour choisir des fichiers (Dioxus n'ouvre pas de sélecteur sur mobile).
+
 Le `versionCode` Android est **dérivé de la version SemVer** : `MAJOR*10000 + MINOR*100 + PATCH` (par exemple 0.3.0 donne 300). Il croît donc avec chaque version ; ne dépassez pas 99 pour `MINOR` et `PATCH`.
 
 ## Traductions
@@ -135,7 +139,7 @@ Le `versionCode` Android est **dérivé de la version SemVer** : `MAJOR*10000 + 
 Les quatre langues sont **obligatoires** : français (langue de référence), néerlandais, allemand, anglais.
 
 - Textes généraux : `crates/iteach-core/locales/<langue>.toml` ;
-- Textes d'un module : `crates/iteach-core/locales/<module>/<langue>.toml` ;
+- Textes d'un module : `crates/iteach-core/locales/<module>/<langue>.toml`, à déclarer dans `locale_files!` de `crates/iteach-core/src/i18n.rs` (en augmentant la taille du tableau `sources`) ;
 - toute nouvelle clé doit exister dans les quatre langues : le test `i18n_completeness` échoue sinon ;
 - utilisez le **vocabulaire belge** propre à chaque Communauté (français de Belgique, néerlandais de Flandre, allemand de la Communauté germanophone), pas celui de la France, des Pays-Bas ou de l'Allemagne ;
 - gardez la même terminologie que l'application (« Encodage », « Fiches », « Aménagements raisonnables »…).

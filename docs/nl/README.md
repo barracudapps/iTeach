@@ -23,6 +23,9 @@
 - **Lesgeven op meerdere scholen**: dagplanning met reistijden tussen scholen, weekrooster, afdrukbaar dossier voor de vervanger.
 - **Onzichtbaar werk**: werktijd bijhouden met avonden, weekends en vakanties, afgezet tegen een persoonlijke weekgrens.
 - **Sporen voor oudercontacten en klassenraden**: feitelijke, gedateerde observaties met één klik en een afdrukbare fiche voor de klassenraad.
+- **Werkbladen op basis van een foto**: een oud papieren werkblad of een toets fotograferen en er een bewerkbaar werkblad van maken (de tekst wordt op het toestel gelezen).
+- **Oudercontacten**: automatisch gegenereerde tijdsloten (pauzes, lokaal), gezinnen toegewezen met voorrang voor op te volgen leerlingen, afdrukbaar schema en agenda-export zonder leerlingnamen.
+- **DAccE (Franse Gemeenschap)**: per leerling een samenvatting om over te nemen in de officiële toepassing van de Fédération Wallonie-Bruxelles (het begeleidingsdossier van de leerling), zonder enige diagnose.
 - **Belgische context**: kleuteronderwijs tot universiteit, buitengewoon onderwijs, deeltijds beroepsonderwijs, Syntra, volwassenenonderwijs, academies, hogescholen. Beschikbaar in het Frans, Nederlands, Duits en Engels met Belgische woordenschat.
 
 ![De vier talen](../screenshots/languages.gif)
@@ -46,6 +49,8 @@ Android: de release bevat een **ondertekende AAB** (Play Store) en een **`.apk`*
 ## Aan de slag
 
 Een wizard in vier stappen vraagt uw naam, uw onderwijsniveaus, uw vakken en uw eerste klas. U kunt ook fictieve **demogegevens** laden om de app te verkennen en ze later verwijderen via Instellingen. Daarna volgt een **rondleiding**; die kunt u overslaan en opnieuw starten via de knop "?" of in Instellingen.
+
+De hoofdnavigatie bevat onder meer: *Dashboard*, *Klassen*, *Punten invoeren*, *In de klas*, *Aanwezigheden*, *Observaties*, *Klasagenda*, *Werktijd*, *Oudercontacten*, *Jaarplanning*, *Vervanger*, *Agenda*, *Documenten*, *Oefenbladen*, *Planning*, *Directie* en *Instellingen*. Op gsm staan de secundaire onderdelen onder **"Meer"**.
 
 ## Functies
 
@@ -76,7 +81,7 @@ Klassen aanmaken, een leerlingenlijst uit Excel, ProEco of Smartschool plakken, 
 
 ### Leerlingen om op te volgen
 
-- Vroegtijdige signalen (resultaten, daling, afwezigheden, noden zonder plan, geen oudercontact) met uitleg en concrete acties; een hulpmiddel, geen oordeel.
+- Vroegtijdige signalen (resultaten, daling, afwezigheden, noden zonder plan, geen oudercontact, herhaalde observaties en vermoeden van pesten, met de suggestie het protocol van de school toe te passen) met uitleg en concrete acties; een hulpmiddel, geen oordeel.
 
 ### Klasplan
 
@@ -98,11 +103,12 @@ Met de Belgische methode van het totaal aantal punten, en de vermeldingen **Afw.
 
 - Herbruikbare rubrieken met gewogen criteria en vier niveaus (niet verworven, in ontwikkeling, verworven, beheerst) met descriptoren; kant-en-klare modellen.
 - Eén tik per criterium: de score wordt berekend en ingevoerd, met voorgestelde feedback; verdeling per criterium en afdrukbare roosters.
+- **Opmerkingenbank**: suggesties per criterium en niveau met één klik ingevoegd, eigen opmerkingen die worden bewaard en hergebruikt (de meest gebruikte eerst) en automatisch samengestelde feedback (sterktes, werkpunten) op basis van de niveaus van de leerling.
 
 ### Aanwezigheden
 
 - Aanwezigheden opnemen per les of per halve dag: aanwezig, afwezig, te laat of gewettigd; "Iedereen aanwezig" en "Vorige kopiëren".
-- Telling per halve dag met waarschuwingen; CSV-export, afdrukbaar overzicht en samenvatting op de leerlingenfiche.
+- Telling per halve dag met waarschuwingen bij 5 ongewettigde halve dagen en bij de meldingsdrempel (9 in de Franse Gemeenschap; de regels verschillen in Vlaanderen en de Duitstalige Gemeenschap); CSV-export, afdrukbaar overzicht en samenvatting op de leerlingenfiche.
 
 ### Klasagenda
 
@@ -116,6 +122,12 @@ Met de Belgische methode van het totaal aantal punten, en de vermeldingen **Afw.
 ### Handelingsplan (PIA)
 
 - Sterktes, moeilijkheden, doelen met deadline en status, redelijke aanpassingen (voorgesteld op basis van de noden), partners (CLB…), herinnering voor de bespreking en afdrukbaar document.
+
+### DAccE voorbereiden
+
+- Op de leerlingenfiche vindt u het kaartje **"DAccE voorbereiden"**. Het DAccE (*Dossier d'accompagnement de l'élève*) is het begeleidingsdossier van de leerling van de Fédération Wallonie-Bruxelles (Franse Gemeenschap). iTeach maakt een samenvatting per rubriek om te **kopiëren** in de officiële toepassing of af te drukken.
+- Rubrieken naar keuze: moeilijkheden en sterktes, redelijke aanpassingen, doelen en begeleidingsacties, observaties (tellingen), aanwezigheden. De **cijfers** staan standaard uit: het DAccE neemt geen punten over.
+- Enkel pedagogische maatregelen: **geen diagnose**, geen partners uit het IAP/PIA en geen vermoeden van pesten; uw vrije notities enkel als u erom vraagt.
 
 ### Berichten aan ouders
 
@@ -132,6 +144,12 @@ Met de Belgische methode van het totaal aantal punten, en de vermeldingen **Afw.
 
 - Afdrukbare fiche (A4 liggend) voor de hele klas: algemeen gemiddelde, vakken niet geslaagd, afwezigheden (halve dagen), observaties, PIA en opvolging.
 - Lege kolommen "Advies" en "Beslissing" om tijdens de klassenraad in te vullen. Vertrouwelijk: niet verspreiden aan leerlingen of ouders.
+
+### Oudercontacten
+
+- Pagina **Oudercontacten**: datum, uren, duur van de tijdsloten, marge, pauzes en lokaal; de tijdsloten worden **automatisch gegenereerd**.
+- Handmatige of **automatische** toewijzing (eerst de op te volgen leerlingen, met observaties of PIA, daarna alfabetisch); tijdslot "gedaan" en privénotitie.
+- **Afdrukbaar schema** (vertrouwelijk, kolom voor handgeschreven opmerkingen) en **`.ics`-export** van uw tijdsloten voor uw agenda: de export bevat **geen enkele leerlingnaam**.
 
 ### Leerlingenfiche, advies en opvolging
 
@@ -154,6 +172,8 @@ Op verzoek en telkens met toestemming van de leerkracht: een aanvraaglink (zonde
 ![Generator](../screenshots/generator.png)
 
 13 soorten oefeningen, 3 niveaus, correctiesleutel, aangepaste versie voor redelijke aanpassingen en een vragenbank.
+
+- **Maken op basis van een foto**: fotografeer een oud werkblad of een papieren toets; iTeach leest de tekst **op het toestel** (zonder internet; de foto wordt niet verzonden of bewaard), stelt de vragen voor (meerkeuze, juist/fout, invulzinnen, open vragen) om na te lezen en voegt ze toe aan de vragenbank of maakt er meteen een werkblad van, in dezelfde volgorde, met aangepaste versie, versies A/B en correctiesleutel. Herkende talen: Frans, Nederlands, Duits, Engels.
 
 ### Leerprofielen en differentiatie
 
@@ -244,6 +264,10 @@ Na het verwijderen van een klas, leerling, evaluatie, gebeurtenis, lesuur, schoo
 
 Op gsm geeft een **onderbalk** toegang tot de 4 hoofdonderdelen; de rest zit in het blad **"Meer"**. De aanraakzones zijn groter en de zoekbalk blijft bovenaan zichtbaar.
 
+### Toegankelijkheid
+
+Volledige bediening met het **toetsenbord** (focus altijd zichtbaar, link "Naar de inhoud" om het menu over te slaan), pictogramknoppen met naam voor **schermlezers**, animaties uitgeschakeld als het systeem erom vraagt en een instelbare **tekstgrootte** (80 tot 150 %).
+
 ### Instellingen
 
 ![Instellingen](../screenshots/settings.png)
@@ -260,11 +284,11 @@ Een ingebouwde **rondleiding** stelt de app voor bij de eerste start. U kunt ze 
 
 ## Veiligheid en privacy
 
-Gegevens worden enkel lokaal bewaard: geen account, geen server, geen telemetrie. Optionele versleuteling (Argon2id + XChaCha20-Poly1305), vergrendelscherm en versleutelde back-ups. Live quizzen blijven op het lokale netwerk en zijn beschermd met een toegangssleutel. Roosterlinks bevatten nooit leerlinggegevens. Observaties, werktijd en vervangingsdossiers worden lokaal bewaard en net als de rest van je gegevens versleuteld; werktijd wordt nooit verzonden. Zie [SECURITY.md](../../SECURITY.md) (in het Frans).
+Gegevens worden enkel lokaal bewaard: geen account, geen server, geen telemetrie. Optionele versleuteling (Argon2id + XChaCha20-Poly1305), vergrendelscherm en versleutelde back-ups. Live quizzen blijven op het lokale netwerk en zijn beschermd met een toegangssleutel. Roosterlinks bevatten nooit leerlinggegevens. Observaties, werktijd en vervangingsdossiers worden lokaal bewaard en net als de rest van je gegevens versleuteld; werktijd wordt nooit verzonden. Werkbladen op basis van een foto worden **op het toestel** gelezen (ingebouwde Tesseract-engine): de foto wordt niet verzonden of bewaard. De agenda-export (`.ics`) van de oudercontacten bevat geen leerlingnamen en de DAccE-samenvatting bevat geen diagnose. Zie [SECURITY.md](../../SECURITY.md) (in het Frans).
 
 ## Updates
 
-Een getagde versie start de tests; enkel als die slagen, wordt de release gepubliceerd. De desktop-app detecteert en installeert de update. Op Android installeert u de nieuwe `.apk`.
+Een getagde versie start de tests; enkel als die slagen, wordt de release gepubliceerd. De desktop-app detecteert en installeert de update. Op Android installeert u de nieuwe `.apk` via de pagina Releases (ze wordt over de vorige heen geïnstalleerd, zonder gegevensverlies) of gebruikt u de Play Store.
 
 ## Ontwikkeling
 
@@ -273,8 +297,12 @@ cargo test -p iteach-core --all-features
 cargo run -p iteach
 ```
 
-Omgevingsvariabelen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` of `auto`). Bijdragen: zie [CONTRIBUTING.md](../../CONTRIBUTING.md) (in het Frans).
+OCR ("Maken op basis van een foto"): de bestanden in `assets/ocr` worden enkel geserveerd door een build met Dioxus CLI (`dx build` / `dx serve`), niet door `cargo run`.
+
+Omgevingsvariabelen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` of `auto`), `ITEACH_WINDOW_SIZE` (bv. `400x860`, venstergrootte voor mobiele schermafbeeldingen) en `ITEACH_OCR_TEST=<afbeelding.jpg>` (leest die afbeelding rechtstreeks in "Maken op basis van een foto", om de OCR te testen). Bijdragen: zie [CONTRIBUTING.md](../../CONTRIBUTING.md) (in het Frans).
 
 ## Licentie
 
 [MIT](../../LICENSE)
+
+Ingebouwde onderdelen van derden: [tesseract.js](https://github.com/naptha/tesseract.js) en de [Tesseract](https://github.com/tesseract-ocr/tessdata_best)-taalmodellen (Apache-2.0), in `crates/iteach-app/assets/ocr` (zie de [README](../../crates/iteach-app/assets/ocr/README.md) van die map).

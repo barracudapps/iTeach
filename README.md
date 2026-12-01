@@ -46,7 +46,9 @@ Le quotidien d'un enseignant déborde largement de la classe. iTeach rassemble e
 | Les remplacements | **Dossier pour le remplaçant** imprimable (horaire, où en est chaque classe, élèves, plan de classe) sans note individuelle, partage d'horaire par lien, SMS ou QR code. |
 | Le travail invisible (soirées, week-ends) | **Temps de travail** : chrono par catégorie, soirées, week-ends et congés comptés, comparaison à un plafond hebdomadaire personnel. |
 | Garder des traces pour les réunions de parents et les conseils de classe | **Observations** factuelles et datées en un clic, élèves à suivre repérés automatiquement, **fiche conseil de classe** imprimable avec colonnes « Avis » et « Décision ». |
-| La préparation de fiches et de contrôles | Générateur de fiches, interros et devoirs avec corrigé et banque de questions. |
+| La préparation de fiches et de contrôles | Générateur de fiches, interros et devoirs avec corrigé et banque de questions ; une **ancienne fiche papier prise en photo** devient une fiche modifiable (lecture sur l'appareil). |
+| Les réunions de parents | **Créneaux générés** (pauses, local), familles attribuées en priorisant les élèves à suivre, planning imprimable et export vers votre agenda sans nom d'élève. |
+| Le DAccE (Fédération Wallonie-Bruxelles) | **Synthèse par élève** prête à recopier dans l'application officielle : aménagements, objectifs, observations, présences, sans aucun diagnostic. |
 
 iTeach couvre les réalités belges : de la maternelle à l'université, l'enseignement spécialisé, le CEFA, l'IFAPME/Syntra/ZAWM, la promotion sociale et les cours du soir, les académies, les hautes écoles et les ESA. L'application existe en **français, néerlandais, allemand et anglais**, avec le vocabulaire propre à chaque Communauté.
 
@@ -89,7 +91,7 @@ Une **visite guidée** est ensuite proposée : vous pouvez l'ignorer, et la rela
 
 Vous préférez explorer d'abord ? Le bouton **« Découvrir avec des données de démo »** charge des données entièrement fictives. Elles peuvent être supprimées à tout moment dans **Paramètres**.
 
-La navigation principale comprend : *Tableau de bord*, *Classes*, *Encodage*, *Documents*, *Fiches*, *Planning*, *Agenda*, *En classe*, *Direction* et *Paramètres*.
+La navigation principale comprend notamment : *Tableau de bord*, *Classes*, *Encodage*, *En classe*, *Présences*, *Observations*, *Journal de classe*, *Temps de travail*, *Réunions de parents*, *Progression*, *Remplaçant*, *Agenda*, *Documents*, *Fiches*, *Planning*, *Direction* et *Paramètres*. Sur téléphone, les entrées secondaires sont regroupées dans **« Plus »**.
 
 ---
 
@@ -139,6 +141,7 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 - Grilles réutilisables : critères pondérés, quatre niveaux de maîtrise (non acquis, en cours d'acquisition, acquis, maîtrisé) avec descripteurs ; modèles prêts à l'emploi (production écrite, exposé oral, démarche scientifique, projet de groupe).
 - Correction en un toucher par critère : la note sur le total de l'évaluation est calculée et encodée, avec un commentaire « points forts / à travailler » proposé.
 - Répartition des niveaux par critère pour repérer la compétence qui pose problème à la classe ; grille vierge et grilles complétées imprimables.
+- **Banque de commentaires** : suggestions par critère et par niveau insérées en un clic, vos propres commentaires enregistrés et réutilisés (les plus utilisés d'abord), et un retour composé automatiquement (points forts, pistes) à partir des niveaux de l'élève.
 
 ### Bulletins
 
@@ -170,6 +173,12 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 - À la création, des aménagements concrets sont proposés d'après les besoins déclarés (dyslexie, dyscalculie, TDA/H…).
 - Rappel avant la réunion PIA et document imprimable avec cases de signature (titulaire, parents, CPMS, direction).
 
+### Préparer le DAccE
+
+- Sur la fiche de l'élève, carte **« Préparer le DAccE »** (Dossier d'accompagnement de l'élève, Fédération Wallonie-Bruxelles) : une synthèse par rubrique, à **copier** dans l'application officielle ou à imprimer.
+- Rubriques au choix : difficultés et atouts, aménagements raisonnables, objectifs et actions d'accompagnement, observations (comptages), présences. Les **résultats chiffrés** sont décochés par défaut : le DAccE ne reprend pas les points.
+- Uniquement des mesures pédagogiques : **aucun diagnostic** n'est repris, ni les partenaires du PIA ni un soupçon de harcèlement ; vos notes libres seulement si vous le demandez.
+
 ### Messages aux familles
 
 - Modèles prêts (convocation, absence, devoir non remis, félicitations, sortie, comportement, matériel, bulletin) et modèles personnels (Paramètres).
@@ -178,7 +187,7 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 
 ### Élèves à suivre
 
-- Détection précoce du décrochage, à partir des données encodées : moyenne sous le seuil, baisse, chute soudaine, échecs récents, absences injustifiées, retards, besoins sans PIA, absence de contact avec les parents.
+- Détection précoce du décrochage, à partir des données encodées : moyenne sous le seuil, baisse, chute soudaine, échecs récents, absences injustifiées, retards, besoins sans PIA, absence de contact avec les parents, **observations** répétées (au moins 3 points d'attention ou incidents en 30 jours) et **soupçon de harcèlement** (avec la suggestion d'appliquer le protocole de l'école).
 - Chaque élève reçoit un niveau (à suivre, à soutenir, prioritaire), des raisons chiffrées et des pistes d'action (parents, entretien, remédiation, CPMS, PIA, conseil de classe). Les règles sont transparentes : c'est une aide à la décision, pas un verdict.
 - Visible sur le tableau de bord, la page de la classe et la fiche de l'élève.
 
@@ -194,6 +203,12 @@ Sur la page d'une classe, le **plan de classe** vous laisse disposer les élève
 - Fiche **imprimable en A4 paysage** pour toute la classe, sur la période choisie : moyenne globale, matières en échec, absences (demi-jours injustifiés et justifiés), observations (positives, points d'attention, incidents), PIA et niveau de suivi.
 - Colonnes **« Avis » et « Décision » vides**, à remplir pendant le conseil, et synthèse de classe en pied de page.
 - Document confidentiel, réservé au conseil de classe : à ne pas diffuser aux élèves ni aux parents.
+
+### Réunions de parents
+
+- Page **Réunions de parents** : date, heures, durée des créneaux, battement, pauses et local ; les créneaux sont **générés automatiquement**.
+- Attribution manuelle ou **automatique** (d'abord les élèves à suivre, avec observations ou PIA, puis l'ordre alphabétique) ; créneau « fait » et note privée.
+- **Planning imprimable** (mention confidentielle, colonne de remarques à la main) et **export `.ics`** de vos créneaux pour votre agenda : l'export ne contient **aucun nom d'élève**.
 
 ### Fiche d'élève, conseils et suivi
 
@@ -234,6 +249,7 @@ Les conseils et les commentaires sont des aides à la décision : ils ne remplac
 - Fiches d'exercices, interros et devoirs, avec **corrigé**.
 - **Version adaptée** pour les aménagements raisonnables.
 - **Banque de questions** réutilisable.
+- **Créer depuis une photo** : photographiez une ancienne fiche ou une interro papier ; iTeach lit le texte **sur l'appareil** (sans Internet ; la photo n'est ni envoyée ni enregistrée), propose les questions (QCM, vrai/faux, texte à trous, ouvertes) à relire, puis les ajoute à la banque ou en fait directement une fiche, dans le même ordre, avec version adaptée, versions A/B et corrigé. Langues reconnues : français, néerlandais, allemand, anglais.
 
 ### Profils d'apprentissage et différenciation
 
@@ -246,7 +262,7 @@ Déclarez sur la fiche de chaque élève ses besoins : **dyslexie, dyscalculie, 
 - **Documents** : marquez un document « **adapté pour** » un besoin ; il est alors suggéré sur la fiche de l'élève.
 - **Conseils de classe par besoin** : pistes concrètes pour chaque profil.
 
-Ces profils sont des aides pédagogiques et ne remplacent ni un diagnostic ni l'avis du CPMdocs/screenshots/CLB.
+Ces profils sont des aides pédagogiques et ne remplacent ni un diagnostic ni l'avis du CPMS/CLB.
 
 #### Modèles par profil et adaptation automatique des documents
 
@@ -353,6 +369,10 @@ Après la suppression d'une classe, d'un élève, d'une évaluation, d'un évén
 
 Sur téléphone, une **barre inférieure** donne accès aux 4 entrées principales ; le reste se trouve dans la feuille **« Plus »**. Les zones tactiles sont agrandies et la barre de recherche reste visible en haut de l'écran.
 
+### Accessibilité
+
+Navigation complète au **clavier** (focus toujours visible, lien « Aller au contenu » pour sauter le menu), boutons à icône nommés pour les **lecteurs d'écran**, animations désactivées si le système le demande, **taille du texte** réglable (80 à 150 %).
+
 ### Sauvegardes et synchronisation
 
 - **Sauvegarde automatique quotidienne** (7 jours + 4 semaines conservés), chiffrée comme vos données, restaurable en un clic depuis les Paramètres.
@@ -434,6 +454,8 @@ Les ratios proposés sont **indicatifs** : ils sont fixés par chaque pouvoir or
 | Quiz en direct | Réseau local uniquement, clé d'accès obligatoire, protections contre les essais répétés. |
 | Observations, temps de travail, dossier remplaçant | Stockés localement et chiffrés avec le reste de vos données quand le chiffrement est actif. Le temps de travail n'est jamais envoyé ; le dossier remplaçant et la fiche conseil ne sortent de l'appareil que si vous les imprimez ou les enregistrez vous-même. |
 | Partage | Les liens d'horaire ne contiennent aucune donnée d'élève ; les paquets avec données d'élèves sont chiffrés. |
+| Fiches depuis une photo | Texte lu **sur l'appareil** (moteur Tesseract embarqué) : la photo n'est ni envoyée ni enregistrée. |
+| Réunions de parents, DAccE | L'export agenda (`.ics`) ne contient aucun nom d'élève ; la synthèse DAccE ne reprend aucun diagnostic. |
 | Services en ligne | Facultatifs (géocodage, itinéraires, vérification des mises à jour) ; ils ne reçoivent jamais de données d'élèves. |
 
 Le détail, les limites connues et la procédure de signalement d'une vulnérabilité se trouvent dans [SECURITY.md](SECURITY.md). Conservez votre mot de passe en lieu sûr et activez le chiffrement du disque de votre appareil.
@@ -449,7 +471,7 @@ Les versions suivent le [versionnage sémantique](https://semver.org/lang/fr/). 
 3. la **release** GitHub est créée, avec les installeurs de chaque plateforme et des notes générées depuis l'historique Git ;
 4. l'application de bureau **détecte la nouvelle version et se met à jour** depuis l'application.
 
-Sur Android, installez la nouvelle `.apk` depuis la page Releases. La mise à jour automatique est téléchargée en HTTPS ; elle ne vérifie pas encore de signature cryptographique supplémentaire (voir [SECURITY.md](SECURITY.md)).
+Sur Android, installez la nouvelle `.apk` depuis la page Releases (elle se met à jour par-dessus la précédente, sans perte de données) ou passez par le Play Store. La mise à jour automatique est téléchargée en HTTPS ; elle ne vérifie pas encore de signature cryptographique supplémentaire (voir [SECURITY.md](SECURITY.md)).
 
 ---
 
@@ -460,6 +482,9 @@ iTeach est écrit en Rust avec [Dioxus](https://dioxuslabs.com/). La logique mé
 ```bash
 cargo test -p iteach-core --all-features   # tests de la logique métier
 cargo run -p iteach                        # application de bureau
+
+# OCR (« Créer depuis une photo ») : les fichiers de assets/ocr ne sont servis
+# que par une compilation Dioxus CLI (`dx build` / `dx serve`), pas par `cargo run`.
 
 # Mobile (depuis crates/iteach-app, avec Dioxus CLI)
 dx serve --platform android
@@ -475,6 +500,8 @@ Variables d'environnement utiles pour le développement et les démonstrations :
 | `ITEACH_TODAY=AAAA-MM-JJ` | Simule la date du jour |
 | `ITEACH_THEME=light\|dark\|auto` | Force le thème de l'interface (captures d'écran) |
 | `ITEACH_DATA_DIR=<dossier>` | Remplace le dossier de données (tests, démo, version portable) |
+| `ITEACH_WINDOW_SIZE=400x860` | Taille de la fenêtre (captures du format mobile) |
+| `ITEACH_OCR_TEST=<image.jpg>` | Lit directement cette image dans « Créer depuis une photo » (tests de l'OCR) |
 
 Les captures d'écran de cette documentation se régénèrent avec `scripts/screenshots.sh` (macOS ; voir [CONTRIBUTING.md](CONTRIBUTING.md)).
 
@@ -485,3 +512,5 @@ Les contributions sont les bienvenues : lisez [CONTRIBUTING.md](CONTRIBUTING.md)
 ## Licence
 
 [MIT](LICENSE) © barracudapps
+
+Composants tiers embarqués : [tesseract.js](https://github.com/naptha/tesseract.js) et les modèles de langue [Tesseract](https://github.com/tesseract-ocr/tessdata_best) (Apache-2.0), dans `crates/iteach-app/assets/ocr` (voir le [README](crates/iteach-app/assets/ocr/README.md) de ce dossier).

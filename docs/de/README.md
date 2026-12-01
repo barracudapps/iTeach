@@ -23,6 +23,9 @@
 - **Unterricht an mehreren Schulen**: Tagesplan mit Fahrzeiten zwischen den Schulen, Wochenstundenplan, druckbares Dossier für die Vertretung.
 - **Unsichtbare Arbeit**: Arbeitszeiterfassung mit Abenden, Wochenenden und Ferien im Vergleich zu einer persönlichen Wochengrenze.
 - **Belege für Elterngespräche und Klassenräte**: sachliche, datierte Beobachtungen mit einem Klick und ein druckbares Blatt für den Klassenrat.
+- **Arbeitsblätter aus einem Foto**: ein altes Arbeitsblatt oder einen Test auf Papier fotografieren und daraus ein bearbeitbares Arbeitsblatt machen (der Text wird auf dem Gerät gelesen).
+- **Elternsprechtag**: automatisch erzeugte Zeitfenster (Pausen, Raum), Familien mit Vorrang für Schüler im Blick zugeteilt, druckbarer Plan und Kalenderexport ohne Schülernamen.
+- **DAccE (Französische Gemeinschaft)**: pro Schüler eine Zusammenfassung zum Übertragen in die offizielle Anwendung der Fédération Wallonie-Bruxelles (Begleitakte des Schülers), ganz ohne Diagnose.
 - **Belgischer Kontext**: Kindergarten bis Universität, Förderschulen, Teilzeitunterricht, Weiterbildung, Akademien, Hochschulen. In Französisch, Niederländisch, Deutsch und Englisch mit belgischem Wortschatz.
 
 ![Die vier Sprachen](../screenshots/languages.gif)
@@ -46,6 +49,8 @@ Android: Die Release enthält ein **signiertes AAB** (Play Store) und eine **`.a
 ## Erste Schritte
 
 Ein Assistent in vier Schritten fragt nach Ihrem Namen, Ihren Unterrichtsstufen, Ihren Fächern und Ihrer ersten Klasse. Sie können auch fiktive **Demodaten** laden und später in den Einstellungen löschen. Anschließend folgt eine **geführte Tour**; sie kann übersprungen und über die Schaltfläche „?" oder in den Einstellungen erneut gestartet werden.
+
+Die Hauptnavigation umfasst unter anderem: *Dashboard*, *Klassen*, *Noteneingabe*, *Im Unterricht*, *Anwesenheit*, *Beobachtungen*, *Klassenbuch*, *Arbeitszeit*, *Elternsprechtag*, *Jahresplanung*, *Vertretung*, *Agenda*, *Dokumente*, *Arbeitsblätter*, *Planung*, *Schulleitung* und *Einstellungen*. Auf dem Handy sind die weniger häufigen Einträge unter **„Mehr"** zusammengefasst.
 
 ## Funktionen
 
@@ -76,7 +81,7 @@ Klassen anlegen, Schülerliste aus Excel, ProEco oder Smartschool einfügen, als
 
 ### Schüler im Blick behalten
 
-- Frühwarnsignale (Ergebnisse, Rückgang, Abwesenheiten, Bedürfnisse ohne Förderplan, kein Elternkontakt) mit Begründung und konkreten Maßnahmen; eine Entscheidungshilfe, kein Urteil.
+- Frühwarnsignale (Ergebnisse, Rückgang, Abwesenheiten, Bedürfnisse ohne Förderplan, kein Elternkontakt, wiederholte Beobachtungen und Mobbingverdacht, mit dem Vorschlag, das Protokoll der Schule anzuwenden) mit Begründung und konkreten Maßnahmen; eine Entscheidungshilfe, kein Urteil.
 
 ### Sitzplan
 
@@ -98,11 +103,12 @@ Mit der belgischen Methode der Gesamtpunktzahl; die Vermerke **Abw.** (abwesend)
 
 - Wiederverwendbare Raster mit gewichteten Kriterien und vier Stufen (nicht erworben, im Erwerb, erworben, beherrscht) samt Deskriptoren; fertige Vorlagen.
 - Ein Klick pro Kriterium: die Note wird berechnet und eingetragen, mit Rückmeldungsvorschlag; Verteilung pro Kriterium und druckbare Raster.
+- **Kommentarbank**: Vorschläge pro Kriterium und Stufe mit einem Klick einfügen, eigene Kommentare werden gespeichert und wiederverwendet (die am häufigsten genutzten zuerst) und eine automatisch zusammengestellte Rückmeldung (Stärken, Hinweise) anhand der Stufen des Schülers.
 
 ### Anwesenheit
 
 - Anwesenheit pro Stunde oder Halbtag: anwesend, abwesend, verspätet oder entschuldigt; „Alle anwesend" und „Vorherige kopieren".
-- Zählung nach Halbtagen mit Warnungen; CSV-Export, druckbare Übersicht und Zusammenfassung auf der Schülerseite.
+- Zählung nach Halbtagen mit Warnungen bei 5 unentschuldigten Halbtagen und an der Meldeschwelle (9 in der Französischen Gemeinschaft; in Flandern und in der Deutschsprachigen Gemeinschaft gelten andere Regeln); CSV-Export, druckbare Übersicht und Zusammenfassung auf der Schülerseite.
 
 ### Klassenbuch
 
@@ -116,6 +122,12 @@ Mit der belgischen Methode der Gesamtpunktzahl; die Vermerke **Abw.** (abwesend)
 ### Förderplan (PIA)
 
 - Stärken, Schwierigkeiten, Ziele mit Termin und Status, angemessene Vorkehrungen (anhand der Bedürfnisse vorgeschlagen), Partner (Kaleido…), Erinnerung vor der Besprechung und druckbares Dokument.
+
+### DAccE vorbereiten
+
+- Auf der Schülerseite gibt es die Karte **„DAccE vorbereiten"**. Das DAccE (*Dossier d'accompagnement de l'élève*) ist die Begleitakte des Schülers der Fédération Wallonie-Bruxelles (Französische Gemeinschaft). iTeach erstellt eine Zusammenfassung pro Rubrik zum **Kopieren** in die offizielle Anwendung oder zum Ausdrucken.
+- Rubriken nach Wahl: Schwierigkeiten und Stärken, angemessene Vorkehrungen, Ziele und Begleitmaßnahmen, Beobachtungen (Zählungen), Anwesenheit. Die **Zahlenergebnisse** sind standardmäßig abgewählt: Das DAccE übernimmt keine Noten.
+- Nur pädagogische Maßnahmen: **keine Diagnose**, keine Partner des Förderplans und kein Mobbingverdacht; Ihre freien Notizen nur auf Wunsch.
 
 ### Nachrichten an Eltern
 
@@ -132,6 +144,12 @@ Mit der belgischen Methode der Gesamtpunktzahl; die Vermerke **Abw.** (abwesend)
 
 - Druckbares Blatt (A4 quer) für die ganze Klasse: Gesamtdurchschnitt, nicht bestandene Fächer, Fehlzeiten (Halbtage), Beobachtungen, PIA und Begleitung.
 - Leere Spalten "Stellungnahme" und "Beschluss", die im Klassenrat ausgefüllt werden. Vertraulich: nicht an Schüler oder Eltern weitergeben.
+
+### Elternsprechtag
+
+- Seite **Elternsprechtag**: Datum, Uhrzeiten, Dauer der Zeitfenster, Puffer, Pausen und Raum; die Zeitfenster werden **automatisch erzeugt**.
+- Manuelle oder **automatische** Zuteilung (zuerst die Schüler im Blick, mit Beobachtungen oder Förderplan, dann alphabetisch); Zeitfenster „erledigt" und private Notiz.
+- **Druckbarer Plan** (vertraulich, Spalte für handschriftliche Bemerkungen) und **`.ics`-Export** Ihrer Zeitfenster für Ihren Kalender: Der Export enthält **keinen Schülernamen**.
 
 ### Schülerseite, Empfehlungen und Begleitung
 
@@ -154,6 +172,8 @@ Auf Anfrage und jeweils mit Zustimmung der Lehrkraft: Ein Anfragelink (ohne Sch�
 ![Generator](../screenshots/generator.png)
 
 13 Aufgabentypen, 3 Niveaus, Lösungsblatt, angepasste Fassung für angemessene Vorkehrungen und eine Fragenbank.
+
+- **Aus einem Foto erstellen**: Fotografieren Sie ein altes Arbeitsblatt oder einen Test auf Papier; iTeach liest den Text **auf dem Gerät** (ohne Internet; das Foto wird weder gesendet noch gespeichert), schlägt die Fragen (Multiple Choice, Richtig/Falsch, Lückentext, offene Fragen) zur Durchsicht vor und fügt sie der Fragenbank hinzu oder macht daraus direkt ein Arbeitsblatt, in derselben Reihenfolge, mit angepasster Fassung, Versionen A/B und Lösungsblatt. Erkannte Sprachen: Französisch, Niederländisch, Deutsch, Englisch.
 
 ### Lernprofile und Differenzierung
 
@@ -244,6 +264,10 @@ Nach dem Löschen einer Klasse, eines Schülers, einer Bewertung, eines Termins,
 
 Auf dem Handy bietet eine **untere Leiste** die 4 Hauptbereiche; alles Weitere liegt im Blatt **„Mehr"**. Die Touch-Flächen sind größer und die Suchleiste bleibt oben sichtbar.
 
+### Barrierefreiheit
+
+Vollständige Bedienung per **Tastatur** (Fokus immer sichtbar, Link „Zum Inhalt springen", um das Menü zu überspringen), benannte Symbolschaltflächen für **Screenreader**, Animationen abgeschaltet, wenn das System es verlangt, und einstellbare **Schriftgröße** (80 bis 150 %).
+
 ### Einstellungen
 
 ![Einstellungen](../screenshots/settings.png)
@@ -260,11 +284,11 @@ Eine integrierte **geführte Tour** stellt die App beim ersten Start vor. Sie k�
 
 ## Sicherheit und Datenschutz
 
-Daten werden nur lokal gespeichert: kein Konto, kein Server, keine Telemetrie. Optionale Verschlüsselung (Argon2id + XChaCha20-Poly1305), Sperrbildschirm und verschlüsselte Sicherungen. Live-Quiz bleiben im lokalen Netz und sind durch einen Zugangsschlüssel geschützt. Stundenplan-Links enthalten nie Schülerdaten. Beobachtungen, Arbeitszeit und Vertretungsdossiers werden lokal gespeichert und wie Ihre übrigen Daten verschlüsselt; die Arbeitszeit wird nie gesendet. Siehe [SECURITY.md](../../SECURITY.md) (auf Französisch).
+Daten werden nur lokal gespeichert: kein Konto, kein Server, keine Telemetrie. Optionale Verschlüsselung (Argon2id + XChaCha20-Poly1305), Sperrbildschirm und verschlüsselte Sicherungen. Live-Quiz bleiben im lokalen Netz und sind durch einen Zugangsschlüssel geschützt. Stundenplan-Links enthalten nie Schülerdaten. Beobachtungen, Arbeitszeit und Vertretungsdossiers werden lokal gespeichert und wie Ihre übrigen Daten verschlüsselt; die Arbeitszeit wird nie gesendet. Arbeitsblätter aus einem Foto werden **auf dem Gerät** gelesen (eingebettete Tesseract-Engine): Das Foto wird weder gesendet noch gespeichert. Der Kalenderexport (`.ics`) des Elternsprechtags enthält keine Schülernamen, und die DAccE-Zusammenfassung enthält keine Diagnose. Siehe [SECURITY.md](../../SECURITY.md) (auf Französisch).
 
 ## Aktualisierungen
 
-Eine getaggte Version startet die Tests; nur bei Erfolg wird die Version veröffentlicht. Die Desktop-App erkennt und installiert die Aktualisierung. Unter Android installieren Sie die neue `.apk`.
+Eine getaggte Version startet die Tests; nur bei Erfolg wird die Version veröffentlicht. Die Desktop-App erkennt und installiert die Aktualisierung. Unter Android installieren Sie die neue `.apk` von der Releases-Seite (sie wird über die vorherige installiert, ohne Datenverlust) oder nutzen den Play Store.
 
 ## Entwicklung
 
@@ -273,8 +297,12 @@ cargo test -p iteach-core --all-features
 cargo run -p iteach
 ```
 
-Umgebungsvariablen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` oder `auto`). Mitwirken: siehe [CONTRIBUTING.md](../../CONTRIBUTING.md) (auf Französisch).
+OCR („Aus einem Foto erstellen"): Die Dateien in `assets/ocr` werden nur von einem Build mit der Dioxus CLI (`dx build` / `dx serve`) ausgeliefert, nicht von `cargo run`.
+
+Umgebungsvariablen: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` oder `auto`), `ITEACH_WINDOW_SIZE` (z. B. `400x860`, Fenstergröße für Handy-Screenshots) und `ITEACH_OCR_TEST=<bild.jpg>` (liest dieses Bild direkt in „Aus einem Foto erstellen" ein, zum Testen der OCR). Mitwirken: siehe [CONTRIBUTING.md](../../CONTRIBUTING.md) (auf Französisch).
 
 ## Lizenz
 
 [MIT](../../LICENSE)
+
+Eingebettete Komponenten von Drittanbietern: [tesseract.js](https://github.com/naptha/tesseract.js) und die [Tesseract](https://github.com/tesseract-ocr/tessdata_best)-Sprachmodelle (Apache-2.0), in `crates/iteach-app/assets/ocr` (siehe die [README](../../crates/iteach-app/assets/ocr/README.md) dieses Ordners).

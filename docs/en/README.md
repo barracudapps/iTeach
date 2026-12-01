@@ -23,6 +23,9 @@
 - **Teaching in several schools**: day plan with travel times between schools, weekly timetable, printable substitute handover pack.
 - **Invisible work**: working-time tracker that counts evenings, weekends and holidays against a personal weekly limit.
 - **Records for parent meetings and class councils**: factual, dated observations in one click and a printable class council sheet.
+- **Worksheets from a photo**: photograph an old paper worksheet or test and turn it into an editable worksheet (the text is read on the device).
+- **Parent-teacher meetings**: generated time slots (breaks, room), families assigned with priority for pupils to follow, printable schedule and calendar export with no pupil names.
+- **DAccE (French-speaking Community)**: a per-pupil summary ready to copy into the official application of the Fédération Wallonie-Bruxelles (the pupil support file), with no diagnosis at all.
 - **Belgian context**: nursery to university, special needs education, CEFA, IFAPME/Syntra/ZAWM, adult/evening education, academies, university colleges and ESA. Available in French, Dutch, German and English with Belgian vocabulary.
 
 ![The four languages](../screenshots/languages.gif)
@@ -46,6 +49,8 @@ Android: the release includes a **signed AAB** (Play Store) and an **`.apk`** (d
 ## Getting started
 
 A four-step wizard asks for your name, your teaching levels (groups), your subjects and your first class. You can also load fictitious **demo data** to explore, and remove it later in Settings. A **guided tour** follows; it can be skipped and replayed via the "?" button or in Settings.
+
+The main navigation includes: *Dashboard*, *Classes*, *Grade entry*, *In class*, *Attendance*, *Observations*, *Class log*, *Working time*, *Parent-teacher meetings*, *Year plan*, *Substitute*, *Agenda*, *Documents*, *Worksheets*, *Planning*, *Direction* and *Settings*. On a phone, the secondary entries are grouped under **"More"**.
 
 ## Features
 
@@ -76,7 +81,7 @@ Create classes, import a pupil list pasted from Excel, ProEco or Smartschool, ex
 
 ### Pupils to keep an eye on
 
-- Early-warning signals (results, decline, absences, needs without a plan, no parent contact) with explanations and concrete actions; a decision aid, not a verdict.
+- Early-warning signals (results, decline, absences, needs without a plan, no parent contact, repeated observations and suspected bullying, with a suggestion to apply the school's protocol) with explanations and concrete actions; a decision aid, not a verdict.
 
 ### Seating plan
 
@@ -98,6 +103,7 @@ Belgian "total points" method, with **Abs.** (absent) and **Disp.** (exempt) mar
 
 - Reusable rubrics with weighted criteria and four mastery levels (not acquired, developing, acquired, mastered) with descriptors; ready-made templates.
 - One tap per criterion: the mark is computed and entered, with suggested feedback; per-criterion class distribution and printable rubrics.
+- **Comment bank**: suggestions per criterion and level inserted in one click, your own comments saved and reused (most used first), and feedback composed automatically (strengths, next steps) from the pupil's levels.
 
 ### Attendance
 
@@ -117,6 +123,12 @@ Belgian "total points" method, with **Abs.** (absent) and **Disp.** (exempt) mar
 
 - Strengths, difficulties, goals with due dates and status, reasonable accommodations (suggested from declared needs), partners (CPMS/CLB…), meeting reminder and printable document.
 
+### Preparing the DAccE
+
+- On the pupil page, the **"Prepare the DAccE"** card. The DAccE (*Dossier d'accompagnement de l'élève*) is the pupil support file of the Fédération Wallonie-Bruxelles (French-speaking Community). iTeach builds a summary per section to **copy** into the official application or print.
+- Sections of your choice: difficulties and strengths, reasonable accommodations, goals and support actions, observations (counts), attendance. **Numerical results** are unticked by default: the DAccE does not take marks.
+- Educational measures only: **no diagnosis**, no PIA partners and no suspected bullying; your free-text notes only if you ask for them.
+
 ### Messages to families
 
 - Ready-made and custom templates, filled in automatically, in the family's language (EN, FR, NL, DE); open in your mail app or copy. iTeach never sends anything itself.
@@ -132,6 +144,12 @@ Belgian "total points" method, with **Abs.** (absent) and **Disp.** (exempt) mar
 
 - Printable A4 landscape sheet for the whole class: overall average, failing subjects, absences (half-days), observations, PIA and follow-up level.
 - Empty "Opinion" and "Decision" columns to fill in during the council. Confidential: not to be shared with pupils or parents.
+
+### Parent-teacher meetings
+
+- **Parent-teacher meetings** page: date, times, slot length, buffer, breaks and room; the time slots are **generated automatically**.
+- Manual or **automatic** assignment (pupils to follow first, with observations or a PIA, then alphabetical); slot marked "done" and private note.
+- **Printable schedule** (confidential, column for handwritten remarks) and **`.ics` export** of your slots for your calendar: the export contains **no pupil names**.
 
 ### Pupil page, advice and follow-up
 
@@ -155,6 +173,8 @@ On demand and with the teacher's consent each time: a request link (no pupil dat
 
 13 exercise types, 3 levels, answer key, adapted version for reasonable accommodations and a question bank.
 
+- **Create from a photo**: photograph an old worksheet or a paper test; iTeach reads the text **on the device** (no internet; the photo is neither sent nor saved), suggests the questions (multiple choice, true/false, fill-in-the-blank, open) for you to review, then adds them to the question bank or turns them straight into a worksheet, in the same order, with adapted version, A/B versions and answer key. Recognised languages: French, Dutch, German, English.
+
 ### Learning profiles and differentiation
 
 ![Pupil page, light theme](../screenshots/student-light.png)
@@ -166,7 +186,7 @@ Declare each pupil's needs on their page: **dyslexia, dyscalculia, dyspraxia, co
 - **Documents** can be marked "**adapted for**" a need and are then suggested on the pupil page.
 - **Classroom tips** for each need.
 
-Profiles are teaching aids; they do not replace a diagnosis or the advice of the CPM../screenshots/CLB.
+Profiles are teaching aids; they do not replace a diagnosis or the advice of the CPMS/CLB.
 
 #### Templates per profile and automatic document adaptation
 
@@ -244,6 +264,10 @@ After deleting a class, pupil, assessment, event, slot, school or task, a messag
 
 On a phone, a **bottom bar** gives access to the 4 main sections; everything else is in the **"More"** sheet. Touch targets are larger and the search bar stays visible at the top.
 
+### Accessibility
+
+Full **keyboard** navigation (focus always visible, "Skip to content" link to bypass the menu), named icon buttons for **screen readers**, animations turned off when the system asks for it, and adjustable **text size** (80 to 150%).
+
 ### Settings
 
 ![Settings](../screenshots/settings.png)
@@ -260,11 +284,11 @@ A built-in **guided tour** introduces the app on first launch. You can skip it a
 
 ## Security and privacy
 
-Data is stored locally only: no account, no server, no telemetry. Optional encryption at rest (Argon2id + XChaCha20-Poly1305), lock screen and encrypted backups. Live quizzes are limited to the local network and protected by an access key. Schedule links never contain pupil data. Observations, working time and substitute packs are stored locally and encrypted like the rest of your data; working time is never sent anywhere. See [SECURITY.md](../../SECURITY.md) (in French) for details and known limitations.
+Data is stored locally only: no account, no server, no telemetry. Optional encryption at rest (Argon2id + XChaCha20-Poly1305), lock screen and encrypted backups. Live quizzes are limited to the local network and protected by an access key. Schedule links never contain pupil data. Observations, working time and substitute packs are stored locally and encrypted like the rest of your data; working time is never sent anywhere. Worksheets created from a photo are read **on the device** (embedded Tesseract engine): the photo is neither sent nor saved. The calendar export (`.ics`) of parent-teacher meetings contains no pupil names, and the DAccE summary contains no diagnosis. See [SECURITY.md](../../SECURITY.md) (in French) for details and known limitations.
 
 ## Updates
 
-A tagged version triggers the tests; only if they pass is the release published. The desktop app then detects and installs the update. On Android, install the new `.apk`.
+A tagged version triggers the tests; only if they pass is the release published. The desktop app then detects and installs the update. On Android, install the new `.apk` from the Releases page (it installs over the previous one, with no data loss) or use the Play Store.
 
 ## Development
 
@@ -273,8 +297,12 @@ cargo test -p iteach-core --all-features
 cargo run -p iteach
 ```
 
-Environment variables: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` or `auto`). Contributions: see [CONTRIBUTING.md](../../CONTRIBUTING.md) (in French).
+OCR ("Create from a photo"): the files in `assets/ocr` are only served by a Dioxus CLI build (`dx build` / `dx serve`), not by `cargo run`.
+
+Environment variables: `ITEACH_DEMO`, `ITEACH_PAGE`, `ITEACH_TODAY`, `ITEACH_DATA_DIR`, `ITEACH_THEME` (`light`, `dark` or `auto`), `ITEACH_WINDOW_SIZE` (e.g. `400x860`, window size for mobile screenshots) and `ITEACH_OCR_TEST=<image.jpg>` (reads that image directly in "Create from a photo", for OCR tests). Contributions: see [CONTRIBUTING.md](../../CONTRIBUTING.md) (in French).
 
 ## Licence
 
 [MIT](../../LICENSE)
+
+Embedded third-party components: [tesseract.js](https://github.com/naptha/tesseract.js) and the [Tesseract](https://github.com/tesseract-ocr/tessdata_best) language models (Apache-2.0), in `crates/iteach-app/assets/ocr` (see the [README](../../crates/iteach-app/assets/ocr/README.md) in that folder).
