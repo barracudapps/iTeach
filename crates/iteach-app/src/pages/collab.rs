@@ -25,14 +25,11 @@ pub fn CollabCard() -> Element {
         .collect();
     let n_questions = data.questions.len();
 
-    let on_import = move |evt: FormEvent| async move {
-        let Some(file) = evt.files().into_iter().next() else {
+    let on_import = move |files: Vec<crate::components::file_picker::PickedFile>| {
+        let Some(file) = files.into_iter().next() else {
             return;
         };
-        let bytes = match file.read_bytes().await {
-            Ok(b) => b,
-            Err(e) => return app.error(e.to_string()),
-        };
+        let bytes = file.bytes;
         let pw = import_pw();
         match share::read_package(&bytes, Some(pw.as_str()).filter(|p| !p.is_empty())) {
             Ok(pkg) => {
@@ -134,8 +131,8 @@ pub fn CollabCard() -> Element {
             h3 { {app.t("extra.collab_import")} }
             div { class: "row",
                 input { r#type: "password", class: "grow", placeholder: app.t("extra.collab_import_password"), value: "{import_pw}", oninput: move |e| import_pw.set(e.value()) }
-                label { class: "btn", Icon { name: "upload" } {app.t("extra.collab_choose")}
-                    input { r#type: "file", accept: ".iteach", class: "hidden-file", onchange: on_import }
+                crate::components::file_picker::FilePicker { id: "collab-import-picker", accept: ".iteach", onfiles: on_import,
+                    Icon { name: "upload" } {app.t("extra.collab_choose")}
                 }
             }
         }

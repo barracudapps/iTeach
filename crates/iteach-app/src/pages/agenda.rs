@@ -772,14 +772,11 @@ fn ExportCard(today: NaiveDate) -> Element {
 #[component]
 fn ImportCard() -> Element {
     let app: AppState = use_app();
-    let on_import = move |evt: FormEvent| async move {
-        let Some(file) = evt.files().into_iter().next() else {
+    let on_import = move |files: Vec<crate::components::file_picker::PickedFile>| {
+        let Some(file) = files.into_iter().next() else {
             return;
         };
-        let bytes = match file.read_bytes().await {
-            Ok(b) => b,
-            Err(e) => return app.error(e.to_string()),
-        };
+        let bytes = file.bytes;
         let text = String::from_utf8_lossy(&bytes).into_owned();
         match parse_ics(&text) {
             Ok(list) => {
@@ -792,7 +789,9 @@ fn ImportCard() -> Element {
     };
     rsx! {
         Card { title: app.t("agenda.import_title"),
-            input { r#type: "file", accept: ".ics,text/calendar", onchange: on_import }
+            crate::components::file_picker::FilePicker { id: "agenda-ics-picker", accept: ".ics,text/calendar", onfiles: on_import,
+                Icon { name: "upload" } {app.t("agenda.import_title")}
+            }
             p { class: "muted ag-note", {app.t("agenda.import_help")} }
         }
     }

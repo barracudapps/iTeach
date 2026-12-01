@@ -23,26 +23,19 @@ pub fn Settings() -> Element {
     let dir2 = dir.clone();
 
     let mut restore_pw = use_signal(String::new);
-    let on_restore = move |evt: FormEvent| async move {
-        let Some(file) = evt.files().into_iter().next() else {
+    let on_restore = move |files: Vec<crate::components::file_picker::PickedFile>| {
+        let Some(file) = files.into_iter().next() else {
             return;
         };
-        match file.read_bytes().await {
-            Ok(bytes) => match storage::restore_bytes(
-                &bytes,
-                Some(&restore_pw())
-                    .filter(|p| !p.is_empty())
-                    .map(String::as_str),
-            ) {
-                Ok(mut d) => {
-                    // Le fichier restauré garde l'identité de CET appareil (synchro).
-                    iteach_core::sync::keep_device(&app.data.peek().profile, &mut d);
-                    app.mutate(|data| *data = d);
-                    app.notify(app.t("settings.restored"));
-                }
-                Err(e) => app.error(format!("{} ({e})", app.t("settings.restore_error"))),
-            },
-            Err(e) => app.error(e.to_string()),
+        let pw = restore_pw();
+        match storage::restore_bytes(&file.bytes, Some(pw.as_str()).filter(|p| !p.is_empty())) {
+            Ok(mut d) => {
+                // Le fichier restauré garde l'identité de CET appareil (synchro).
+                iteach_core::sync::keep_device(&app.data.peek().profile, &mut d);
+                app.mutate(|data| *data = d);
+                app.notify(app.t("settings.restored"));
+            }
+            Err(e) => app.error(format!("{} ({e})", app.t("settings.restore_error"))),
         }
     };
 
@@ -152,10 +145,9 @@ pub fn Settings() -> Element {
                     Icon { name: "download" }
                     {app.t("settings.backup")}
                 }
-                label { class: "btn",
+                crate::components::file_picker::FilePicker { id: "settings-restore-picker", accept: ".json,.iteachbak", onfiles: on_restore,
                     Icon { name: "upload" }
                     {app.t("settings.restore")}
-                    input { r#type: "file", accept: ".json,.iteachbak", class: "hidden-file", onchange: on_restore }
                 }
                 input { r#type: "password", class: "grow", placeholder: app.t("security.backup_password"), value: "{restore_pw}", oninput: move |e| restore_pw.set(e.value()) }
             }

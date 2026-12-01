@@ -2541,6 +2541,7 @@ dependencies = [
 name = "iteach"
 version = "0.10.0"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
  "dioxus",
  "futures-channel",

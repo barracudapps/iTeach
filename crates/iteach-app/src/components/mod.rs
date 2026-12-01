@@ -1,5 +1,6 @@
 //! Composants réutilisables : icônes, graphiques SVG, conseils, cartes.
 
+pub mod file_picker;
 pub mod illustrations;
 #[allow(unused_imports)]
 pub use illustrations::{Avatar, Illustration};

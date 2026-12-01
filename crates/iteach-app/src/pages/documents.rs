@@ -56,17 +56,11 @@ pub fn Documents() -> Element {
         .collect();
     let docs_dir = app.store.read().documents_dir();
 
-    let on_files = move |evt: FormEvent| async move {
+    let on_files = move |files: Vec<crate::components::file_picker::PickedFile>| {
         let mut added = 0;
-        for file in evt.files() {
-            let name = file.name();
-            let bytes = match file.read_bytes().await {
-                Ok(b) => b,
-                Err(e) => {
-                    app.error(format!("{name}: {e}"));
-                    continue;
-                }
-            };
+        for file in files {
+            let name = file.name;
+            let bytes = file.bytes;
             let stored = app.store.read().import_file(&name, &bytes);
             match stored {
                 Ok(path) => {
@@ -147,10 +141,9 @@ pub fn Documents() -> Element {
                 span { {app.t("learning.adapted_for")} }
                 crate::pages::learning::NeedChips { selected: new_needs(), onchange: move |v| new_needs.set(v) }
             }
-            label { class: "dropzone",
+            crate::components::file_picker::FilePicker { id: "documents-picker", class: "dropzone", multiple: true, onfiles: on_files,
                 Icon { name: "upload" }
                 span { {app.t("documents.choose_files")} }
-                input { r#type: "file", multiple: true, onchange: on_files }
             }
             p { class: "muted small", {app.ta("documents.stored_in", &[("path", docs_dir.display().to_string())])} }
             p { class: "muted small", {app.t("adapt_doc.auto_note")} }
