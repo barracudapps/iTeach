@@ -842,6 +842,9 @@ pub struct Data {
     /// Dossier pour le remplaçant : notes générales et par classe.
     #[serde(default)]
     pub substitute: crate::substitute::SubstituteInfo,
+    /// Réunions de parents (créneaux, attributions, notes privées).
+    #[serde(default)]
+    pub meetings: crate::meetings::MeetingBook,
 }
 
 impl Default for Data {
@@ -878,6 +881,7 @@ impl Default for Data {
             outings: vec![],
             received_gradebooks: vec![],
             substitute: Default::default(),
+            meetings: Default::default(),
             worktime: Default::default(),
         }
     }

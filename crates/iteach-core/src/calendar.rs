@@ -7,7 +7,7 @@ use crate::i18n::{tr, Lang};
 use crate::model::{new_id, Data, Event, EventKind, Place};
 use chrono::{Datelike, Duration, NaiveDate, NaiveDateTime, NaiveTime, Utc, Weekday};
 
-const TZID: &str = "Europe/Brussels";
+pub(crate) const TZID: &str = "Europe/Brussels";
 const MAX_INPUT_BYTES: usize = 2 * 1024 * 1024;
 const MAX_EVENTS: usize = 5000;
 
@@ -28,7 +28,7 @@ pub struct IcsOptions {
 // ───────────────────────── Écriture ─────────────────────────
 
 /// Échappe une valeur TEXT (`\`, `;`, `,`, retours à la ligne).
-fn escape(s: &str) -> String {
+pub(crate) fn escape(s: &str) -> String {
     let mut o = String::with_capacity(s.len());
     for c in s.chars() {
         match c {
@@ -61,16 +61,16 @@ fn fold(line: &str, out: &mut String) {
     out.push_str("\r\n");
 }
 
-fn dt_local(d: NaiveDate, t: NaiveTime) -> String {
+pub(crate) fn dt_local(d: NaiveDate, t: NaiveTime) -> String {
     d.and_time(t).format("%Y%m%dT%H%M%S").to_string()
 }
 
-struct Writer {
-    out: String,
+pub(crate) struct Writer {
+    pub(crate) out: String,
 }
 
 impl Writer {
-    fn line(&mut self, l: &str) {
+    pub(crate) fn line(&mut self, l: &str) {
         fold(l, &mut self.out);
     }
     fn text(&mut self, name: &str, v: &str) {
@@ -78,7 +78,7 @@ impl Writer {
     }
 }
 
-fn push_timezone(w: &mut Writer) {
+pub(crate) fn push_timezone(w: &mut Writer) {
     for l in [
         "BEGIN:VTIMEZONE",
         "TZID:Europe/Brussels",

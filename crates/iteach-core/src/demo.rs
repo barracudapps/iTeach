@@ -1192,6 +1192,24 @@ pub fn demo_data(lang: Lang) -> Data {
         data.worktime.weekly_limit_hours = Some(40.0);
     }
 
+    // Réunion de parents : jeudi 10/12/2026, 17 h – 19 h, pause de 15 min.
+    {
+        let mut m = crate::meetings::Meeting::new(
+            chrono::NaiveDate::from_ymd_opt(2026, 12, 10).unwrap_or_default(),
+        );
+        m.end = chrono::NaiveTime::from_hms_opt(19, 0, 0).unwrap_or_default();
+        m.breaks.push(crate::meetings::Break {
+            start: chrono::NaiveTime::from_hms_opt(18, 0, 0).unwrap_or_default(),
+            minutes: 15,
+        });
+        m.location = "Local 12".into();
+        m.class_ids = vec![p5.id.clone()];
+        m.regenerate();
+        let today = chrono::NaiveDate::from_ymd_opt(2026, 11, 26).unwrap_or_default();
+        crate::meetings::auto_assign(&data, &mut m, today);
+        data.meetings.meetings.push(m);
+    }
+
     data.profile.direction_mode = true;
     data.profile.community = crate::holidays::for_lang(lang);
     data.direction = crate::timetable::demo_direction();

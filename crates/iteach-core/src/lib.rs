@@ -41,6 +41,7 @@
 //! | `bulletin`  | Bulletins imprimables par élève et synthèse de classe       |
 //! | `sync`       | Sauvegardes automatiques, synchronisation par dossier partagé |
 //! | `worktime`   | Temps de travail : chronomètre, soirées, week-ends, congés |
+//! | `meetings`   | Réunions de parents : créneaux, attribution, planning, .ics  |
 //! | `substitute` | Dossier de remplacement imprimable pour le remplaçant       |
 //! | `online`     | Géocodage, itinéraires, mises à jour (optionnel)            |
 
@@ -66,6 +67,7 @@ pub mod learning;
 pub mod live;
 #[cfg(feature = "live")]
 pub mod live_server;
+pub mod meetings;
 pub mod messages;
 pub mod model;
 #[cfg(feature = "online")]
