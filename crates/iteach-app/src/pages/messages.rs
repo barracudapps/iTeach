@@ -173,7 +173,7 @@ pub fn TemplatesCard() -> Element {
                             li { key: "{t.id}",
                                 span { class: "msg-tpl-title", "{t.title}" }
                                 span { class: "row",
-                                    button { class: "btn ghost small", onclick: move |_| editing.set(Some(t_edit.clone())), Icon { name: "edit" } }
+                                    button { title: app.t("common.edit"), "aria-label": app.t("common.edit"), class: "btn ghost small", onclick: move |_| editing.set(Some(t_edit.clone())), Icon { name: "edit" } }
                                     button {
                                         class: "btn ghost small danger",
                                         title: app.t("messages.tpl_delete"),

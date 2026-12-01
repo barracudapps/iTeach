@@ -19,6 +19,7 @@ planning = "Planning"
 settings = "Settings"
 
 [common]
+skip_to_content = "Skip to content"
 add = "Add"
 all_subjects = "All subjects"
 back = "Back"

@@ -481,7 +481,7 @@ fn worktime_widget(app: crate::state::AppState) -> Element {
         Card { title: app.t("worktime.dash_title"),
             div { class: "row-main",
                 span { "{text}" }
-                button { class: "btn small", onclick: move |_| app.go(Page::Worktime), Icon { name: "clock" } }
+                button { title: app.t("nav.worktime"), "aria-label": app.t("nav.worktime"), class: "btn small", onclick: move |_| app.go(Page::Worktime), Icon { name: "clock" } }
             }
         }
     }

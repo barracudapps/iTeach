@@ -45,7 +45,7 @@ pub fn DaysOffCard() -> Element {
                             li { key: "{d.id}",
                                 div { class: "row-main",
                                     span { strong { "{text}" } " · {when}" }
-                                    button { class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |x| x.days_off.retain(|o| o.id != id)), Icon { name: "trash" } }
+                                    button { title: app.t("common.delete"), "aria-label": app.t("common.delete"), class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |x| x.days_off.retain(|o| o.id != id)), Icon { name: "trash" } }
                                 }
                                 small { class: "muted", {format!("{} · {}", app.t(&d.kind.key()), school_name(&d.school_id))} }
                             }

@@ -19,6 +19,7 @@ planning = "Planning"
 settings = "Paramètres"
 
 [common]
+skip_to_content = "Aller au contenu"
 add = "Ajouter"
 all_subjects = "Toutes les matières"
 back = "Retour"

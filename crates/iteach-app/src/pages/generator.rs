@@ -276,7 +276,7 @@ fn QuestionBank() -> Element {
                                         span { "{q.prompt}" }
                                         span {
                                             span { class: "badge", {app.t(&q.kind.key())} }
-                                            button { class: "btn ghost small danger", onclick: move |_| app.mutate(|d| d.questions.retain(|x| x.id != qid)), Icon { name: "trash" } }
+                                            button { title: app.t("common.delete"), "aria-label": app.t("common.delete"), class: "btn ghost small danger", onclick: move |_| app.mutate(|d| d.questions.retain(|x| x.id != qid)), Icon { name: "trash" } }
                                         }
                                     }
                                     small { class: "muted", "→ {q.answer}" }

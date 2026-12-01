@@ -68,7 +68,7 @@ pub fn StudentExtras(id: String) -> Element {
                                 li { key: "{c.id}",
                                     div { class: "row-main",
                                         span { strong { {c.at.format("%d/%m/%Y %H:%M").to_string()} } " · " {app.t(&c.channel.key())} }
-                                        button { class: "btn ghost small danger", onclick: move |_| app.mutate(|d| d.contacts.retain(|x| x.id != cid)), Icon { name: "trash" } }
+                                        button { title: app.t("common.delete"), "aria-label": app.t("common.delete"), class: "btn ghost small danger", onclick: move |_| app.mutate(|d| d.contacts.retain(|x| x.id != cid)), Icon { name: "trash" } }
                                     }
                                     span { "{c.summary}" }
                                     if !c.follow_up.is_empty() { small { class: "muted", "→ {c.follow_up}" } }

@@ -244,7 +244,7 @@ pub fn Journal() -> Element {
                                     span { class: "muted", " · {class_name(app, &e.class_id)} · {subject_label(app, &e.subject)}" }
                                 }
                                 div {
-                                    button { class: "btn small ghost", onclick: move |_| draft.set(Some(e_edit.clone())),
+                                    button { title: app.t("common.edit"), "aria-label": app.t("common.edit"), class: "btn small ghost", onclick: move |_| draft.set(Some(e_edit.clone())),
                                         Icon { name: "edit" }
                                     }
                                     button {

@@ -572,7 +572,7 @@ fn Events() -> Element {
                             div { key: "{e.id}", class: if past { "card event-card past" } else { "card event-card" },
                                 div { class: "row-main",
                                     strong { "{e.title}" }
-                                    span { span { class: "badge", {app.t(&e.kind.key())} } button { class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| d.events.retain(|x| x.id != eid)), Icon { name: "trash" } } }
+                                    span { span { class: "badge", {app.t(&e.kind.key())} } button { title: app.t("common.delete"), "aria-label": app.t("common.delete"), class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| d.events.retain(|x| x.id != eid)), Icon { name: "trash" } } }
                                 }
                                 small { class: "muted", {format!("{} {} → {} · {}", weekday_name(lang, chrono::Datelike::weekday(&e.start.date()).number_from_monday() as u8), e.start.format("%d/%m/%Y %H:%M"), e.end.format("%H:%M"), if e.place.label.is_empty() { e.place.address.clone() } else { e.place.label.clone() })} }
                                 if !class_names.is_empty() { small { class: "muted", {class_names.join(", ")} } }

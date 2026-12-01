@@ -19,6 +19,7 @@ planning = "Planning"
 settings = "Instellingen"
 
 [common]
+skip_to_content = "Naar de inhoud"
 add = "Toevoegen"
 all_subjects = "Alle vakken"
 back = "Terug"

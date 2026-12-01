@@ -134,7 +134,7 @@ pub fn Tasks() -> Element {
                                     input { r#type: "checkbox", checked: t.done, onchange: move |_| app.mutate(|d| if let Some(x) = d.tasks.iter_mut().find(|x| x.id == id1) { x.done = !x.done }) }
                                     span { "{t.title}" }
                                 }
-                                button { class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| d.tasks.retain(|x| x.id != id2)), Icon { name: "trash" } }
+                                button { title: app.t("common.delete"), "aria-label": app.t("common.delete"), class: "btn ghost small danger", onclick: move |_| app.mutate_undoable(app.t("toast.deleted"), |d| d.tasks.retain(|x| x.id != id2)), Icon { name: "trash" } }
                             }
                             if let Some(d) = t.due { small { class: if late { "bad" } else { "muted" }, {d.format("%d/%m/%Y %H:%M").to_string()} } }
                         }

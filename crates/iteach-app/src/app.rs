@@ -162,8 +162,9 @@ pub fn Root() -> Element {
                 pages::onboarding::Onboarding {}
             } else {
                 div { class: "shell",
+                    a { class: "skip-link", href: "#main-content", {app.t("common.skip_to_content")} }
                     Nav {}
-                    main { class: "content",
+                    main { class: "content", id: "main-content", tabindex: "-1",
                         div { class: "topbar",
                             button { class: "searchbar", onclick: move |_| pages::palette::open_palette(),
                                 Icon { name: "search" }
