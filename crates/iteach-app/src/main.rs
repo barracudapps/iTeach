@@ -8,6 +8,7 @@
 
 mod app;
 mod components;
+mod ocr;
 mod pages;
 mod platform;
 mod state;

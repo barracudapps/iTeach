@@ -123,6 +123,7 @@ pub fn Generator() -> Element {
         PageHead { title: app.t("nav.generator"), subtitle: app.t("generator.subtitle") }
         div { class: "generator",
             div { class: "gen-form",
+                crate::pages::scan::ScanCard { spec }
                 Card { title: app.t("generator.sheet"),
                     div { class: "form-grid",
                         label { class: "field",

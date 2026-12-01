@@ -450,3 +450,11 @@ select { width: auto; max-width: 100%; }
 }
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 1000; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #fff; }
 .skip-link:focus { top: 8px; }
+
+/* Fiches depuis une photo (OCR) */
+.scan-card .scan-actions { align-items: flex-end; gap: 12px; }
+.scan-progress { display: grid; gap: 6px; margin: 10px 0; }
+.scan-text { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+.scan-drafts { display: grid; gap: 10px; padding-left: 1.4em; margin: 12px 0; }
+.scan-draft { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; }
+.scan-draft.off { opacity: .5; }

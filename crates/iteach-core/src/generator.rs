@@ -182,6 +182,10 @@ pub struct SheetSpec {
     pub vocabulary: String,
     /// Filtre de matière pour la banque de questions.
     pub bank_subject: Option<String>,
+    /// Questions imposées, dans cet ordre (fiche recréée depuis une photo) ;
+    /// vide = tirage au hasard dans la banque.
+    #[serde(default)]
+    pub bank_ids: Vec<crate::model::Id>,
     /// Version adaptée (aménagements raisonnables : police agrandie,
     /// interlignage, une colonne, consignes en gras, zones de réponse larges).
     #[serde(default)]
@@ -201,6 +205,7 @@ impl Default for SheetSpec {
             sections: vec![SectionSpec::new(ExerciseKind::Addition)],
             vocabulary: String::new(),
             bank_subject: None,
+            bank_ids: Vec::new(),
             adapted: false,
         }
     }
@@ -521,6 +526,15 @@ pub fn generate(spec: &SheetSpec, bank: &[Question], lang: Lang) -> Sheet {
                             points: s.points_each,
                         });
                     }
+                }
+                ExerciseKind::QuestionBank if !spec.bank_ids.is_empty() => {
+                    items.extend(
+                        spec.bank_ids
+                            .iter()
+                            .filter_map(|id| bank.iter().find(|q| &q.id == id))
+                            .take(count)
+                            .map(|q| question_item(&mut rng, q, lang)),
+                    );
                 }
                 ExerciseKind::QuestionBank => {
                     let mut pool: Vec<&Question> = bank
@@ -1009,6 +1023,42 @@ pub fn render_text(sheet: &Sheet, lang: Lang, answers: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn imposed_bank_questions_keep_their_order() {
+        let mk = |p: &str| Question {
+            id: crate::model::new_id(),
+            subject: None,
+            kind: QuestionKind::Open,
+            prompt: p.into(),
+            answer: String::new(),
+            choices: vec![],
+            points: 1.0,
+            tags: vec![],
+        };
+        let bank = vec![mk("A"), mk("B"), mk("C"), mk("D")];
+        let spec = SheetSpec {
+            sections: vec![SectionSpec::new(ExerciseKind::QuestionBank)],
+            bank_ids: vec![bank[2].id.clone(), bank[0].id.clone(), "absente".into()],
+            ..Default::default()
+        };
+        for seed in 1..5 {
+            let sheet = generate(
+                &SheetSpec {
+                    seed,
+                    ..spec.clone()
+                },
+                &bank,
+                Lang::Fr,
+            );
+            let prompts: Vec<&str> = sheet.sections[0]
+                .items
+                .iter()
+                .map(|i| i.prompt.as_str())
+                .collect();
+            assert_eq!(prompts, ["C", "A"]);
+        }
+    }
 
     fn spec_all() -> SheetSpec {
         SheetSpec {
