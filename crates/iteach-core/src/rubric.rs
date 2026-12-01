@@ -473,6 +473,246 @@ pub fn weakest(stats: &[CriterionStat]) -> Option<&CriterionStat> {
         .min_by(|a, b| a.mean_ratio.partial_cmp(&b.mean_ratio).unwrap())
 }
 
+// ───────────────────────── Banque de commentaires ─────────────────────────
+
+/// Commentaire réutilisable de l'enseignant. Il est rattaché à un critère
+/// (par son nom) et/ou à un palier de maîtrise (0 = bas … 3 = maîtrisé) ;
+/// `None` = valable partout. Aucune donnée d'élève n'y est stockée.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct BankComment {
+    pub id: Id,
+    pub text: String,
+    #[serde(default)]
+    pub criterion: Option<String>,
+    #[serde(default)]
+    pub tier: Option<u8>,
+    /// Nombre d'insertions (tri : les plus utilisés d'abord).
+    #[serde(default)]
+    pub uses: u32,
+}
+
+/// Suggestion de commentaire (issue de la banque ou intégrée).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Suggestion {
+    pub text: String,
+    /// Identifiant dans la banque (`None` = commentaire intégré).
+    pub bank_id: Option<Id>,
+    pub uses: u32,
+}
+
+/// Palier (0–3) d'un niveau selon sa position parmi `n` niveaux.
+pub fn tier_of(index: usize, n: usize) -> u8 {
+    if n <= 1 {
+        3
+    } else {
+        ((index * 3) as f64 / (n - 1) as f64).round().min(3.0) as u8
+    }
+}
+
+/// Commentaires intégrés (deux par palier), localisés.
+pub fn starter_comments(tier: u8, criterion: &str, lang: Lang) -> Vec<String> {
+    let t = tier.min(3);
+    ["a", "b"]
+        .iter()
+        .map(|k| {
+            tr_args(
+                lang,
+                &format!("rubric.bank.s{t}.{k}"),
+                &[("criterion", criterion.to_string())],
+            )
+        })
+        .collect()
+}
+
+/// Suggestions pour un critère et un palier : banque propre au critère,
+/// banque générale du palier, puis commentaires intégrés. Dans chaque
+/// groupe, les plus utilisés d'abord (ordre d'enregistrement à égalité).
+pub fn suggestions(bank: &[BankComment], criterion: &str, tier: u8, lang: Lang) -> Vec<Suggestion> {
+    let pick = |specific: bool| {
+        let mut v: Vec<&BankComment> = bank
+            .iter()
+            .filter(|b| {
+                if specific {
+                    b.criterion.as_deref() == Some(criterion) && b.tier.is_none_or(|t| t == tier)
+                } else {
+                    b.criterion.is_none() && b.tier.is_none_or(|t| t == tier)
+                }
+            })
+            .collect();
+        v.sort_by_key(|b| std::cmp::Reverse(b.uses)); // tri stable
+        v
+    };
+    let mut out: Vec<Suggestion> = pick(true)
+        .into_iter()
+        .chain(pick(false))
+        .map(|b| Suggestion {
+            text: b.text.clone(),
+            bank_id: Some(b.id.clone()),
+            uses: b.uses,
+        })
+        .collect();
+    for text in starter_comments(tier, criterion, lang) {
+        if !out.iter().any(|s| s.text == text) {
+            out.push(Suggestion {
+                text,
+                bank_id: None,
+                uses: 0,
+            });
+        }
+    }
+    out
+}
+
+/// Ajoute `add` à la suite du commentaire existant.
+pub fn append_comment(current: &str, add: &str) -> String {
+    let (cur, add) = (current.trim_end(), add.trim());
+    if add.is_empty() {
+        cur.to_string()
+    } else if cur.is_empty() {
+        add.to_string()
+    } else {
+        format!("{cur} {add}")
+    }
+}
+
+/// Enregistre un commentaire dans la banque (sans doublon : un texte
+/// identique pour la même portée est conservé une seule fois).
+/// Renvoie son identifiant, ou `None` si le texte est vide.
+pub fn bank_add(
+    data: &mut Data,
+    text: &str,
+    criterion: Option<&str>,
+    tier: Option<u8>,
+) -> Option<Id> {
+    let text = text.trim();
+    if text.is_empty() {
+        return None;
+    }
+    let tier = tier.map(|t| t.min(3));
+    if let Some(b) = data
+        .comment_bank
+        .iter()
+        .find(|b| b.text == text && b.criterion.as_deref() == criterion && b.tier == tier)
+    {
+        return Some(b.id.clone());
+    }
+    let id = crate::model::new_id();
+    data.comment_bank.push(BankComment {
+        id: id.clone(),
+        text: text.into(),
+        criterion: criterion.map(Into::into),
+        tier,
+        uses: 0,
+    });
+    Some(id)
+}
+
+/// Modifie le texte d'une entrée (un texte vide la supprime).
+pub fn bank_edit(data: &mut Data, id: &str, text: &str) {
+    let text = text.trim();
+    if text.is_empty() {
+        bank_delete(data, id);
+    } else if let Some(b) = data.comment_bank.iter_mut().find(|b| b.id == id) {
+        b.text = text.into();
+    }
+}
+
+pub fn bank_delete(data: &mut Data, id: &str) {
+    data.comment_bank.retain(|b| b.id != id);
+}
+
+/// Compte une utilisation. Une suggestion intégrée n'est pas comptée.
+pub fn bank_use(data: &mut Data, id: &str) {
+    if let Some(b) = data.comment_bank.iter_mut().find(|b| b.id == id) {
+        b.uses = b.uses.saturating_add(1);
+    }
+}
+
+/// Insère une suggestion dans le commentaire d'un élève (la note doit
+/// exister) et compte l'utilisation. Renvoie `false` sans note.
+pub fn insert_suggestion(data: &mut Data, eval_id: &str, student_id: &str, s: &Suggestion) -> bool {
+    let current = data
+        .grade(eval_id, student_id)
+        .map(|g| g.comment.clone())
+        .unwrap_or_default();
+    let ok = set_comment(
+        data,
+        eval_id,
+        student_id,
+        &append_comment(&current, &s.text),
+    );
+    if ok {
+        if let Some(id) = &s.bank_id {
+            bank_use(data, id);
+        }
+    }
+    ok
+}
+
+/// Composition d'un retour à partir des niveaux choisis : les critères de
+/// palier haut (2–3) donnent les points forts, ceux de palier bas (0–1) les
+/// pistes ; chaque critère reprend la suggestion la plus utilisée.
+pub fn compose(
+    bank: &[BankComment],
+    rubric: &Rubric,
+    choices: &[Option<usize>],
+    lang: Lang,
+) -> String {
+    let (mut strong, mut steps) = (vec![], vec![]);
+    for (i, c) in rubric.criteria.iter().enumerate() {
+        let Some(l) = choices
+            .get(i)
+            .copied()
+            .flatten()
+            .filter(|l| *l < c.levels.len())
+        else {
+            continue;
+        };
+        let tier = tier_of(l, c.levels.len());
+        let Some(s) = suggestions(bank, &c.name, tier, lang).into_iter().next() else {
+            continue;
+        };
+        if tier >= 2 {
+            strong.push(s.text);
+        } else {
+            steps.push(s.text);
+        }
+    }
+    let mut parts = vec![];
+    if !strong.is_empty() {
+        parts.push(strong.join(" "));
+    }
+    if !steps.is_empty() {
+        parts.push(steps.join(" "));
+    }
+    parts.join("\n")
+}
+
+/// Comptabilise l'usage des suggestions de `compose` (celles de la banque).
+pub fn compose_ids(
+    bank: &[BankComment],
+    rubric: &Rubric,
+    choices: &[Option<usize>],
+    lang: Lang,
+) -> Vec<Id> {
+    rubric
+        .criteria
+        .iter()
+        .enumerate()
+        .filter_map(|(i, c)| {
+            let l = choices
+                .get(i)
+                .copied()
+                .flatten()
+                .filter(|l| *l < c.levels.len())?;
+            suggestions(bank, &c.name, tier_of(l, c.levels.len()), lang)
+                .into_iter()
+                .next()?
+                .bank_id
+        })
+        .collect()
+}
+
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -758,6 +998,93 @@ mod tests {
         assert_eq!(st[2].unrated, 1);
         assert!((st[2].mean_ratio.unwrap() - 2.0 / 3.0).abs() < 1e-9);
         assert_eq!(weakest(&st).unwrap().name, st[2].name);
+    }
+
+    #[test]
+    fn bank_suggestions_order_and_usage() {
+        let mut d = data();
+        assert_eq!(tier_of(0, 4), 0);
+        assert_eq!(tier_of(3, 4), 3);
+        assert_eq!(tier_of(1, 2), 3);
+        let a = bank_add(&mut d, "A général", None, Some(3)).unwrap();
+        let b = bank_add(&mut d, "B critère", Some("Pertinence"), Some(3)).unwrap();
+        let c = bank_add(&mut d, "C critère", Some("Pertinence"), Some(3)).unwrap();
+        bank_add(&mut d, "D autre palier", Some("Pertinence"), Some(0)).unwrap();
+        assert!(bank_add(&mut d, "  ", None, None).is_none());
+        // doublon : même id
+        assert_eq!(
+            bank_add(&mut d, "B critère", Some("Pertinence"), Some(3)),
+            Some(b.clone())
+        );
+        assert_eq!(d.comment_bank.len(), 4);
+        bank_use(&mut d, &c);
+        bank_use(&mut d, &c);
+        bank_use(&mut d, &a);
+        let s = suggestions(&d.comment_bank, "Pertinence", 3, Lang::Fr);
+        let texts: Vec<&str> = s.iter().map(|s| s.text.as_str()).collect();
+        assert_eq!(&texts[..3], ["C critère", "B critère", "A général"]);
+        assert_eq!(s[0].uses, 2);
+        assert_eq!(s.len(), 5); // 3 de la banque + 2 intégrés
+        assert!(s[3].bank_id.is_none() && s[3].text.contains("Pertinence"));
+        // autre critère : seulement le général + intégrés
+        assert_eq!(suggestions(&d.comment_bank, "X", 3, Lang::Nl).len(), 3);
+        // insertion : ajoute au commentaire et compte
+        d.set_grade("e", "s", Some(GradeValue::Score(5.0)));
+        set_comment(&mut d, "e", "s", "Bien.");
+        assert!(insert_suggestion(&mut d, "e", "s", &s[0]));
+        assert_eq!(d.grade("e", "s").unwrap().comment, "Bien. C critère");
+        assert_eq!(d.comment_bank.iter().find(|x| x.id == c).unwrap().uses, 3);
+        assert!(!insert_suggestion(&mut d, "e", "zz", &s[0]));
+        bank_edit(&mut d, &b, "B modifié");
+        assert_eq!(
+            d.comment_bank.iter().find(|x| x.id == b).unwrap().text,
+            "B modifié"
+        );
+        bank_edit(&mut d, &b, " ");
+        bank_delete(&mut d, &a);
+        assert_eq!(d.comment_bank.len(), 2);
+    }
+
+    #[test]
+    fn compose_splits_strengths_and_steps() {
+        let r = rub();
+        let ch = [Some(3), Some(0), None, Some(2), Some(9)];
+        let mut bank = vec![];
+        let txt = compose(&bank, &r, &ch, Lang::Fr);
+        let lines: Vec<&str> = txt.lines().collect();
+        assert_eq!(lines.len(), 2, "{txt}");
+        assert!(lines[0].contains(&r.criteria[0].name) && lines[0].contains(&r.criteria[3].name));
+        assert!(lines[1].contains(&r.criteria[1].name));
+        assert!(!txt.contains("{criterion}") && !txt.contains("rubric."));
+        assert_eq!(compose(&bank, &r, &[None; 5], Lang::Fr), "");
+        bank.push(BankComment {
+            id: "x".into(),
+            text: "Sur mesure".into(),
+            criterion: Some(r.criteria[1].name.clone()),
+            tier: Some(0),
+            uses: 1,
+        });
+        assert!(compose(&bank, &r, &ch, Lang::Fr).ends_with("Sur mesure"));
+        assert_eq!(compose_ids(&bank, &r, &ch, Lang::Fr), vec!["x".to_string()]);
+        for lang in Lang::ALL {
+            for t in 0..4 {
+                for s in starter_comments(t, "Crit", lang) {
+                    assert!(s.contains("Crit") && !s.starts_with("rubric."), "{s}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn old_files_load_without_bank() {
+        let d: Data = serde_json::from_str(r#"{"version":1}"#).unwrap_or_default();
+        assert!(d.comment_bank.is_empty());
+        let b: BankComment = serde_json::from_str(r#"{"id":"1","text":"t"}"#).unwrap();
+        assert_eq!((b.criterion, b.tier, b.uses), (None, None, 0));
+        let mut d = Data::default();
+        bank_add(&mut d, "t", None, None);
+        let back: Data = serde_json::from_str(&serde_json::to_string(&d).unwrap()).unwrap();
+        assert_eq!(back.comment_bank, d.comment_bank);
     }
 
     #[test]
