@@ -30,6 +30,16 @@ SDK=36
 sed -i.bak -E "s/(compileSdk|targetSdk) = [0-9]+/\1 = $SDK/" "$BUILD"
 grep -E "compileSdk|targetSdk|minSdk|abiFilters" "$BUILD" || true
 
+# Icône et nom : dx génère l'icône Android par défaut (robot sur fond vert)
+# et le nom « Iteach ». On remplace par l'icône iTeach (classique + adaptative,
+# générée depuis assets/icons/icon-1024.png) et le nom correct.
+RES="$ROOT/app/src/main/res"
+rm -f "$RES"/mipmap-*/ic_launcher.webp "$RES"/mipmap-*/ic_launcher_round.* \
+  "$RES"/drawable*/ic_launcher_background.* "$RES"/drawable*/ic_launcher_foreground.*
+cp -R crates/iteach-app/assets/android/res/. "$RES"/
+sed -i.bak -E 's#(<string name="app_name">)[^<]*#\1iTeach#' "$RES/values/strings.xml"
+rm -f "$RES/values/strings.xml.bak"
+
 if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ]; then
   echo "::warning::Pas de clé d'upload (secrets ANDROID_*) : seul l'APK de debug est publié, pas d'AAB pour le Play Store."
   find target/dx -type f -name '*.apk' -exec cp {} "$OUT/iTeach-v$VERSION-android-debug.apk" \; -quit
@@ -62,14 +72,16 @@ PY
 
 (cd "$ROOT" && ./gradlew --no-daemon --stacktrace bundleRelease assembleRelease)
 
-AAB=$(find "$ROOT/app/build/outputs/bundle/release" -name '*.aab' | head -1)
-APK=$(find "$ROOT/app/build/outputs/apk/release" -name '*.apk' | head -1)
+# Sorties Gradle exactes : dx dépose aussi ses propres .aab (non signés,
+# une seule ABI) dans le même dossier.
+AAB="$ROOT/app/build/outputs/bundle/release/app-release.aab"
+APK="$ROOT/app/build/outputs/apk/release/app-release.apk"
 [ -f "$AAB" ] && [ -f "$APK" ] || { echo "Sorties release introuvables."; exit 1; }
 
 # Vérification des signatures.
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 "$BT/apksigner" verify --print-certs "$APK" | head -3
-jarsigner -verify "$AAB" | tail -1
+jarsigner -verify "$AAB" | grep -q "jar verified" || { echo "AAB non signé."; exit 1; }
 cp "$AAB" "$OUT/iTeach-v$VERSION-android.aab"
 cp "$APK" "$OUT/iTeach-v$VERSION-android.apk"
 rm -f "$KEYSTORE"
